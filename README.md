@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
-**Pitch and tempo robustness tests often measure the audio tool, not the model.**
+**Pitch and tempo robustness tests can end up measuring the audio tool rather than the model.**
 
 To test whether a music model copes with a change in pitch or tempo, people shift the
 audio with a time-scale modification (TSM) tool and see how much the score drops. This
@@ -33,10 +33,11 @@ cents.</sub>
   the R3 engine lets its output drift by up to 3 ms per second: 159 ms after 55 s at
   +50 cents. It shows in Rubber Band 3.3.0 and 4.0.0, and `pedalboard.time_stretch`
   triggers it by default.
-- **The bug is in public training data.** Beat This!'s released tempo-augmented
-  spectrograms put 70–85% of beats more than 70 ms off their labels on long tracks.
-  Models retrained on them track beats worse than models trained with no tempo
-  augmentation at all.
+- **The drift is in public training data.** In Beat This!'s released tempo-augmented
+  spectrograms (Beatles, Candombe), at four of the ten tempo settings, 70–85% of 3-second
+  analysis windows sit more than 70 ms from where the scaled labels expect them (about
+  half at −8%, 15% or less at the other five). Whether this hurts a trained model is
+  less clear: see the retraining row below.
 
 ## Tools compared
 
@@ -66,8 +67,8 @@ by `src/make_figures.py`.
 | AI-music detection (Deezer, 80 tracks) | ±10 cents: only the phase vocoders lower AUC (0.986 → 0.93); ±200 cents: every stretching tool does, resampling stays at 0.98 | [`summary_aidetect.txt`](results/summary_aidetect.txt) |
 | Piano transcription under pedalboard (Kong, 30 pieces) | ±10 cents drops onset F1 from 0.965 to 0.391; one straight-line time map brings it back to 0.951 | [`summary_piano_all_rescore.txt`](results/summary_piano_all_rescore.txt) |
 | Rubber Band drift mechanism | the engine's own hop log predicts the measured drift to 0.2–1.2 ms RMS at all ten tempo factors | [`rb_mechanism.txt`](results/rb_mechanism.txt), [`rb4_check.txt`](results/rb4_check.txt) |
-| Beat This!'s released spectrograms | at −12, +8, +12 and +16% tempo, 81–85% (Candombe) and 70–77% (Beatles) of beats are more than 70 ms off | [`bt_spect_check_candombe.txt`](results/bt_spect_check_candombe.txt), [`_beatles.txt`](results/bt_spect_check_beatles.txt) |
-| Beat This! retraining (4 sets × 5 seeds, 11 sets × 3 seeds) | drifted labels give the lowest beat F (70 ms) on both test sets at both scales; corrected labels +0.010 on GTZAN (5/5 seeds) | [`summary_bt*.txt`](results/summary_bt.txt) |
+| Beat This!'s released spectrograms | share of 3 s windows (1 s step, so they overlap) offset by more than 70 ms, at −12, +8, +12 and +16% tempo: 81–85% (Candombe), 70–77% (Beatles), at most 2% (GuitarSet, short clips); pitch-shifted control about 1% or less. Windows, not individual beats | [`bt_spect_check_candombe.txt`](results/bt_spect_check_candombe.txt), [`_beatles.txt`](results/bt_spect_check_beatles.txt), [`_guitarset.txt`](results/bt_spect_check_guitarset.txt) |
+| Beat This! retraining (small model; 4 sets × 5 seeds, 11 sets × 3 seeds) | beat F (70 ms): drifted labels have the lowest mean in all four settings (2 scales × 2 test sets), 0.6–3.2 points behind. At 20 ms and for downbeats the order is not consistent | [`summary_bt*.txt`](results/summary_bt.txt) |
 | Phase-vocoder timing | with phase locking, the spread of onset shifts falls from 6.4–16.3 ms to 1.0–1.7 ms (2048 window) | [`vocoder_phase.txt`](results/vocoder_phase.txt) |
 
 <p align="center">
@@ -134,11 +135,18 @@ index/         which MAESTRO pieces were used, and Studio MAESTRO offsets
 
 - Small scale per task (30 piano pieces, 60 guitar clips, 400 genre tracks), and one or
   two models per task.
-- Retraining used a small Beat This! (2.1M parameters) on up to 11 of its 16 datasets;
-  the effect on the full model is unknown. Effects are 1–3 points.
+- Retraining used a small Beat This! (2.1M parameters, against about 20M in the paper) on
+  up to 11 of its 16 datasets, with 3–5 seeds. The effect on the full model is unknown:
+  the Beat This! paper's ablation (full model, validation set) shows that removing tempo
+  augmentation slightly lowers scores (beat F1 92.6 → 92.5, downbeat F1 85.4 → 84.9),
+  even though its augmentation was made with the drifting tool.
 - The real-pitch control covers only 200 cents on 4-second single notes.
-- The retraining gain holds at the usual 70 ms beat tolerance; at a strict 20 ms, the
-  corrected labels no longer beat the drifted ones on the 11-dataset runs.
+- The retraining result holds only at the usual 70 ms beat tolerance. At 20 ms (after
+  removing each model's constant offset), corrected labels are ahead of drifted ones only
+  on the 4-dataset GTZAN runs, and training without tempo augmentation is not ahead there.
+  On downbeat F, corrected labels average 0.5–4 points below drifted ones in every setting.
+- The drift percentages are measured on overlapping spectrogram windows with an onset
+  envelope, not by comparing individual beats.
 - Not yet confirmed with the Rubber Band or Beat This! authors.
 
 ## Related

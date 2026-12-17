@@ -267,7 +267,7 @@ def fig5():
     for ax in axes[1]:
         ax.set_xlabel("beat F (70 ms) minus training on the drifted labels")
     fig.suptitle(
-        "Beat This! (small) retrained: drifted tempo augmentation is below every alternative (dots = seeds, bar = mean)",
+        "Beat This! (small) retrained: beat F at 70 ms only, against the drifted labels (dots = seeds, bar = mean)",
         x=0.01,
         y=1.02,
         ha="left",

@@ -109,7 +109,10 @@ def snr_db(x, y):
     n = min(len(x), len(y))
     d = y[:n].astype(np.float64) - x[:n]
     return round(
-        float(10 * np.log10(np.sum(x[:n].astype(np.float64) ** 2) / max(np.sum(d**2), 1e-30))),
+        float(
+            10
+            * np.log10(np.sum(x[:n].astype(np.float64) ** 2) / max(np.sum(d**2), 1e-30))
+        ),
         2,
     )
 
@@ -187,5 +190,7 @@ with open(OUT, "a") as fout:
 rows = [json.loads(l) for l in open(OUT)]
 for m in probes:
     acc = np.mean([r[f"{m}|clean"]["correct"] for r in rows])
-    print(f"{m} clean accuracy {acc:.3f} on {len(rows)} tracks (timbre2: 0.470 panns, 0.472 ast)")
+    print(
+        f"{m} clean accuracy {acc:.3f} on {len(rows)} tracks (timbre2: 0.470 panns, 0.472 ast)"
+    )
 print("done; summarise with: python -I src/analyze_controls.py", flush=True)

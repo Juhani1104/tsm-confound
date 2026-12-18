@@ -62,9 +62,13 @@ for ds in ("maestro", "studio"):
         continue
     K = [rows["kong"][k] for k in keys]
     E = [rows["edwards"][k] for k in keys]
-    print(f"\n== {ds}: {len(keys)} pieces; clean F1 Kong {np.mean([r['clean'] for r in K]):.2f}, "
-          f"Edwards {np.mean([r['clean'] for r in E]):.2f}")
-    print(f"{'tool':12s} {'shift':9s} {'Kong change':>24s} {'Edwards change':>24s} {'Edwards advantage':>24s}")
+    print(
+        f"\n== {ds}: {len(keys)} pieces; clean F1 Kong {np.mean([r['clean'] for r in K]):.2f}, "
+        f"Edwards {np.mean([r['clean'] for r in E]):.2f}"
+    )
+    print(
+        f"{'tool':12s} {'shift':9s} {'Kong change':>24s} {'Edwards change':>24s} {'Edwards advantage':>24s}"
+    )
     adv = {}
     for shift in ("one", "mag", "one_up", "one_down", "up", "down"):
         for tl in TOOLS:
@@ -75,10 +79,14 @@ for ds in ("maestro", "studio"):
             a = np.subtract(de, dk)
             adv[(tl, shift)] = a
             print(f"{tl:12s} {shift:9s} {ci(dk):>24s} {ci(de):>24s} {ci(a):>24s}")
-    print(f"\n{ds}: Edwards's advantage under each tool minus its advantage under resample")
+    print(
+        f"\n{ds}: Edwards's advantage under each tool minus its advantage under resample"
+    )
     for shift in ("one", "mag"):
         if ("resample", shift) not in adv:
             continue
         for tl in TOOLS:
             if tl != "resample" and (tl, shift) in adv:
-                print(f"  {shift:4s} {tl:12s} {ci(adv[(tl, shift)] - adv[('resample', shift)])}")
+                print(
+                    f"  {shift:4s} {tl:12s} {ci(adv[(tl, shift)] - adv[('resample', shift)])}"
+                )

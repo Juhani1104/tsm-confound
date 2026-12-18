@@ -122,27 +122,52 @@ def report(name, y, x, sr, t0, burst, factor=1.0):
     )
 
 
-print(f"numpy {np.__version__}, pedalboard {pedalboard.__version__}, "
-      f"pylibrb {'not installed' if pylibrb is None else getattr(pylibrb, '__version__', 'installed')}")
+print(
+    f"numpy {np.__version__}, pedalboard {pedalboard.__version__}, "
+    f"pylibrb {'not installed' if pylibrb is None else getattr(pylibrb, '__version__', 'installed')}"
+)
 print("lags in ms at the given input times; len is output length / expected length\n")
 
 for sr in (16000, 44100):
     x, t0, burst = clicks(sr)
     print(f"--- {sr} Hz, {DUR:.0f} s click train, {len(t0)} bursts")
     d = int(round(0.010 * sr))
-    report("control: input delayed by 10 ms", np.r_[np.zeros(d, np.float32), x][: len(x)], x, sr, t0, burst)
+    report(
+        "control: input delayed by 10 ms",
+        np.r_[np.zeros(d, np.float32), x][: len(x)],
+        x,
+        sr,
+        t0,
+        burst,
+    )
     report("control: input unchanged", x, x, sr, t0, burst)
     if sr == 16000:
-        changes = [("pitch +10 cents", 10, 1.0), ("pitch +50 cents", 50, 1.0), ("pitch -50 cents", -50, 1.0)]
+        changes = [
+            ("pitch +10 cents", 10, 1.0),
+            ("pitch +50 cents", 50, 1.0),
+            ("pitch -50 cents", -50, 1.0),
+        ]
     else:
         changes = [("tempo x1.08", 0, 1.08), ("tempo x0.88", 0, 0.88)]
     for label, cents, f in changes:
         for hq, eng in ((True, "R3"), (False, "R2")):
             t = time.time()
             y = pedalboard.time_stretch(
-                x[None], sr, stretch_factor=f, pitch_shift_in_semitones=cents / 100, high_quality=hq
+                x[None],
+                sr,
+                stretch_factor=f,
+                pitch_shift_in_semitones=cents / 100,
+                high_quality=hq,
             )[0]
-            report(f"pedalboard {eng} {label} ({time.time() - t:.0f} s)", y, x, sr, t0, burst, f)
+            report(
+                f"pedalboard {eng} {label} ({time.time() - t:.0f} s)",
+                y,
+                x,
+                sr,
+                t0,
+                burst,
+                f,
+            )
         if pylibrb is not None:
             for block in (4096, 65536, 524288):
                 y, ev = rubberband(x, sr, 1 / f, 2 ** (cents / 1200), block)

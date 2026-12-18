@@ -54,12 +54,21 @@ from paths import FMA_TRACKS, FMA_ZIP, RESULTS  # noqa: E402
 # audio and model packages are imported in setup() and embedder(), so --fit needs only
 # numpy and scikit-learn
 # scikit-learn 1.10 deprecates C in favour of alpha; C=0.5 is kept to match timbre2.py
-warnings.filterwarnings("ignore", message=".*'C' was deprecated.*", category=FutureWarning)
+warnings.filterwarnings(
+    "ignore", message=".*'C' was deprecated.*", category=FutureWarning
+)
 
 SR = 32000
 PER = {"training": 100, "test": 50}
 TRAIN_TOOLS = ("librosa", "torchaudio", "signalsmith", "rbsmall", "resample")
-TEST_TOOLS = ("librosa", "torchaudio", "signalsmith", "rubberband", "rbsmall", "resample")  # transforms.TOOLS
+TEST_TOOLS = (
+    "librosa",
+    "torchaudio",
+    "signalsmith",
+    "rubberband",
+    "rbsmall",
+    "resample",
+)  # transforms.TOOLS
 REGIMES = {"small": 10.0, "large": 200.0}
 TEST_SHIFTS = (("10up", 10.0), ("10down", -10.0), ("200up", 200.0), ("200down", -200.0))
 MODELS = ("panns", "ast")
@@ -70,6 +79,7 @@ TRAIN_NPZ = f"{RESULTS}/train_tool_matrix_fma{TAG}_train.npz"
 TEST_NPZ = f"{RESULTS}/train_tool_matrix_fma{TAG}_test.npz"
 OUT = f"{RESULTS}/train_tool_matrix_fma{TAG}.json"
 B = 4000
+
 
 def setup():
     """timbre2.py's track lists (same rng, same draw order) and the augmentation shifts."""
@@ -84,15 +94,22 @@ def setup():
     t = pd.read_csv(FMA_TRACKS, index_col=0, header=[0, 1], low_memory=False)
     small = t[t[("set", "subset")] == "small"]
     z = zipfile.ZipFile(FMA_ZIP)
-    have = {int(os.path.basename(m)[:-4]): m for m in z.namelist() if m.endswith(".mp3")}
-    rng = np.random.default_rng(0)  # timbre2.py's rng: used only by pick(), in the same order
+    have = {
+        int(os.path.basename(m)[:-4]): m for m in z.namelist() if m.endswith(".mp3")
+    }
+    rng = np.random.default_rng(
+        0
+    )  # timbre2.py's rng: used only by pick(), in the same order
     train_ids = pick("training")
     test_ids = pick("test")
     if SMOKE:
         train_ids, test_ids = train_ids[::20], test_ids[:3]
     # augmentation shifts, one per training track and regime, drawn before anything is skipped
     aug_rng = np.random.default_rng(2027)
-    shifts = [{r: float(aug_rng.uniform(-m, m)) for r, m in REGIMES.items()} for _ in train_ids]
+    shifts = [
+        {r: float(aug_rng.uniform(-m, m)) for r, m in REGIMES.items()}
+        for _ in train_ids
+    ]
 
 
 def pick(split):
@@ -126,11 +143,24 @@ def embedder():
     from panns_cnn14 import Cnn14
     from paths import AST, PANNS
 
-    panns = Cnn14(sample_rate=SR, window_size=1024, hop_size=320, mel_bins=64, fmin=50,
-                  fmax=14000, classes_num=527)
-    panns.load_state_dict(torch.load(PANNS, map_location="cpu", weights_only=True)["model"], strict=True)
+    panns = Cnn14(
+        sample_rate=SR,
+        window_size=1024,
+        hop_size=320,
+        mel_bins=64,
+        fmin=50,
+        fmax=14000,
+        classes_num=527,
+    )
+    panns.load_state_dict(
+        torch.load(PANNS, map_location="cpu", weights_only=True)["model"], strict=True
+    )
     panns = panns.cuda().eval()
-    ast = ASTForAudioClassification.from_pretrained(str(AST), use_safetensors=True).cuda().eval()
+    ast = (
+        ASTForAudioClassification.from_pretrained(str(AST), use_safetensors=True)
+        .cuda()
+        .eval()
+    )
     fe = ASTFeatureExtractor.from_pretrained(str(AST))
 
     @torch.no_grad()
@@ -163,9 +193,17 @@ def compute_train(embed):
         ids.append(int(i))
         if n % 50 == 0 or SMOKE:
             done = n + 1
-            print(f"train {done}/{len(train_ids)}  {(time.time() - t0) / done:.1f} s/track, "
-                  f"about {(time.time() - t0) / done * (len(train_ids) - done) / 60:.0f} min left", flush=True)
-    np.savez(TRAIN_NPZ, labels=np.array(labels), ids=np.array(ids), **{k: np.stack(v) for k, v in arrs.items()})
+            print(
+                f"train {done}/{len(train_ids)}  {(time.time() - t0) / done:.1f} s/track, "
+                f"about {(time.time() - t0) / done * (len(train_ids) - done) / 60:.0f} min left",
+                flush=True,
+            )
+    np.savez(
+        TRAIN_NPZ,
+        labels=np.array(labels),
+        ids=np.array(ids),
+        **{k: np.stack(v) for k, v in arrs.items()},
+    )
 
 
 def compute_test(embed):
@@ -187,15 +225,25 @@ def compute_test(embed):
         ids.append(int(i))
         if n % 25 == 0 or SMOKE:
             done = n + 1
-            print(f"test {done}/{len(test_ids)}  {(time.time() - t0) / done:.1f} s/track, "
-                  f"about {(time.time() - t0) / done * (len(test_ids) - done) / 60:.0f} min left", flush=True)
-    np.savez(TEST_NPZ, labels=np.array(labels), ids=np.array(ids), **{k: np.stack(v) for k, v in arrs.items()})
+            print(
+                f"test {done}/{len(test_ids)}  {(time.time() - t0) / done:.1f} s/track, "
+                f"about {(time.time() - t0) / done * (len(test_ids) - done) / 60:.0f} min left",
+                flush=True,
+            )
+    np.savez(
+        TEST_NPZ,
+        labels=np.array(labels),
+        ids=np.array(ids),
+        **{k: np.stack(v) for k, v in arrs.items()},
+    )
 
 
 def fit_and_score():
     tr, te = np.load(TRAIN_NPZ), np.load(TEST_NPZ)
     ytr, yte = tr["labels"], te["labels"]
-    test_conds = ["clean"] + [f"{tl}|{nm}" for tl in TEST_TOOLS for nm, _ in TEST_SHIFTS]
+    test_conds = ["clean"] + [
+        f"{tl}|{nm}" for tl in TEST_TOOLS for nm, _ in TEST_SHIFTS
+    ]
     train_sets = ["none"] + [f"{tl}|{reg}" for tl in TRAIN_TOOLS for reg in REGIMES]
     res = {}
     for m in MODELS:
@@ -207,13 +255,20 @@ def fit_and_score():
                 X = np.vstack([clean, tr[f"{m}|{ts}"].astype(np.float32)])
                 y, w = np.r_[ytr, ytr], np.full(2 * len(ytr), 0.5)
             sc = StandardScaler().fit(X, sample_weight=w)
-            pr = LogisticRegression(max_iter=3000, C=0.5).fit(sc.transform(X), y, sample_weight=w)
+            pr = LogisticRegression(max_iter=3000, C=0.5).fit(
+                sc.transform(X), y, sample_weight=w
+            )
             res.setdefault(m, {})[ts] = {
-                c: (pr.predict(sc.transform(te[f"{m}|{c}"].astype(np.float32))) == yte).astype(int).tolist()
+                c: (pr.predict(sc.transform(te[f"{m}|{c}"].astype(np.float32))) == yte)
+                .astype(int)
+                .tolist()
                 for c in test_conds
             }
         print(f"{m}: fitted {len(train_sets)} probes", flush=True)
-    json.dump({"ids": te["ids"].tolist(), "labels": yte.tolist(), "results": res}, open(OUT, "w"))
+    json.dump(
+        {"ids": te["ids"].tolist(), "labels": yte.tolist(), "results": res},
+        open(OUT, "w"),
+    )
     return res
 
 
@@ -231,29 +286,53 @@ def summarise(res):
 
     for m in MODELS:
         clean0 = np.array(res[m]["none"]["clean"], float)
-        print(f"\n===== {m}: clean accuracy of the clean-only probe {clean0.mean():.3f} "
-              f"(timbre2: 0.470 panns, 0.472 ast)")
+        print(
+            f"\n===== {m}: clean accuracy of the clean-only probe {clean0.mean():.3f} "
+            f"(timbre2: 0.470 panns, 0.472 ast)"
+        )
         for mag, reg in (("10", "small"), ("200", "large")):
-            print(f"\n-- test shift +-{mag} cents. Row 'none': clean-only probe's change from clean. "
-                  f"Other rows: gain over 'none' from training on that tool's copies ({reg}). Points [95% CI].")
+            print(
+                f"\n-- test shift +-{mag} cents. Row 'none': clean-only probe's change from clean. "
+                f"Other rows: gain over 'none' from training on that tool's copies ({reg}). Points [95% CI]."
+            )
             print(f"{'train':12s}" + "".join(f"{tl:>24s}" for tl in TEST_TOOLS))
-            print(f"{'none':12s}" + "".join(f"{ci(acc(m, 'none', tl, mag) - clean0):>24s}" for tl in TEST_TOOLS))
+            print(
+                f"{'none':12s}"
+                + "".join(
+                    f"{ci(acc(m, 'none', tl, mag) - clean0):>24s}" for tl in TEST_TOOLS
+                )
+            )
             for tr_tl in TRAIN_TOOLS:
-                print(f"{tr_tl:12s}" + "".join(
-                    f"{ci(acc(m, f'{tr_tl}|{reg}', tl, mag) - acc(m, 'none', tl, mag)):>24s}" for tl in TEST_TOOLS))
-            print(f"P2 (+-{mag}): gain from the matching tool minus mean gain from the other training tools")
+                print(
+                    f"{tr_tl:12s}"
+                    + "".join(
+                        f"{ci(acc(m, f'{tr_tl}|{reg}', tl, mag) - acc(m, 'none', tl, mag)):>24s}"
+                        for tl in TEST_TOOLS
+                    )
+                )
+            print(
+                f"P2 (+-{mag}): gain from the matching tool minus mean gain from the other training tools"
+            )
             for tl in TRAIN_TOOLS:
                 diag = acc(m, f"{tl}|{reg}", tl, mag) - acc(m, "none", tl, mag)
-                off = np.mean([acc(m, f"{o}|{reg}", tl, mag) - acc(m, "none", tl, mag)
-                               for o in TRAIN_TOOLS if o != tl], axis=0)
+                off = np.mean(
+                    [
+                        acc(m, f"{o}|{reg}", tl, mag) - acc(m, "none", tl, mag)
+                        for o in TRAIN_TOOLS
+                        if o != tl
+                    ],
+                    axis=0,
+                )
                 print(f"  test {tl:12s} {ci(diag - off)}")
         lib0 = acc(m, "none", "librosa", "10") - clean0
         print(f"\nP1 ({m}): clean-only probe's loss under librosa +-10: {ci(lib0)}")
         for o in TRAIN_TOOLS:
             g = acc(m, f"{o}|small", "librosa", "10") - acc(m, "none", "librosa", "10")
             print(f"  gain from training on {o:12s} copies: {ci(g)}")
-        print(f"P3 ({m}): clean-only probe's change under resample +-10: "
-              f"{ci(acc(m, 'none', 'resample', '10') - clean0)}")
+        print(
+            f"P3 ({m}): clean-only probe's change under resample +-10: "
+            f"{ci(acc(m, 'none', 'resample', '10') - clean0)}"
+        )
 
 
 if not FIT_ONLY:

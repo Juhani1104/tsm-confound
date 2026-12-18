@@ -16,7 +16,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from paths import RESULTS  # noqa: E402
 
 SMOKE = os.environ.get("SMOKE") == "1"
-PATH = sys.argv[1] if len(sys.argv) > 1 else f"{RESULTS}/bt_tool_matrix{'_smoke' if SMOKE else ''}.jsonl"
+PATH = (
+    sys.argv[1]
+    if len(sys.argv) > 1
+    else f"{RESULTS}/bt_tool_matrix{'_smoke' if SMOKE else ''}.jsonl"
+)
 SMOKE = SMOKE or PATH.endswith("_smoke.jsonl")
 CONDS = ("asis", "fixed", "notempo", "spectempo")
 B, BOOT_SEED = 10_000, 0
@@ -24,7 +28,9 @@ B, BOOT_SEED = 10_000, 0
 rows = [json.loads(line) for line in open(PATH)]
 models = sorted(rows[0]["f"]["clean"])
 keys = list(rows[0]["f"])
-F = {k: np.array([[r["f"][k][m] for m in models] for r in rows]) for k in keys}  # track x model
+F = {
+    k: np.array([[r["f"][k][m] for m in models] for r in rows]) for k in keys
+}  # track x model
 print(f"{PATH}\ntracks {len(rows)}, models {len(models)}: {' '.join(models)}")
 
 if SMOKE:
@@ -54,7 +60,9 @@ def gain(cond, kind, tool, seed=None):
 
 
 rng = np.random.default_rng(BOOT_SEED)
-IDX = rng.integers(0, len(rows), size=(B, len(rows)))  # one resampling plan for every statistic
+IDX = rng.integers(
+    0, len(rows), size=(B, len(rows))
+)  # one resampling plan for every statistic
 
 
 def summary(v):
@@ -70,18 +78,31 @@ def show(label, v):
     return lo, p
 
 
-print("\n== PRIMARY: G_asis(rbsmall) - G_asis(resample), F points; passes if the interval is above 0 and all 3 seeds are positive")
-lo, _ = show("G_asis(rbsmall) - G_asis(resample)", gain("asis", "tempo", "rbsmall") - gain("asis", "tempo", "resample"))
-per_seed = [100 * (gain("asis", "tempo", "rbsmall", s) - gain("asis", "tempo", "resample", s)).mean() for s in (0, 1, 2)]
+print(
+    "\n== PRIMARY: G_asis(rbsmall) - G_asis(resample), F points; passes if the interval is above 0 and all 3 seeds are positive"
+)
+lo, _ = show(
+    "G_asis(rbsmall) - G_asis(resample)",
+    gain("asis", "tempo", "rbsmall") - gain("asis", "tempo", "resample"),
+)
+per_seed = [
+    100
+    * (
+        gain("asis", "tempo", "rbsmall", s) - gain("asis", "tempo", "resample", s)
+    ).mean()
+    for s in (0, 1, 2)
+]
 print("  per seed: " + " ".join(f"{v:+.2f}" for v in per_seed))
 print(f"  -> {'PASS' if lo > 0 and min(per_seed) > 0 else 'FAIL'}")
 
 print("\n== SECONDARY (one-sided, Holm over two, alpha 0.05)")
 sec = {
-    "S1 G_fixed(rbsmall) - G_fixed(resample)": gain("fixed", "tempo", "rbsmall") - gain("fixed", "tempo", "resample"),
+    "S1 G_fixed(rbsmall) - G_fixed(resample)": gain("fixed", "tempo", "rbsmall")
+    - gain("fixed", "tempo", "resample"),
     "S2 [L_spec(rb)-L_spec(res)] - [L_asis(rb)-L_asis(res)]": (
         loss("spectempo", "tempo", "rbsmall") - loss("spectempo", "tempo", "resample")
-    ) - (loss("asis", "tempo", "rbsmall") - loss("asis", "tempo", "resample")),
+    )
+    - (loss("asis", "tempo", "rbsmall") - loss("asis", "tempo", "resample")),
 }
 ps = {k: show(k, v)[1] for k, v in sec.items()}
 order = sorted(ps, key=ps.get)
@@ -89,25 +110,48 @@ reject = True
 for i, k in enumerate(order):
     thr = 0.05 / (len(order) - i)
     reject = reject and ps[k] <= thr
-    print(f"  Holm: {k[:2]} p {ps[k]:.4f} vs {thr:.3f} -> {'reject H0' if reject else 'not rejected'}")
+    print(
+        f"  Holm: {k[:2]} p {ps[k]:.4f} vs {thr:.3f} -> {'reject H0' if reject else 'not rejected'}"
+    )
 
 print("\n== EXPLORATORY")
 print(" primary contrast with other tempo tools in place of rbsmall:")
 for t in ("rubberband", "librosa", "torchaudio", "signalsmith"):
-    show(f"G_asis({t}) - G_asis(resample)", gain("asis", "tempo", t) - gain("asis", "tempo", "resample"))
+    show(
+        f"G_asis({t}) - G_asis(resample)",
+        gain("asis", "tempo", t) - gain("asis", "tempo", "resample"),
+    )
 print(" gains per condition and tempo tool (G_c(T) = L(notempo,T) - L(c,T)):")
 for c in ("asis", "fixed", "spectempo"):
-    for t in ("rbsmall", "rubberband", "librosa", "torchaudio", "signalsmith", "resample"):
+    for t in (
+        "rbsmall",
+        "rubberband",
+        "librosa",
+        "torchaudio",
+        "signalsmith",
+        "resample",
+    ):
         show(f"G_{c}({t})", gain(c, "tempo", t))
 print(" asis vs fixed (L(fixed) - L(asis)) per tempo tool:")
 for t in ("rbsmall", "rubberband", "librosa", "signalsmith", "resample"):
-    show(f"L_fixed({t}) - L_asis({t})", loss("fixed", "tempo", t) - loss("asis", "tempo", t))
-print(" pitch negative control (same pitch augmentation in every condition; expected near 0):")
+    show(
+        f"L_fixed({t}) - L_asis({t})",
+        loss("fixed", "tempo", t) - loss("asis", "tempo", t),
+    )
+print(
+    " pitch negative control (same pitch augmentation in every condition; expected near 0):"
+)
 for c in ("asis", "fixed", "spectempo"):
-    show(f"G_{c}(pbpitch) - G_{c}(resample) [pitch]", gain(c, "pitch", "pbpitch") - gain(c, "pitch", "resample"))
+    show(
+        f"G_{c}(pbpitch) - G_{c}(resample) [pitch]",
+        gain(c, "pitch", "pbpitch") - gain(c, "pitch", "resample"),
+    )
 print(" primary contrast per seed (seed s of asis against seed s of notempo):")
 for s in (0, 1, 2):
-    show(f"seed {s}", gain("asis", "tempo", "rbsmall", s) - gain("asis", "tempo", "resample", s))
+    show(
+        f"seed {s}",
+        gain("asis", "tempo", "rbsmall", s) - gain("asis", "tempo", "resample", s),
+    )
 print(" losses L(c, T) per condition (clean minus shifted):")
 for c in CONDS:
     for t in ("rbsmall", "librosa", "signalsmith", "resample"):

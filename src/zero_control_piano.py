@@ -57,7 +57,11 @@ MODEL = os.environ.get("PIANO_MODEL", "kong")
 SHIFTS = os.environ.get("SHIFTS", "zero,mag").replace(" ", "").split(",")
 assert MODEL in ("kong", "edwards"), MODEL
 assert SHIFTS and set(SHIFTS) <= {"zero", "one", "mag"}, SHIFTS
-SUFFIX = "" if (MODEL, SHIFTS) == ("kong", ["zero", "mag"]) else f"_{MODEL}_{'_'.join(SHIFTS)}"
+SUFFIX = (
+    ""
+    if (MODEL, SHIFTS) == ("kong", ["zero", "mag"])
+    else f"_{MODEL}_{'_'.join(SHIFTS)}"
+)
 TAG = SUFFIX + ("_smoke" if SMOKE else "")
 OUT = f"{RESULTS}/zero_control_piano{TAG}.jsonl"
 NOTES = f"{RESULTS}/zero_control_piano{TAG}_notes.jsonl"
@@ -104,7 +108,9 @@ def distance(x, y):
     """How far y is from x: length ratio, max abs difference and SNR (dB) on the common span."""
     n = min(len(x), len(y))
     d = y[:n].astype(np.float64) - x[:n]
-    snr = 10 * np.log10(np.sum(x[:n].astype(np.float64) ** 2) / max(np.sum(d**2), 1e-30))
+    snr = 10 * np.log10(
+        np.sum(x[:n].astype(np.float64) ** 2) / max(np.sum(d**2), 1e-30)
+    )
     return {
         "len_ratio": round(len(y) / len(x), 6),
         "max_abs": float(np.abs(d).max()),
@@ -123,7 +129,9 @@ spent = []
 with open(OUT, "a") as fout, open(NOTES, "a") as fnotes:
     for k, r in enumerate(pick[:N]):
         n = sorted(
-            pretty_midi.PrettyMIDI(f"{MAESTRO}/{r['midi_filename']}").instruments[0].notes,
+            pretty_midi.PrettyMIDI(f"{MAESTRO}/{r['midi_filename']}")
+            .instruments[0]
+            .notes,
             key=lambda v: v.start,
         )
         ref = (np.array([v.start for v in n]), np.array([v.pitch for v in n]))
@@ -135,8 +143,13 @@ with open(OUT, "a") as fout, open(NOTES, "a") as fnotes:
                 continue
             t0 = time.time()
             x, _ = librosa.load(path, sr=SR, mono=True, duration=DUR + 3)
-            row = {"dataset": ds, "piece": k, "year": r["year"], "mag": round(mags[k], 4),
-                   "model": MODEL}
+            row = {
+                "dataset": ds,
+                "piece": k,
+                "year": r["year"],
+                "mag": round(mags[k], 4),
+                "model": MODEL,
+            }
             notes = {"dataset": ds, "piece": k, "lag": lag, "model": MODEL}
             est = []
             row["clean"] = f1(x, ref, 1.0, lag, est)
@@ -159,7 +172,11 @@ with open(OUT, "a") as fout, open(NOTES, "a") as fnotes:
                 f"|c| {mags[k]:.1f}",
                 f"clean {row['clean']:.2f}",
                 " ".join(
-                    f"{tl} " + "/".join(f"{row[f'{tl}|{nm}'] - row['clean']:+.1f}" for nm, _ in versions(k))
+                    f"{tl} "
+                    + "/".join(
+                        f"{row[f'{tl}|{nm}'] - row['clean']:+.1f}"
+                        for nm, _ in versions(k)
+                    )
                     for tl in TOOLS
                 ),
                 f"({time.time() - t0:.0f} s)",

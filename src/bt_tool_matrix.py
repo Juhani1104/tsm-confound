@@ -101,7 +101,14 @@ AUDIO = DATA / "gtzan_audio" / "genres"
 ANN = BT / "annotations" / "gtzan" / "annotations" / "beats"
 SEED = 2027
 SR, AUG_SR = 22050, 44100
-TEMPO_TOOLS = ("rbsmall", "rubberband", "librosa", "torchaudio", "signalsmith", "resample")
+TEMPO_TOOLS = (
+    "rbsmall",
+    "rubberband",
+    "librosa",
+    "torchaudio",
+    "signalsmith",
+    "resample",
+)
 PITCH_TOOLS = ("pbpitch", "librosa", "signalsmith", "resample")
 WORKERS = int(os.environ.get("WORKERS", "10"))
 
@@ -147,7 +154,9 @@ def versions(row):
     up = soxr.resample(x, SR, AUG_SR).astype(np.float32)
 
     def down(y):
-        return soxr.resample(np.asarray(y, dtype=np.float32), AUG_SR, SR).astype(np.float32)
+        return soxr.resample(np.asarray(y, dtype=np.float32), AUG_SR, SR).astype(
+            np.float32
+        )
 
     out = [("clean", down(up), 1.0)]
     s, c = row["tempo_pct"], row["pitch_cents"]
@@ -159,7 +168,9 @@ def versions(row):
         cents = sign * c
         for tool in PITCH_TOOLS:
             if tool == "pbpitch":
-                board = pedalboard.Pedalboard([pedalboard.PitchShift(semitones=cents / 100)])
+                board = pedalboard.Pedalboard(
+                    [pedalboard.PitchShift(semitones=cents / 100)]
+                )
                 y, scale = board(up[None], AUG_SR)[0], 1.0
             else:
                 y, scale = transforms.pitch(up, AUG_SR, cents, tool)
@@ -203,7 +214,10 @@ def main():
     print(f"{len(models)} models, {len(todo)} of {len(rows)} tracks to do", flush=True)
 
     t0 = time.time()
-    with ProcessPoolExecutor(WORKERS, mp_context=get_context("spawn")) as pool, open(OUT, "a") as fout:
+    with (
+        ProcessPoolExecutor(WORKERS, mp_context=get_context("spawn")) as pool,
+        open(OUT, "a") as fout,
+    ):
         for k, (row, vers) in enumerate(bounded_map(pool, versions, todo, 2 * WORKERS)):
             if vers is None:
                 print(row["track"], "audio failed to load: dropped", flush=True)
@@ -224,7 +238,10 @@ def main():
             fout.write(json.dumps(rec) + "\n")
             fout.flush()
             if k % 20 == 0:
-                print(f"{k + 1}/{len(todo)} {row['track']} {time.time() - t0:.0f} s", flush=True)
+                print(
+                    f"{k + 1}/{len(todo)} {row['track']} {time.time() - t0:.0f} s",
+                    flush=True,
+                )
 
 
 if __name__ == "__main__":

@@ -66,18 +66,32 @@ def maestro_rows():
 
 def select():
     if os.path.exists(LIST):
-        sys.exit(f"{LIST} exists; delete it to draw again (the list should be drawn once)")
+        sys.exit(
+            f"{LIST} exists; delete it to draw again (the list should be drawn once)"
+        )
     used = {r["audio_filename"] for r in json.load(open(MAESTRO_PICK))}
     cand = sorted(
-        (r for r in maestro_rows()
-         if r["split"] == "test" and r["audio_filename"] not in used and float(r["duration"]) >= 95),
+        (
+            r
+            for r in maestro_rows()
+            if r["split"] == "test"
+            and r["audio_filename"] not in used
+            and float(r["duration"]) >= 95
+        ),
         key=lambda r: r["audio_filename"],
     )
     rng = np.random.default_rng(SEED)
     chosen = [cand[i] for i in sorted(rng.choice(len(cand), N_HOLDOUT, replace=False))]
-    out = [dict(audio_filename=r["audio_filename"], midi_filename=r["midi_filename"],
-                year=str(r["year"]), title=r.get("canonical_title", ""),
-                mag=round(float(rng.uniform(1, 10)), 4)) for r in chosen]
+    out = [
+        dict(
+            audio_filename=r["audio_filename"],
+            midi_filename=r["midi_filename"],
+            year=str(r["year"]),
+            title=r.get("canonical_title", ""),
+            mag=round(float(rng.uniform(1, 10)), 4),
+        )
+        for r in chosen
+    ]
     json.dump(out, open(LIST, "w"), indent=1)
     print(f"{len(cand)} candidates; wrote {len(out)} pieces to {LIST}")
     for r in out:
@@ -110,20 +124,28 @@ def summary(rows):
     def chg(r, m, tl):
         return (r[m][f"{tl}|up"] + r[m][f"{tl}|down"]) / 2 - r[m]["clean"]
 
-    print(f"\n{len(rows)} pieces; clean F1 Kong {np.mean([r['kong']['clean'] for r in rows]):.2f}, "
-          f"Edwards {np.mean([r['edwards']['clean'] for r in rows]):.2f}")
+    print(
+        f"\n{len(rows)} pieces; clean F1 Kong {np.mean([r['kong']['clean'] for r in rows]):.2f}, "
+        f"Edwards {np.mean([r['edwards']['clean'] for r in rows]):.2f}"
+    )
     adv = {}
     for tl in TOOLS:
         k = [chg(r, "kong", tl) for r in rows]
         e = [chg(r, "edwards", tl) for r in rows]
         adv[tl] = np.subtract(e, k)
-        print(f"  {tl:12s} Kong {ci(k)[0]:+6.2f}  Edwards {ci(e)[0]:+6.2f}  "
-              "Edwards advantage {:+6.2f} [{:+6.2f},{:+6.2f}]".format(*ci(adv[tl])))
+        print(
+            f"  {tl:12s} Kong {ci(k)[0]:+6.2f}  Edwards {ci(e)[0]:+6.2f}  "
+            "Edwards advantage {:+6.2f} [{:+6.2f},{:+6.2f}]".format(*ci(adv[tl]))
+        )
     m, lo, hi = ci(adv["librosa"] - adv["resample"])
-    print(f"\nPRIMARY  advantage(librosa) - advantage(resample): {m:+.2f} [{lo:+.2f}, {hi:+.2f}]"
-          f" -> claim {'holds' if lo > 0 else 'NOT supported'}")
+    print(
+        f"\nPRIMARY  advantage(librosa) - advantage(resample): {m:+.2f} [{lo:+.2f}, {hi:+.2f}]"
+        f" -> claim {'holds' if lo > 0 else 'NOT supported'}"
+    )
     m, lo, hi = ci(adv["signalsmith"] - adv["resample"])
-    print(f"secondary advantage(signalsmith) - advantage(resample): {m:+.2f} [{lo:+.2f}, {hi:+.2f}]")
+    print(
+        f"secondary advantage(signalsmith) - advantage(resample): {m:+.2f} [{lo:+.2f}, {hi:+.2f}]"
+    )
 
 
 if "--select" in sys.argv:
@@ -141,17 +163,27 @@ from piano_models import load  # noqa: E402
 
 pieces = json.load(open(LIST))[: 2 if SMOKE else None]
 models = {"kong": load("kong"), "edwards": load("edwards")}
-done = {r["audio_filename"] for r in map(json.loads, open(OUT))} if os.path.exists(OUT) else set()
+done = (
+    {r["audio_filename"] for r in map(json.loads, open(OUT))}
+    if os.path.exists(OUT)
+    else set()
+)
 spent = []
 with open(OUT, "a") as fout:
     for p in pieces:
         if p["audio_filename"] in done:
             continue
         t0 = time.time()
-        n = sorted(pretty_midi.PrettyMIDI(f"{MAESTRO}/{p['midi_filename']}").instruments[0].notes,
-                   key=lambda v: v.start)
+        n = sorted(
+            pretty_midi.PrettyMIDI(f"{MAESTRO}/{p['midi_filename']}")
+            .instruments[0]
+            .notes,
+            key=lambda v: v.start,
+        )
         ref = (np.array([v.start for v in n]), np.array([v.pitch for v in n]))
-        x, _ = librosa.load(f"{MAESTRO}/{p['audio_filename']}", sr=SR, mono=True, duration=DUR + 3)
+        x, _ = librosa.load(
+            f"{MAESTRO}/{p['audio_filename']}", sr=SR, mono=True, duration=DUR + 3
+        )
         row = {"audio_filename": p["audio_filename"], "mag": p["mag"]}
         for m in models:
             row[m] = {"clean": f1(models[m], x, ref, 1.0)}
@@ -164,10 +196,15 @@ with open(OUT, "a") as fout:
         fout.flush()
         spent.append(time.time() - t0)
         left = len(pieces) - len(done) - len(spent)
-        print(f"{p['audio_filename'][:60]}  |c| {p['mag']:.1f}  "
-              + "  ".join(f"{m} clean {row[m]['clean']:.1f} vocoder "
-                          f"{(row[m]['librosa|up'] + row[m]['librosa|down']) / 2 - row[m]['clean']:+.1f}"
-                          for m in models)
-              + f"  ({spent[-1]:.0f} s, about {np.mean(spent) * left / 60:.0f} min left)", flush=True)
+        print(
+            f"{p['audio_filename'][:60]}  |c| {p['mag']:.1f}  "
+            + "  ".join(
+                f"{m} clean {row[m]['clean']:.1f} vocoder "
+                f"{(row[m]['librosa|up'] + row[m]['librosa|down']) / 2 - row[m]['clean']:+.1f}"
+                for m in models
+            )
+            + f"  ({spent[-1]:.0f} s, about {np.mean(spent) * left / 60:.0f} min left)",
+            flush=True,
+        )
 
 summary([json.loads(l) for l in open(OUT)])

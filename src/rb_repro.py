@@ -115,7 +115,7 @@ def report(name, y, x, sr, t0, burst, factor=1.0):
     print(
         f"{name:44s} len {len(y) / len(x) * factor:.4f} | onset "
         + " ".join(f"{expected[j]:.0f}s:{on[j]:+6.1f}" for j in k)
-        + f" | xcorr "
+        + " | xcorr "
         + " ".join(f"{expected[j]:.0f}s:{xc[j]:+6.1f}" for j in k)
         + f" | max|onset-xcorr| {np.nanmax(np.abs(on - xc)):.1f} | slope {slope:+.2f} ms/s",
         flush=True,

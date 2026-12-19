@@ -1,0 +1,642 @@
+[
+  {
+    "id": 182,
+    "label": "Rock"
+  },
+  {
+    "id": 708,
+    "label": "International"
+  },
+  {
+    "id": 7376,
+    "label": "Experimental"
+  },
+  {
+    "id": 7393,
+    "label": "Experimental"
+  },
+  {
+    "id": 10382,
+    "label": "Folk"
+  },
+  {
+    "id": 10442,
+    "label": "Folk"
+  },
+  {
+    "id": 10480,
+    "label": "Folk"
+  },
+  {
+    "id": 10678,
+    "label": "Folk"
+  },
+  {
+    "id": 11019,
+    "label": "Experimental"
+  },
+  {
+    "id": 11504,
+    "label": "Folk"
+  },
+  {
+    "id": 11508,
+    "label": "Folk"
+  },
+  {
+    "id": 12067,
+    "label": "Folk"
+  },
+  {
+    "id": 12387,
+    "label": "Pop"
+  },
+  {
+    "id": 12488,
+    "label": "Folk"
+  },
+  {
+    "id": 12489,
+    "label": "Folk"
+  },
+  {
+    "id": 12521,
+    "label": "Rock"
+  },
+  {
+    "id": 13666,
+    "label": "Rock"
+  },
+  {
+    "id": 14604,
+    "label": "International"
+  },
+  {
+    "id": 14653,
+    "label": "Rock"
+  },
+  {
+    "id": 14690,
+    "label": "Experimental"
+  },
+  {
+    "id": 14738,
+    "label": "Rock"
+  },
+  {
+    "id": 14741,
+    "label": "Rock"
+  },
+  {
+    "id": 14745,
+    "label": "Rock"
+  },
+  {
+    "id": 16338,
+    "label": "Pop"
+  },
+  {
+    "id": 20296,
+    "label": "Experimental"
+  },
+  {
+    "id": 20667,
+    "label": "Electronic"
+  },
+  {
+    "id": 22000,
+    "label": "Pop"
+  },
+  {
+    "id": 23010,
+    "label": "Electronic"
+  },
+  {
+    "id": 23041,
+    "label": "Rock"
+  },
+  {
+    "id": 26902,
+    "label": "Electronic"
+  },
+  {
+    "id": 26905,
+    "label": "Electronic"
+  },
+  {
+    "id": 28692,
+    "label": "Rock"
+  },
+  {
+    "id": 28802,
+    "label": "Pop"
+  },
+  {
+    "id": 30316,
+    "label": "Experimental"
+  },
+  {
+    "id": 35204,
+    "label": "Experimental"
+  },
+  {
+    "id": 35545,
+    "label": "Pop"
+  },
+  {
+    "id": 36096,
+    "label": "Electronic"
+  },
+  {
+    "id": 36961,
+    "label": "Pop"
+  },
+  {
+    "id": 38778,
+    "label": "International"
+  },
+  {
+    "id": 38781,
+    "label": "International"
+  },
+  {
+    "id": 38782,
+    "label": "International"
+  },
+  {
+    "id": 38817,
+    "label": "International"
+  },
+  {
+    "id": 38818,
+    "label": "International"
+  },
+  {
+    "id": 38820,
+    "label": "International"
+  },
+  {
+    "id": 38823,
+    "label": "International"
+  },
+  {
+    "id": 39317,
+    "label": "Experimental"
+  },
+  {
+    "id": 40229,
+    "label": "Folk"
+  },
+  {
+    "id": 40233,
+    "label": "Folk"
+  },
+  {
+    "id": 40235,
+    "label": "Folk"
+  },
+  {
+    "id": 40238,
+    "label": "Folk"
+  },
+  {
+    "id": 40244,
+    "label": "Folk"
+  },
+  {
+    "id": 41019,
+    "label": "International"
+  },
+  {
+    "id": 42129,
+    "label": "Experimental"
+  },
+  {
+    "id": 42135,
+    "label": "Experimental"
+  },
+  {
+    "id": 43520,
+    "label": "International"
+  },
+  {
+    "id": 45934,
+    "label": "Experimental"
+  },
+  {
+    "id": 47471,
+    "label": "Rock"
+  },
+  {
+    "id": 48293,
+    "label": "Electronic"
+  },
+  {
+    "id": 49477,
+    "label": "Pop"
+  },
+  {
+    "id": 50754,
+    "label": "Rock"
+  },
+  {
+    "id": 53228,
+    "label": "Pop"
+  },
+  {
+    "id": 53587,
+    "label": "Folk"
+  },
+  {
+    "id": 53589,
+    "label": "Folk"
+  },
+  {
+    "id": 60871,
+    "label": "International"
+  },
+  {
+    "id": 60875,
+    "label": "International"
+  },
+  {
+    "id": 63161,
+    "label": "Experimental"
+  },
+  {
+    "id": 63250,
+    "label": "Folk"
+  },
+  {
+    "id": 63251,
+    "label": "Folk"
+  },
+  {
+    "id": 63252,
+    "label": "Folk"
+  },
+  {
+    "id": 63457,
+    "label": "Folk"
+  },
+  {
+    "id": 66537,
+    "label": "Rock"
+  },
+  {
+    "id": 67333,
+    "label": "Pop"
+  },
+  {
+    "id": 68537,
+    "label": "Experimental"
+  },
+  {
+    "id": 68896,
+    "label": "Electronic"
+  },
+  {
+    "id": 69222,
+    "label": "Electronic"
+  },
+  {
+    "id": 71372,
+    "label": "Rock"
+  },
+  {
+    "id": 71420,
+    "label": "Electronic"
+  },
+  {
+    "id": 73519,
+    "label": "Rock"
+  },
+  {
+    "id": 73521,
+    "label": "Rock"
+  },
+  {
+    "id": 74002,
+    "label": "Pop"
+  },
+  {
+    "id": 76128,
+    "label": "Pop"
+  },
+  {
+    "id": 76130,
+    "label": "Pop"
+  },
+  {
+    "id": 76131,
+    "label": "Pop"
+  },
+  {
+    "id": 85308,
+    "label": "Pop"
+  },
+  {
+    "id": 85600,
+    "label": "Pop"
+  },
+  {
+    "id": 86037,
+    "label": "Instrumental"
+  },
+  {
+    "id": 86415,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 89445,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 93519,
+    "label": "Electronic"
+  },
+  {
+    "id": 93520,
+    "label": "Electronic"
+  },
+  {
+    "id": 94101,
+    "label": "Rock"
+  },
+  {
+    "id": 95486,
+    "label": "Pop"
+  },
+  {
+    "id": 103521,
+    "label": "Instrumental"
+  },
+  {
+    "id": 103523,
+    "label": "Instrumental"
+  },
+  {
+    "id": 104434,
+    "label": "Experimental"
+  },
+  {
+    "id": 106629,
+    "label": "Instrumental"
+  },
+  {
+    "id": 106877,
+    "label": "Rock"
+  },
+  {
+    "id": 108456,
+    "label": "Pop"
+  },
+  {
+    "id": 108495,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 108527,
+    "label": "Electronic"
+  },
+  {
+    "id": 108528,
+    "label": "Electronic"
+  },
+  {
+    "id": 108529,
+    "label": "Electronic"
+  },
+  {
+    "id": 108532,
+    "label": "Electronic"
+  },
+  {
+    "id": 108845,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 110082,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 110768,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 110772,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 110776,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 110777,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 110779,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 111149,
+    "label": "Instrumental"
+  },
+  {
+    "id": 111150,
+    "label": "Instrumental"
+  },
+  {
+    "id": 111216,
+    "label": "Experimental"
+  },
+  {
+    "id": 111937,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 114223,
+    "label": "Instrumental"
+  },
+  {
+    "id": 115011,
+    "label": "Instrumental"
+  },
+  {
+    "id": 116175,
+    "label": "Instrumental"
+  },
+  {
+    "id": 116176,
+    "label": "Instrumental"
+  },
+  {
+    "id": 116177,
+    "label": "Instrumental"
+  },
+  {
+    "id": 116388,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 117887,
+    "label": "Rock"
+  },
+  {
+    "id": 117943,
+    "label": "International"
+  },
+  {
+    "id": 118505,
+    "label": "Experimental"
+  },
+  {
+    "id": 121915,
+    "label": "International"
+  },
+  {
+    "id": 122106,
+    "label": "Experimental"
+  },
+  {
+    "id": 122511,
+    "label": "Instrumental"
+  },
+  {
+    "id": 124393,
+    "label": "Rock"
+  },
+  {
+    "id": 126241,
+    "label": "Instrumental"
+  },
+  {
+    "id": 127184,
+    "label": "Pop"
+  },
+  {
+    "id": 127186,
+    "label": "Pop"
+  },
+  {
+    "id": 127484,
+    "label": "Experimental"
+  },
+  {
+    "id": 128878,
+    "label": "Experimental"
+  },
+  {
+    "id": 128882,
+    "label": "Experimental"
+  },
+  {
+    "id": 131934,
+    "label": "International"
+  },
+  {
+    "id": 131936,
+    "label": "International"
+  },
+  {
+    "id": 133772,
+    "label": "Rock"
+  },
+  {
+    "id": 134794,
+    "label": "Instrumental"
+  },
+  {
+    "id": 134795,
+    "label": "Instrumental"
+  },
+  {
+    "id": 138018,
+    "label": "Instrumental"
+  },
+  {
+    "id": 138026,
+    "label": "Instrumental"
+  },
+  {
+    "id": 139934,
+    "label": "Electronic"
+  },
+  {
+    "id": 139937,
+    "label": "Electronic"
+  },
+  {
+    "id": 140620,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 140621,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 140626,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 141616,
+    "label": "Electronic"
+  },
+  {
+    "id": 141617,
+    "label": "Electronic"
+  },
+  {
+    "id": 141618,
+    "label": "Electronic"
+  },
+  {
+    "id": 142359,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 142536,
+    "label": "International"
+  },
+  {
+    "id": 142539,
+    "label": "International"
+  },
+  {
+    "id": 144214,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 145457,
+    "label": "Instrumental"
+  },
+  {
+    "id": 145475,
+    "label": "Instrumental"
+  },
+  {
+    "id": 148002,
+    "label": "Instrumental"
+  },
+  {
+    "id": 148028,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 148430,
+    "label": "International"
+  },
+  {
+    "id": 149623,
+    "label": "Hip-Hop"
+  },
+  {
+    "id": 150018,
+    "label": "Pop"
+  },
+  {
+    "id": 154307,
+    "label": "Hip-Hop"
+  }
+]

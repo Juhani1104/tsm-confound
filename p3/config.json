@@ -1,0 +1,14 @@
+{
+  "dataset": "CIFAR-10 python version, training batches only (data_batch_1..5)",
+  "archive_url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+  "archive_md5": "c58f30108f718f92721af3b95e74349a",
+  "select_seed": 0,
+  "per_class_full": 100,
+  "per_class_smoke": 2,
+  "blur_sigma": [0, 0.01, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 3.0],
+  "noise_sigma": [0, 0.001, 0.005, 0.01, 0.02, 0.05, 0.1],
+  "noise_seeds": [0, 1],
+  "jpeg_quality": [100, 95, 90, 75, 50, 25],
+  "harmonized_truncate": 4.0,
+  "example_indices_in_sample": [0, 100, 200, 300, 400, 500]
+}

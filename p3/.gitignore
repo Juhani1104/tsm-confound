@@ -1,0 +1,7 @@
+.venv/
+# example image stacks (the figures are drawn from them; rewritten by every run)
+results/examples_*.npz
+# per-image smoke rows (4 seconds to rewrite); the smoke summary and checks are kept
+results/*_smoke.csv.gz
+results/summary_*_smoke.csv
+results/noise_pooled_smoke.json

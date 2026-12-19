@@ -1,0 +1,1233 @@
+{
+ "blur": {
+  "kernels": {
+   "0": {
+    "cv2_native_u8_ksize": null,
+    "cv2_native_f32_ksize": null,
+    "scipy_radius": 0,
+    "harmonized_ksize": 1,
+    "cv2_native_supported": false,
+    "cv2_u8_kernel_q8": null
+   },
+   "0.01": {
+    "cv2_native_u8_ksize": 1,
+    "cv2_native_f32_ksize": 1,
+    "scipy_radius": 0,
+    "harmonized_ksize": 1,
+    "cv2_native_supported": true,
+    "cv2_u8_kernel_q8": [
+     256.0
+    ]
+   },
+   "0.05": {
+    "cv2_native_u8_ksize": 1,
+    "cv2_native_f32_ksize": 1,
+    "scipy_radius": 0,
+    "harmonized_ksize": 1,
+    "cv2_native_supported": true,
+    "cv2_u8_kernel_q8": [
+     256.0
+    ]
+   },
+   "0.1": {
+    "cv2_native_u8_ksize": 3,
+    "cv2_native_f32_ksize": 3,
+    "scipy_radius": 0,
+    "harmonized_ksize": 1,
+    "cv2_native_supported": true,
+    "cv2_u8_kernel_q8": [
+     0.0,
+     256.0,
+     0.0
+    ]
+   },
+   "0.2": {
+    "cv2_native_u8_ksize": 3,
+    "cv2_native_f32_ksize": 3,
+    "scipy_radius": 1,
+    "harmonized_ksize": 3,
+    "cv2_native_supported": true,
+    "cv2_u8_kernel_q8": [
+     0.001,
+     255.998,
+     0.001
+    ]
+   },
+   "0.5": {
+    "cv2_native_u8_ksize": 5,
+    "cv2_native_f32_ksize": 5,
+    "scipy_radius": 2,
+    "harmonized_ksize": 5,
+    "cv2_native_supported": true,
+    "cv2_u8_kernel_q8": [
+     0.068,
+     27.251,
+     201.362,
+     27.251,
+     0.068
+    ]
+   },
+   "1.0": {
+    "cv2_native_u8_ksize": 7,
+    "cv2_native_f32_ksize": 9,
+    "scipy_radius": 4,
+    "harmonized_ksize": 9,
+    "cv2_native_supported": true,
+    "cv2_u8_kernel_q8": [
+     1.135,
+     13.825,
+     61.961,
+     102.157,
+     61.961,
+     13.825,
+     1.135
+    ]
+   },
+   "2.0": {
+    "cv2_native_u8_ksize": 13,
+    "cv2_native_f32_ksize": 17,
+    "scipy_radius": 8,
+    "harmonized_ksize": 17,
+    "cv2_native_supported": true,
+    "cv2_u8_kernel_q8": [
+     0.568,
+     2.246,
+     6.918,
+     16.595,
+     31.004,
+     45.111,
+     51.117,
+     45.111,
+     31.004,
+     16.595,
+     6.918,
+     2.246,
+     0.568
+    ]
+   },
+   "3.0": {
+    "cv2_native_u8_ksize": 19,
+    "cv2_native_f32_ksize": 25,
+    "scipy_radius": 12,
+    "harmonized_ksize": 25,
+    "cv2_native_supported": true,
+    "cv2_u8_kernel_q8": [
+     0.379,
+     0.974,
+     2.241,
+     4.614,
+     8.501,
+     14.016,
+     20.678,
+     27.3,
+     32.251,
+     34.093,
+     32.251,
+     27.3,
+     20.678,
+     14.016,
+     8.501,
+     4.614,
+     2.241,
+     0.974,
+     0.379
+    ]
+   }
+  },
+  "cv2_ipp_on_equals_off_uint8": true,
+  "cv2_ipp_on_equals_off_float32": true,
+  "cv2_default_hint_equals_accurate": true,
+  "cv2_default_hint_equals_approx": true,
+  "cv2_sigma0_ksize0_error": "OpenCV(5.1.0) /io/opencv/modules/imgproc/src/smooth.dispatch.cpp:292: error: (-215:Assertion failed) ksize.width > 0 && ksize.width % 2 == 1 && ksize.height > 0 && ksize.height % 2 == 1 in function 'createGaussianKernels'",
+  "skimage_output_dtype": "float64"
+ },
+ "jpeg": {
+  "default": {
+   "mean_bytes": {
+    "pil": 921.385,
+    "cv2": 1301.249,
+    "skimage": 921.385
+   },
+   "qtable_luma_first8": {
+    "pil": [
+     8,
+     6,
+     5,
+     8,
+     12,
+     20,
+     26,
+     31
+    ],
+    "cv2": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     4,
+     5,
+     6
+    ],
+    "skimage": [
+     8,
+     6,
+     5,
+     8,
+     12,
+     20,
+     26,
+     31
+    ]
+   },
+   "qtable_sum": {
+    "pil": [
+     1858,
+     2780
+    ],
+    "cv2": [
+     369,
+     558
+    ],
+    "skimage": [
+     1858,
+     2780
+    ]
+   },
+   "sampling_code": {
+    "pil": 2,
+    "cv2": 2,
+    "skimage": 2
+   },
+   "qtables_pil_equal_cv2": false,
+   "images_checked": 1000,
+   "bytes_identical_pct": {
+    "skimage_vs_pil": 100.0,
+    "cv2_vs_pil": 0.0
+   },
+   "qtables_identical_pct": {
+    "skimage_vs_pil": 100.0,
+    "cv2_vs_pil": 0.0
+   },
+   "sampling_codes_seen": {
+    "pil": [
+     2
+    ],
+    "cv2": [
+     2
+    ],
+    "skimage": [
+     2
+    ]
+   },
+   "bytes_identical_pct_skimage_vs_pil": 100.0,
+   "bytes_identical_pct_cv2_vs_pil": 0.0,
+   "scan_identical_pct_cv2_vs_pil": 0.0
+  },
+  "100": {
+   "mean_bytes": {
+    "pil": 1835.614,
+    "cv2": 1835.614,
+    "skimage": 1835.614,
+    "pil_420": 1835.614,
+    "cv2_420": 1835.614,
+    "pil_444": 2424.773,
+    "cv2_444": 2424.773
+   },
+   "qtable_luma_first8": {
+    "pil": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cv2": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "skimage": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "pil_420": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cv2_420": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "pil_444": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cv2_444": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "qtable_sum": {
+    "pil": [
+     64,
+     64
+    ],
+    "cv2": [
+     64,
+     64
+    ],
+    "skimage": [
+     64,
+     64
+    ],
+    "pil_420": [
+     64,
+     64
+    ],
+    "cv2_420": [
+     64,
+     64
+    ],
+    "pil_444": [
+     64,
+     64
+    ],
+    "cv2_444": [
+     64,
+     64
+    ]
+   },
+   "sampling_code": {
+    "pil": 2,
+    "cv2": 2,
+    "skimage": 2,
+    "pil_420": 2,
+    "cv2_420": 2,
+    "pil_444": 0,
+    "cv2_444": 0
+   },
+   "qtables_pil_equal_cv2": true,
+   "images_checked": 1000,
+   "bytes_identical_pct": {
+    "skimage_vs_pil": 100.0,
+    "cv2_vs_pil": 100.0,
+    "cv2_420_vs_pil_420": 100.0,
+    "cv2_444_vs_pil_444": 100.0,
+    "pil_420_vs_pil": 100.0,
+    "cv2_420_vs_cv2": 100.0
+   },
+   "qtables_identical_pct": {
+    "skimage_vs_pil": 100.0,
+    "cv2_vs_pil": 100.0,
+    "cv2_420_vs_pil_420": 100.0,
+    "cv2_444_vs_pil_444": 100.0,
+    "pil_420_vs_pil": 100.0,
+    "cv2_420_vs_cv2": 100.0
+   },
+   "sampling_codes_seen": {
+    "pil": [
+     2
+    ],
+    "cv2": [
+     2
+    ],
+    "skimage": [
+     2
+    ],
+    "pil_420": [
+     2
+    ],
+    "cv2_420": [
+     2
+    ],
+    "pil_444": [
+     0
+    ],
+    "cv2_444": [
+     0
+    ]
+   },
+   "bytes_identical_pct_skimage_vs_pil": 100.0,
+   "bytes_identical_pct_cv2_vs_pil": 100.0,
+   "scan_identical_pct_cv2_vs_pil": 100.0
+  },
+  "95": {
+   "mean_bytes": {
+    "pil": 1301.249,
+    "cv2": 1301.249,
+    "skimage": 1301.249,
+    "pil_420": 1301.249,
+    "cv2_420": 1301.249,
+    "pil_444": 1480.193,
+    "cv2_444": 1480.193
+   },
+   "qtable_luma_first8": {
+    "pil": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     4,
+     5,
+     6
+    ],
+    "cv2": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     4,
+     5,
+     6
+    ],
+    "skimage": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     4,
+     5,
+     6
+    ],
+    "pil_420": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     4,
+     5,
+     6
+    ],
+    "cv2_420": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     4,
+     5,
+     6
+    ],
+    "pil_444": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     4,
+     5,
+     6
+    ],
+    "cv2_444": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     4,
+     5,
+     6
+    ]
+   },
+   "qtable_sum": {
+    "pil": [
+     369,
+     558
+    ],
+    "cv2": [
+     369,
+     558
+    ],
+    "skimage": [
+     369,
+     558
+    ],
+    "pil_420": [
+     369,
+     558
+    ],
+    "cv2_420": [
+     369,
+     558
+    ],
+    "pil_444": [
+     369,
+     558
+    ],
+    "cv2_444": [
+     369,
+     558
+    ]
+   },
+   "sampling_code": {
+    "pil": 2,
+    "cv2": 2,
+    "skimage": 2,
+    "pil_420": 2,
+    "cv2_420": 2,
+    "pil_444": 0,
+    "cv2_444": 0
+   },
+   "qtables_pil_equal_cv2": true,
+   "images_checked": 1000,
+   "bytes_identical_pct": {
+    "skimage_vs_pil": 100.0,
+    "cv2_vs_pil": 100.0,
+    "cv2_420_vs_pil_420": 100.0,
+    "cv2_444_vs_pil_444": 100.0,
+    "pil_420_vs_pil": 100.0,
+    "cv2_420_vs_cv2": 100.0
+   },
+   "qtables_identical_pct": {
+    "skimage_vs_pil": 100.0,
+    "cv2_vs_pil": 100.0,
+    "cv2_420_vs_pil_420": 100.0,
+    "cv2_444_vs_pil_444": 100.0,
+    "pil_420_vs_pil": 100.0,
+    "cv2_420_vs_cv2": 100.0
+   },
+   "sampling_codes_seen": {
+    "pil": [
+     2
+    ],
+    "cv2": [
+     2
+    ],
+    "skimage": [
+     2
+    ],
+    "pil_420": [
+     2
+    ],
+    "cv2_420": [
+     2
+    ],
+    "pil_444": [
+     0
+    ],
+    "cv2_444": [
+     0
+    ]
+   },
+   "bytes_identical_pct_skimage_vs_pil": 100.0,
+   "bytes_identical_pct_cv2_vs_pil": 100.0,
+   "scan_identical_pct_cv2_vs_pil": 100.0
+  },
+  "90": {
+   "mean_bytes": {
+    "pil": 1108.628,
+    "cv2": 1108.628,
+    "skimage": 1108.628,
+    "pil_420": 1108.628,
+    "cv2_420": 1108.628,
+    "pil_444": 1231.56,
+    "cv2_444": 1231.56
+   },
+   "qtable_luma_first8": {
+    "pil": [
+     3,
+     2,
+     2,
+     3,
+     5,
+     8,
+     10,
+     12
+    ],
+    "cv2": [
+     3,
+     2,
+     2,
+     3,
+     5,
+     8,
+     10,
+     12
+    ],
+    "skimage": [
+     3,
+     2,
+     2,
+     3,
+     5,
+     8,
+     10,
+     12
+    ],
+    "pil_420": [
+     3,
+     2,
+     2,
+     3,
+     5,
+     8,
+     10,
+     12
+    ],
+    "cv2_420": [
+     3,
+     2,
+     2,
+     3,
+     5,
+     8,
+     10,
+     12
+    ],
+    "pil_444": [
+     3,
+     2,
+     2,
+     3,
+     5,
+     8,
+     10,
+     12
+    ],
+    "cv2_444": [
+     3,
+     2,
+     2,
+     3,
+     5,
+     8,
+     10,
+     12
+    ]
+   },
+   "qtable_sum": {
+    "pil": [
+     736,
+     1110
+    ],
+    "cv2": [
+     736,
+     1110
+    ],
+    "skimage": [
+     736,
+     1110
+    ],
+    "pil_420": [
+     736,
+     1110
+    ],
+    "cv2_420": [
+     736,
+     1110
+    ],
+    "pil_444": [
+     736,
+     1110
+    ],
+    "cv2_444": [
+     736,
+     1110
+    ]
+   },
+   "sampling_code": {
+    "pil": 2,
+    "cv2": 2,
+    "skimage": 2,
+    "pil_420": 2,
+    "cv2_420": 2,
+    "pil_444": 0,
+    "cv2_444": 0
+   },
+   "qtables_pil_equal_cv2": true,
+   "images_checked": 1000,
+   "bytes_identical_pct": {
+    "skimage_vs_pil": 100.0,
+    "cv2_vs_pil": 100.0,
+    "cv2_420_vs_pil_420": 100.0,
+    "cv2_444_vs_pil_444": 100.0,
+    "pil_420_vs_pil": 100.0,
+    "cv2_420_vs_cv2": 100.0
+   },
+   "qtables_identical_pct": {
+    "skimage_vs_pil": 100.0,
+    "cv2_vs_pil": 100.0,
+    "cv2_420_vs_pil_420": 100.0,
+    "cv2_444_vs_pil_444": 100.0,
+    "pil_420_vs_pil": 100.0,
+    "cv2_420_vs_cv2": 100.0
+   },
+   "sampling_codes_seen": {
+    "pil": [
+     2
+    ],
+    "cv2": [
+     2
+    ],
+    "skimage": [
+     2
+    ],
+    "pil_420": [
+     2
+    ],
+    "cv2_420": [
+     2
+    ],
+    "pil_444": [
+     0
+    ],
+    "cv2_444": [
+     0
+    ]
+   },
+   "bytes_identical_pct_skimage_vs_pil": 100.0,
+   "bytes_identical_pct_cv2_vs_pil": 100.0,
+   "scan_identical_pct_cv2_vs_pil": 100.0
+  },
+  "75": {
+   "mean_bytes": {
+    "pil": 921.385,
+    "cv2": 921.385,
+    "skimage": 921.385,
+    "pil_420": 921.385,
+    "cv2_420": 921.385,
+    "pil_444": 989.874,
+    "cv2_444": 989.874
+   },
+   "qtable_luma_first8": {
+    "pil": [
+     8,
+     6,
+     5,
+     8,
+     12,
+     20,
+     26,
+     31
+    ],
+    "cv2": [
+     8,
+     6,
+     5,
+     8,
+     12,
+     20,
+     26,
+     31
+    ],
+    "skimage": [
+     8,
+     6,
+     5,
+     8,
+     12,
+     20,
+     26,
+     31
+    ],
+    "pil_420": [
+     8,
+     6,
+     5,
+     8,
+     12,
+     20,
+     26,
+     31
+    ],
+    "cv2_420": [
+     8,
+     6,
+     5,
+     8,
+     12,
+     20,
+     26,
+     31
+    ],
+    "pil_444": [
+     8,
+     6,
+     5,
+     8,
+     12,
+     20,
+     26,
+     31
+    ],
+    "cv2_444": [
+     8,
+     6,
+     5,
+     8,
+     12,
+     20,
+     26,
+     31
+    ]
+   },
+   "qtable_sum": {
+    "pil": [
+     1858,
+     2780
+    ],
+    "cv2": [
+     1858,
+     2780
+    ],
+    "skimage": [
+     1858,
+     2780
+    ],
+    "pil_420": [
+     1858,
+     2780
+    ],
+    "cv2_420": [
+     1858,
+     2780
+    ],
+    "pil_444": [
+     1858,
+     2780
+    ],
+    "cv2_444": [
+     1858,
+     2780
+    ]
+   },
+   "sampling_code": {
+    "pil": 2,
+    "cv2": 2,
+    "skimage": 2,
+    "pil_420": 2,
+    "cv2_420": 2,
+    "pil_444": 0,
+    "cv2_444": 0
+   },
+   "qtables_pil_equal_cv2": true,
+   "images_checked": 1000,
+   "bytes_identical_pct": {
+    "skimage_vs_pil": 100.0,
+    "cv2_vs_pil": 100.0,
+    "cv2_420_vs_pil_420": 100.0,
+    "cv2_444_vs_pil_444": 100.0,
+    "pil_420_vs_pil": 100.0,
+    "cv2_420_vs_cv2": 100.0
+   },
+   "qtables_identical_pct": {
+    "skimage_vs_pil": 100.0,
+    "cv2_vs_pil": 100.0,
+    "cv2_420_vs_pil_420": 100.0,
+    "cv2_444_vs_pil_444": 100.0,
+    "pil_420_vs_pil": 100.0,
+    "cv2_420_vs_cv2": 100.0
+   },
+   "sampling_codes_seen": {
+    "pil": [
+     2
+    ],
+    "cv2": [
+     2
+    ],
+    "skimage": [
+     2
+    ],
+    "pil_420": [
+     2
+    ],
+    "cv2_420": [
+     2
+    ],
+    "pil_444": [
+     0
+    ],
+    "cv2_444": [
+     0
+    ]
+   },
+   "bytes_identical_pct_skimage_vs_pil": 100.0,
+   "bytes_identical_pct_cv2_vs_pil": 100.0,
+   "scan_identical_pct_cv2_vs_pil": 100.0
+  },
+  "50": {
+   "mean_bytes": {
+    "pil": 826.888,
+    "cv2": 826.888,
+    "skimage": 826.888,
+    "pil_420": 826.888,
+    "cv2_420": 826.888,
+    "pil_444": 869.318,
+    "cv2_444": 869.318
+   },
+   "qtable_luma_first8": {
+    "pil": [
+     16,
+     11,
+     10,
+     16,
+     24,
+     40,
+     51,
+     61
+    ],
+    "cv2": [
+     16,
+     11,
+     10,
+     16,
+     24,
+     40,
+     51,
+     61
+    ],
+    "skimage": [
+     16,
+     11,
+     10,
+     16,
+     24,
+     40,
+     51,
+     61
+    ],
+    "pil_420": [
+     16,
+     11,
+     10,
+     16,
+     24,
+     40,
+     51,
+     61
+    ],
+    "cv2_420": [
+     16,
+     11,
+     10,
+     16,
+     24,
+     40,
+     51,
+     61
+    ],
+    "pil_444": [
+     16,
+     11,
+     10,
+     16,
+     24,
+     40,
+     51,
+     61
+    ],
+    "cv2_444": [
+     16,
+     11,
+     10,
+     16,
+     24,
+     40,
+     51,
+     61
+    ]
+   },
+   "qtable_sum": {
+    "pil": [
+     3688,
+     5505
+    ],
+    "cv2": [
+     3688,
+     5505
+    ],
+    "skimage": [
+     3688,
+     5505
+    ],
+    "pil_420": [
+     3688,
+     5505
+    ],
+    "cv2_420": [
+     3688,
+     5505
+    ],
+    "pil_444": [
+     3688,
+     5505
+    ],
+    "cv2_444": [
+     3688,
+     5505
+    ]
+   },
+   "sampling_code": {
+    "pil": 2,
+    "cv2": 2,
+    "skimage": 2,
+    "pil_420": 2,
+    "cv2_420": 2,
+    "pil_444": 0,
+    "cv2_444": 0
+   },
+   "qtables_pil_equal_cv2": true,
+   "images_checked": 1000,
+   "bytes_identical_pct": {
+    "skimage_vs_pil": 100.0,
+    "cv2_vs_pil": 100.0,
+    "cv2_420_vs_pil_420": 100.0,
+    "cv2_444_vs_pil_444": 100.0,
+    "pil_420_vs_pil": 100.0,
+    "cv2_420_vs_cv2": 100.0
+   },
+   "qtables_identical_pct": {
+    "skimage_vs_pil": 100.0,
+    "cv2_vs_pil": 100.0,
+    "cv2_420_vs_pil_420": 100.0,
+    "cv2_444_vs_pil_444": 100.0,
+    "pil_420_vs_pil": 100.0,
+    "cv2_420_vs_cv2": 100.0
+   },
+   "sampling_codes_seen": {
+    "pil": [
+     2
+    ],
+    "cv2": [
+     2
+    ],
+    "skimage": [
+     2
+    ],
+    "pil_420": [
+     2
+    ],
+    "cv2_420": [
+     2
+    ],
+    "pil_444": [
+     0
+    ],
+    "cv2_444": [
+     0
+    ]
+   },
+   "bytes_identical_pct_skimage_vs_pil": 100.0,
+   "bytes_identical_pct_cv2_vs_pil": 100.0,
+   "scan_identical_pct_cv2_vs_pil": 100.0
+  },
+  "25": {
+   "mean_bytes": {
+    "pil": 759.008,
+    "cv2": 759.008,
+    "skimage": 759.008,
+    "pil_420": 759.008,
+    "cv2_420": 759.008,
+    "pil_444": 784.73,
+    "cv2_444": 784.73
+   },
+   "qtable_luma_first8": {
+    "pil": [
+     32,
+     22,
+     20,
+     32,
+     48,
+     80,
+     102,
+     122
+    ],
+    "cv2": [
+     32,
+     22,
+     20,
+     32,
+     48,
+     80,
+     102,
+     122
+    ],
+    "skimage": [
+     32,
+     22,
+     20,
+     32,
+     48,
+     80,
+     102,
+     122
+    ],
+    "pil_420": [
+     32,
+     22,
+     20,
+     32,
+     48,
+     80,
+     102,
+     122
+    ],
+    "cv2_420": [
+     32,
+     22,
+     20,
+     32,
+     48,
+     80,
+     102,
+     122
+    ],
+    "pil_444": [
+     32,
+     22,
+     20,
+     32,
+     48,
+     80,
+     102,
+     122
+    ],
+    "cv2_444": [
+     32,
+     22,
+     20,
+     32,
+     48,
+     80,
+     102,
+     122
+    ]
+   },
+   "qtable_sum": {
+    "pil": [
+     7376,
+     11010
+    ],
+    "cv2": [
+     7376,
+     11010
+    ],
+    "skimage": [
+     7376,
+     11010
+    ],
+    "pil_420": [
+     7376,
+     11010
+    ],
+    "cv2_420": [
+     7376,
+     11010
+    ],
+    "pil_444": [
+     7376,
+     11010
+    ],
+    "cv2_444": [
+     7376,
+     11010
+    ]
+   },
+   "sampling_code": {
+    "pil": 2,
+    "cv2": 2,
+    "skimage": 2,
+    "pil_420": 2,
+    "cv2_420": 2,
+    "pil_444": 0,
+    "cv2_444": 0
+   },
+   "qtables_pil_equal_cv2": true,
+   "images_checked": 1000,
+   "bytes_identical_pct": {
+    "skimage_vs_pil": 100.0,
+    "cv2_vs_pil": 100.0,
+    "cv2_420_vs_pil_420": 100.0,
+    "cv2_444_vs_pil_444": 100.0,
+    "pil_420_vs_pil": 100.0,
+    "cv2_420_vs_cv2": 100.0
+   },
+   "qtables_identical_pct": {
+    "skimage_vs_pil": 100.0,
+    "cv2_vs_pil": 100.0,
+    "cv2_420_vs_pil_420": 100.0,
+    "cv2_444_vs_pil_444": 100.0,
+    "pil_420_vs_pil": 100.0,
+    "cv2_420_vs_cv2": 100.0
+   },
+   "sampling_codes_seen": {
+    "pil": [
+     2
+    ],
+    "cv2": [
+     2
+    ],
+    "skimage": [
+     2
+    ],
+    "pil_420": [
+     2
+    ],
+    "cv2_420": [
+     2
+    ],
+    "pil_444": [
+     0
+    ],
+    "cv2_444": [
+     0
+    ]
+   },
+   "bytes_identical_pct_skimage_vs_pil": 100.0,
+   "bytes_identical_pct_cv2_vs_pil": 100.0,
+   "scan_identical_pct_cv2_vs_pil": 100.0
+  }
+ },
+ "noise": {
+  "pil_repeatable_with_libc_srand": true,
+  "pil_differs_between_srand_seeds": true,
+  "cv2_repeatable_with_setRNGSeed": true,
+  "skimage_repeatable_with_rng": true,
+  "skimage_native_equals_shared_realization": true,
+  "skimage_output_dtype": "float64",
+  "skimage_default_var": 0.01
+ }
+}

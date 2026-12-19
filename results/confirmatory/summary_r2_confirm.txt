@@ -1,0 +1,7 @@
+R2 16 pieces, 32 piece/shift pairs
+kong clean +97.51 [+96.07, +98.61] raw +30.90 [+24.58, +37.67] aligned +96.93 [+95.46, +98.14] small +96.30 [+94.81, +97.53] recovered +66.04 [+59.20, +72.57]
+kong fraction of mean clean–raw gap recovered 0.9913255193299249
+edwards clean +97.47 [+96.06, +98.56] raw +30.96 [+24.56, +37.95] aligned +97.13 [+95.75, +98.27] small +96.72 [+95.20, +97.91] recovered +66.17 [+59.20, +72.73]
+edwards fraction of mean clean–raw gap recovered 0.9949413429913927
+PRIMARY aligned minus nominal F1 +66.11 [+59.23, +72.65]
+Burst lag mean absolute error (ms) +0.11 [+0.11, +0.12]

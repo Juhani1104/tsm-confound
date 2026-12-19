@@ -1,0 +1,442 @@
+"""P3 Phase 2, work A: does CIFAR-10-C Gaussian noise carry a -0.5 level bias from uint8 truncation?
+
+usage: python -I src/cn_analyze.py     (correspondence gate, then the primary analysis; resumes)
+
+Refuses to run unless PREREGISTRATION.md, this file and config.json are committed unchanged
+and the commit is on a remote branch: the pre-registration is pushed before any number below
+is computed on the official data.
+
+Pre-registration (written 2026-12-19, before any official CIFAR-10-C pixel was analysed; the
+full text, with reasons, is PREREGISTRATION.md):
+
+Question. make_cifar_c.py (hendrycks/robustness 8190fe3, ImageNet-C/create_c/make_cifar_c.py,
+lines 130-134 and 456-461) computes clip(x/255 + N(0, c), 0, 1) * 255 in float64 and stores it
+with np.uint8(...), which drops the fraction. If the released gaussian_noise.npy was made that
+way, every unclipped value is on average 0.5 level darker than its noisy value.
+
+Data. gaussian_noise.npy (50000, 32, 32, 3) uint8 from CIFAR-10-C.tar (Zenodo 2535967, md5
+56bf5dce...); rows (s-1)*10000 + i are severity s (1..5) of CIFAR-10 test image i
+(test_batch of cifar-10-python.tar.gz, md5 c58f3010...). Nominal std c = 0.04, 0.06, 0.08,
+0.09, 0.10 on the 0..1 scale (10.2, 15.3, 20.4, 22.95, 25.5 levels).
+
+Gate (before the primary metric). labels.npy must equal the test labels in every severity
+block, and every corrupted image's nearest original (4x4 average-pooled pixels, squared
+Euclidean distance) must be the original with the same index, or a pixel-identical copy of
+it. Any other mismatch stops the run.
+
+PRIMARY (one metric, the same for all five severities): mean signed difference
+    D_s = sum(c - o) / count, over channel values whose ORIGINAL value o is in [102, 153],
+c the corrupted value, both cast to int16 before subtracting, unit = one 8-bit level.
+The mask depends on the original only, never on the noise, and is the same for all
+severities: 102 = 4 nominal std at severity 5 (4 * 25.5), so clipping needs a draw beyond
+4 std at severity 5 and beyond 10 std at severity 1.
+Uncertainty: image-clustered (ratio estimator) standard error,
+    SE^2 = G/(G-1) * sum_i (S_i - D n_i)^2 / (sum_i n_i)^2,
+S_i and n_i the sum and count of image i, G = 10000 images.
+Prediction: D_s within [-0.6, -0.4] for every s. Test per severity: two one-sided z-tests
+(TOST) against -0.6 and -0.4, p_s = max of the two; Holm over the five p_s, alpha 0.05.
+SUPPORTED if all five are rejected after Holm. Otherwise NOT SUPPORTED, and each severity is
+described by its 95% interval: inside [-0.1, 0.1] (no truncation bias, as rounding would
+give), entirely below -0.6 or above -0.4 (a bias of another size), or neither (inconclusive).
+No other test is confirmatory.
+
+DESCRIPTIVE: per severity, images, channel values, values in the mask, share excluded, SD
+and mean absolute difference in the mask; the same three statistics over all values
+(clipped included), which never replace the primary.
+
+EXPLORATORY (no test): D by original value 0..255; the outcome mask 1 <= c <= 254 (exactly
+the values that cannot have been clipped, but selected on the noise, so biased); D per
+channel; SD in the mask against sqrt((255 c)^2 + 1/12); the log-likelihood of the observed
+differences under truncation and under rounding of N(0, 255 c).
+
+Writes results/correspondence.json, primary.json, primary.csv, all_pixels.csv,
+exploratory.json, summary.txt. Per-severity partial results are cached in results/.cache.
+"""
+
+import csv
+import hashlib
+import json
+import math
+import os
+import subprocess
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cn_common import (  # noqa: E402
+    C10C,
+    CONFIG,
+    FETCH_RECORD,
+    HERE,
+    RESULTS,
+    SEVERITIES,
+    SIGMA,
+    N,
+    load_c10c,
+    load_test,
+    severity_block,
+)
+
+LO, HI = CONFIG["mask_original_lo"], CONFIG["mask_original_hi"]
+EQ_LO, EQ_HI = CONFIG["equivalence_bounds"]
+NULL_LO, NULL_HI = CONFIG["null_bounds"]
+ALPHA = CONFIG["alpha"]
+Z95 = 1.959963984540054
+CHUNK = 1000
+CACHE = RESULTS / ".cache"
+PREREG_FILES = ["PREREGISTRATION.md", "src/cn_analyze.py", "config.json"]
+
+
+# ---------------------------------------------------------------- statistics
+
+
+def norm_cdf(z):
+    return 0.5 * math.erfc(-z / math.sqrt(2))
+
+
+def delta(orig, corr):
+    """corrupted - original as int16: uint8 subtraction would wrap around."""
+    return corr.astype(np.int16) - orig.astype(np.int16)
+
+
+def image_sums(orig, corr, mask_fn):
+    """Per image: count, sum, sum of squares, sum of |d| of d = c - o where mask_fn(o, c).
+
+    orig, corr: (n, 32, 32, 3) uint8. Returns four (n,) arrays (int64; float64 for squares).
+    """
+    out = [[], [], [], []]
+    for a in range(0, len(orig), CHUNK):
+        o, c = np.asarray(orig[a : a + CHUNK]), np.asarray(corr[a : a + CHUNK])
+        d = delta(o, c).reshape(len(o), -1).astype(np.int64)
+        m = mask_fn(o, c).reshape(len(o), -1)
+        dm = np.where(m, d, 0)
+        out[0].append(m.sum(1))
+        out[1].append(dm.sum(1))
+        out[2].append((dm.astype(np.float64) ** 2).sum(1))
+        out[3].append(np.abs(dm).sum(1))
+    return [np.concatenate(v) for v in out]
+
+
+def mask_primary(o, c):
+    return (o >= LO) & (o <= HI)
+
+
+def mask_all(o, c):
+    return np.ones(o.shape, dtype=bool)
+
+
+def mask_outcome(o, c):
+    return (c >= 1) & (c <= 254)
+
+
+def estimate(n, s, q, a):
+    """Ratio estimate and image-clustered SE from per-image counts and sums."""
+    n_tot = int(n.sum())
+    d = float(s.sum()) / n_tot
+    g = len(n)
+    r = s - d * n
+    se = math.sqrt(g / (g - 1) * float((r**2).sum())) / n_tot
+    sd = math.sqrt(max(float(q.sum()) / n_tot - d * d, 0.0))
+    return {
+        "n_values": n_tot,
+        "mean": d,
+        "se": se,
+        "ci95": [d - Z95 * se, d + Z95 * se],
+        "sd": sd,
+        "mean_abs": float(a.sum()) / n_tot,
+    }
+
+
+def tost(d, se, lo=EQ_LO, hi=EQ_HI):
+    """p of H0 'outside [lo, hi]': max of the two one-sided normal p-values."""
+    p_lo = 1 - norm_cdf((d - lo) / se)  # H0: mean <= lo
+    p_hi = norm_cdf((d - hi) / se)  # H0: mean >= hi
+    return max(p_lo, p_hi), p_lo, p_hi
+
+
+def holm(ps, alpha=ALPHA):
+    """Holm step-down: adjusted p-values and rejections, in input order."""
+    order = sorted(range(len(ps)), key=lambda i: ps[i])
+    adj, run = [0.0] * len(ps), 0.0
+    for k, i in enumerate(order):
+        run = max(run, min(1.0, (len(ps) - k) * ps[i]))
+        adj[i] = run
+    return adj, [p <= alpha for p in adj]
+
+
+def describe(ci):
+    if NULL_LO <= ci[0] and ci[1] <= NULL_HI:
+        return "inside [-0.1, 0.1]: no truncation bias"
+    if ci[1] < EQ_LO or ci[0] > EQ_HI:
+        return "outside [-0.6, -0.4]: a bias of another size"
+    return "inconclusive"
+
+
+def verdict(rows):
+    """rows: per-severity dicts with 'mean' and 'se'. Adds the test columns; returns verdict."""
+    ps = [tost(r["mean"], r["se"]) for r in rows]
+    adj, rej = holm([p[0] for p in ps])
+    for r, p, pa, rj in zip(rows, ps, adj, rej):
+        r.update(p_tost=p[0], p_vs_lo=p[1], p_vs_hi=p[2], p_holm=pa, within_bounds=rj)
+        r["description"] = "within [-0.6, -0.4]" if rj else describe(r["ci95"])
+    return "SUPPORTED" if all(rej) else "NOT SUPPORTED"
+
+
+# ---------------------------------------------------------------- correspondence
+
+
+def pool(x, k):
+    """(n, 32, 32, 3) uint8 -> (n, 32/k * 32/k * 3) float32 block means."""
+    n, h, w, ch = x.shape
+    y = np.asarray(x, dtype=np.float32).reshape(n, h // k, k, w // k, k, ch)
+    return y.mean((2, 4)).reshape(n, -1)
+
+
+def nearest(q, ref):
+    """Index of the nearest row of ref for every row of q, and best/second distances."""
+    rn = (ref.astype(np.float64) ** 2).sum(1)
+    best, d1, d2 = [], [], []
+    for a in range(0, len(q), CHUNK):
+        qa = q[a : a + CHUNK].astype(np.float64)
+        dist = (qa**2).sum(1)[:, None] + rn[None, :] - 2 * qa @ ref.T.astype(np.float64)
+        two = np.argpartition(dist, 1, axis=1)[:, :2]
+        dd = np.take_along_axis(dist, two, 1)
+        swap = dd[:, 0] > dd[:, 1]
+        two[swap] = two[swap][:, ::-1]
+        dd[swap] = dd[swap][:, ::-1]
+        best.append(two[:, 0])
+        d1.append(dd[:, 0])
+        d2.append(dd[:, 1])
+    return np.concatenate(best), np.concatenate(d1), np.concatenate(d2)
+
+
+def correspondence(x, y, c, labels):
+    """Gate: labels and nearest-original per severity. Returns (record, passed)."""
+    k = CONFIG["correspondence_pool"]
+    rec = {"labels_shape": list(labels.shape), "labels_dtype": str(labels.dtype)}
+    ok = labels.shape == (len(SEVERITIES) * N,)
+    fx = pool(x, k)
+    for s in SEVERITIES:
+        lab = np.asarray(severity_block(labels, s)).astype(np.int64)
+        lab_ok = bool(np.array_equal(lab, y))
+        best, d1, d2 = nearest(pool(severity_block(c, s), k), fx)
+        wrong = np.flatnonzero(best != np.arange(N))
+        identical = [int(i) for i in wrong if np.array_equal(x[i], x[best[i]])]
+        other = [int(i) for i in wrong if int(i) not in set(identical)]
+        ratio = d1 / np.maximum(d2, 1e-12)
+        rec[f"severity_{s}"] = {
+            "labels_equal_test_labels": lab_ok,
+            "nearest_is_same_index": int(N - len(wrong)),
+            "mismatch_pixel_identical_original": identical,
+            "mismatch_other": other,
+            "best_over_second_distance_max": float(ratio.max()),
+            "best_over_second_distance_median": float(np.median(ratio)),
+        }
+        ok = ok and lab_ok and not other
+    rec["passed"] = bool(ok)
+    return rec, ok
+
+
+# ---------------------------------------------------------------- exploratory
+
+
+def exploratory(x, cs, s):
+    """Per-severity exploratory statistics (no test)."""
+    sig = 255 * SIGMA[s]
+    by_value_sum = np.zeros(256)
+    by_value_n = np.zeros(256)
+    ch_sum, ch_n = np.zeros(3), np.zeros(3)
+    hist = {}
+    for a in range(0, N, CHUNK):
+        o, c = x[a : a + CHUNK], np.asarray(cs[a : a + CHUNK])
+        d = delta(o, c).astype(np.float64)
+        by_value_sum += np.bincount(o.ravel(), weights=d.ravel(), minlength=256)
+        by_value_n += np.bincount(o.ravel(), minlength=256)
+        m = mask_primary(o, c)
+        for ch in range(3):
+            ch_sum[ch] += d[..., ch][m[..., ch]].sum()
+            ch_n[ch] += m[..., ch].sum()
+        vals, cnt = np.unique(d[m].astype(np.int64), return_counts=True)
+        for v, k in zip(vals.tolist(), cnt.tolist()):
+            hist[v] = hist.get(v, 0) + k
+    dv = np.array(sorted(hist))
+    nv = np.array([hist[v] for v in dv], dtype=np.float64)
+    cdf = np.vectorize(norm_cdf)
+    p_trunc = cdf((dv + 1) / sig) - cdf(
+        dv / sig
+    )  # floor(o + e) - o = d  <=>  d <= e < d+1
+    p_round = cdf((dv + 0.5) / sig) - cdf((dv - 0.5) / sig)
+    ll_t = float((nv * np.log(np.maximum(p_trunc, 1e-300))).sum())
+    ll_r = float((nv * np.log(np.maximum(p_round, 1e-300))).sum())
+    with np.errstate(invalid="ignore"):
+        curve = by_value_sum / by_value_n
+    return {
+        "mean_by_original_value": [None if math.isnan(v) else float(v) for v in curve],
+        "count_by_original_value": by_value_n.astype(int).tolist(),
+        "mean_per_channel_in_mask": (ch_sum / ch_n).tolist(),
+        "sd_expected_truncated_gaussian": math.sqrt(sig**2 + 1 / 12),
+        "loglik_truncation": ll_t,
+        "loglik_rounding": ll_r,
+        "loglik_difference_per_value": (ll_t - ll_r) / float(nv.sum()),
+        "delta_histogram_in_mask": {str(int(v)): int(k) for v, k in zip(dv, nv)},
+    }
+
+
+# ---------------------------------------------------------------- driver
+
+
+def git(*args):
+    r = subprocess.run(["git", "-C", str(HERE), *args], capture_output=True, text=True)
+    return r.stdout.strip()
+
+
+def prereg_commit():
+    """The pushed commit that holds the pre-registration, or exit."""
+    dirty = git("status", "--porcelain", "--", *PREREG_FILES)
+    if dirty:
+        sys.exit(f"pre-registration files changed since commit:\n{dirty}")
+    commit = git("log", "-1", "--format=%H", "--", *PREREG_FILES)
+    if not commit:
+        sys.exit("pre-registration is not committed")
+    if not git("branch", "-r", "--contains", commit):
+        sys.exit(
+            f"pre-registration commit {commit[:12]} is not on any remote branch: push it"
+        )
+    return commit
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while b := f.read(1 << 22):
+            h.update(b)
+    return h.hexdigest()
+
+
+def per_severity(x, c, s, tag):
+    """Primary, descriptive and exploratory numbers for one severity (cached per commit)."""
+    path = CACHE / tag / f"severity_{s}.json"
+    if path.exists():
+        return json.load(open(path))
+    cs = severity_block(c, s)
+    prim = estimate(*image_sums(x, cs, mask_primary))
+    full = estimate(*image_sums(x, cs, mask_all))
+    outc = estimate(*image_sums(x, cs, mask_outcome))
+    total = N * 32 * 32 * 3
+    row = {
+        "severity": s,
+        "sigma_0_1": SIGMA[s],
+        "sigma_levels": 255 * SIGMA[s],
+        "images": N,
+        "channel_values": total,
+        "included": prim["n_values"],
+        "excluded_share": 1 - prim["n_values"] / total,
+        **{k: prim[k] for k in ("mean", "se", "ci95", "sd", "mean_abs")},
+    }
+    out = {"primary": row, "all_pixels": full, "outcome_mask": outc}
+    out["exploratory"] = exploratory(x, cs, s)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    json.dump(out, open(path, "w"))
+    return out
+
+
+def fmt(v, nd=4):
+    return f"{v:.{nd}f}"
+
+
+def main():
+    commit = prereg_commit()
+    rec = json.load(open(FETCH_RECORD))
+    x, y = load_test()
+    c = load_c10c("gaussian_noise")
+    labels = load_c10c("labels")
+    assert (
+        x.shape == (N, 32, 32, 3)
+        and c.shape == (5 * N, 32, 32, 3)
+        and c.dtype == np.uint8
+    )
+    stamp = {
+        "preregistration_commit": commit,
+        "analysis_commit": git("rev-parse", "HEAD"),
+        "gaussian_noise_sha256": sha256(C10C / "gaussian_noise.npy"),
+        "fetch_record": rec,
+    }
+    RESULTS.mkdir(exist_ok=True)
+
+    corr, ok = correspondence(x, y, c, labels)
+    json.dump({**stamp, **corr}, open(RESULTS / "correspondence.json", "w"), indent=1)
+    if not ok:
+        sys.exit(
+            "correspondence gate FAILED: see results/correspondence.json; no primary run"
+        )
+
+    per = {s: per_severity(x, c, s, stamp["analysis_commit"][:12]) for s in SEVERITIES}
+    rows = [per[s]["primary"] for s in SEVERITIES]
+    v = verdict(rows)
+    json.dump(
+        {**stamp, "verdict": v, "rows": rows},
+        open(RESULTS / "primary.json", "w"),
+        indent=1,
+    )
+    cols = ["severity", "sigma_0_1", "images", "channel_values", "included",
+            "excluded_share", "mean", "se", "ci95", "sd", "mean_abs", "p_tost",
+            "p_holm", "within_bounds", "description"]  # fmt: skip
+    with open(RESULTS / "primary.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        for r in rows:
+            w.writerow(
+                [r[k] if k != "ci95" else f"{r[k][0]:.6f};{r[k][1]:.6f}" for k in cols]
+            )
+    with open(RESULTS / "all_pixels.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["severity", "n_values", "mean", "sd", "mean_abs",
+                    "outcome_mask_n", "outcome_mask_mean"])  # fmt: skip
+        for s in SEVERITIES:
+            a, o = per[s]["all_pixels"], per[s]["outcome_mask"]
+            w.writerow([s, a["n_values"], a["mean"], a["sd"], a["mean_abs"],
+                        o["n_values"], o["mean"]])  # fmt: skip
+    expl = {str(s): {**per[s]["exploratory"], "outcome_mask": per[s]["outcome_mask"]}
+            for s in SEVERITIES}  # fmt: skip
+    json.dump({**stamp, "label": "EXPLORATORY", "per_severity": expl},
+              open(RESULTS / "exploratory.json", "w"))  # fmt: skip
+
+    lines = [
+        f"pre-registration commit {commit}",
+        f"primary: mean signed difference, original value in [{LO}, {HI}], int16, levels",
+        "",
+        "sev  sigma   included   excl.   mean      SE       95% CI               SD"
+        "      MAD     p(TOST)  p(Holm)  result",
+    ]
+    for r in rows:
+        lines.append(
+            f"{r['severity']:>3}  {r['sigma_0_1']:.2f}  {r['included']:>9}  "
+            f"{r['excluded_share']:.3f}  {fmt(r['mean'])}  {fmt(r['se'])}  "
+            f"[{fmt(r['ci95'][0])}, {fmt(r['ci95'][1])}]  {fmt(r['sd'], 3)}  "
+            f"{fmt(r['mean_abs'], 3)}  {r['p_tost']:.2e} {r['p_holm']:.2e}  {r['description']}"
+        )
+    lines += ["", f"VERDICT (pre-registered rule): {v}", "", "descriptive, all values:"]
+    for s in SEVERITIES:
+        a = per[s]["all_pixels"]
+        lines.append(f"{s:>3}  n {a['n_values']}  mean {fmt(a['mean'])}  "
+                     f"SD {fmt(a['sd'], 3)}  MAD {fmt(a['mean_abs'], 3)}")  # fmt: skip
+    lines += [
+        "",
+        "EXPLORATORY: outcome mask 1..254, SD check, log-likelihood truncation-rounding",
+    ]
+    for s in SEVERITIES:
+        e, o = per[s]["exploratory"], per[s]["outcome_mask"]
+        lines.append(
+            f"{s:>3}  outcome-mask mean {fmt(o['mean'])}  SD in mask {fmt(per[s]['primary']['sd'], 3)}"
+            f" (expected {fmt(e['sd_expected_truncated_gaussian'], 3)})  "
+            f"per channel {', '.join(fmt(m) for m in e['mean_per_channel_in_mask'])}  "
+            f"dLL/value {e['loglik_difference_per_value']:.5f}"
+        )
+    text = "\n".join(lines)
+    (RESULTS / "summary.txt").write_text(text + "\n")
+    print(text)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,115 @@
+diff -ruN v2_revision2/INDEPENDENT_SPEC.md v3_revision3/INDEPENDENT_SPEC.md
+--- v2_revision2/INDEPENDENT_SPEC.md	2026-12-19 22:07:14.289605101 +0800
++++ v3_revision3/INDEPENDENT_SPEC.md	2026-12-19 22:07:14.287094716 +0800
+@@ -32,9 +32,9 @@
+ 
+ The gate **passes** only if step 1 holds for every `s`, and for every `(s, i)` either `j = i` or `X[j]` is pixel-identical to `X[i]`.
+ 
+-Classify every other mismatch:
++Classify every other mismatch. `T_s` is an approximate diagnostic threshold (a variance bound and a normal approximation), not a strict probability guarantee, and it never decides the gate.
+ 
+-- **nn_ambiguity** if `δ_own ≤ T_s`;
++- **nn_ambiguity** if `δ_own ≤ T_s`: the observed distance is compatible with correct pairing, which it does not confirm;
+ - **arrangement_suspect** if `δ_own > T_s`.
+ 
+ Gate status:
+diff -ruN v2_revision2/PREREGISTRATION.md v3_revision3/PREREGISTRATION.md
+--- v2_revision2/PREREGISTRATION.md	2026-12-19 22:07:14.289532255 +0800
++++ v3_revision3/PREREGISTRATION.md	2026-12-19 22:07:14.287019767 +0800
+@@ -1,5 +1,7 @@
+ # Pre-registration: CIFAR-10-C Gaussian noise and uint8 truncation (P3 Phase 2, work A)
+ 
++Revision 3, 2026-12-19, at final approval. It changes only the wording of the `nn_ambiguity` class and of `T_s` (section 4), and it adds the record of procedural deviations before the push (section 11). No method, threshold or rule changed.
++
+ Revision 2, 2026-12-19, after the conditional approval of Revision 1 and still before any pixel analysis. It changed no primary definition, threshold or decision rule. It:
+ 
+ - separated nearest-neighbour ambiguity from arrangement errors in the correspondence gate (section 4), keeping the strict stop;
+@@ -69,18 +71,18 @@
+ 
+ A failure can have two very different causes, and the report keeps them apart:
+ 
+-- **Nearest-neighbour ambiguity.** The data are arranged correctly, but the noise moved a correct pair so that another original, typically a near-duplicate, happens to be closer.
++- **Nearest-neighbour ambiguity.** Another original, typically a near-duplicate, is closer than the image's own original, while the distance to the own original is still what correct pairing would produce. The observed distance is compatible with correct pairing, but that does not confirm the pairing is correct.
+ - **Arrangement error.** The stored image is not a noisy copy of test image `i`.
+ 
+ To tell them apart, every corrupted image's distance to its own original, `δ_own`, is compared with what correct pairing allows. Each pooled feature is a mean of 16 differences, each with variance at most `σ² + 1/12` and mean in [−1, 0]. Therefore
+ 
+     E[δ_own] ≤ 192 · ((σ² + 1/12)/16 + 1)
+ 
+-The SD of this sum is about `E·√(2/192)` ≈ 0.1·E. The threshold `T_s = 1.5 × 192 · ((σ² + 1/12)/16 + 1)` is therefore about 5 SD above what a correct pair produces, and clipping only lowers it.
++The SD of this sum is about `E·√(2/192)` ≈ 0.1·E (normal approximation). The threshold `T_s = 1.5 × 192 · ((σ² + 1/12)/16 + 1)` is therefore roughly 5 SD above what a correct pair produces, and clipping only lowers it. **`T_s` is an approximate diagnostic threshold, not a strict probability guarantee.** It rests on a variance bound and a normal approximation. It is only used to describe mismatches.
+ 
+ Each mismatch that is not pixel-identical is classified:
+ 
+-- `nn_ambiguity`: `δ_own ≤ T_s`. The own original is still consistent with the noise, but another original is closer.
++- `nn_ambiguity`: `δ_own ≤ T_s`. The observed distance is compatible with the hypothesis of correct pairing, but this does **not** confirm that the pairing is correct, and another original is closer.
+ - `arrangement_suspect`: `δ_own > T_s`. The stored image does not look like a noisy copy of its own original.
+ 
+ The gate status is reported as one of:
+@@ -319,3 +321,26 @@
+ - `results/env.json`, `results/key_numbers.json`
+ - `docs/fig_noise_bias.png`: `D_s` with 95% intervals for the five severities, reference lines at −0.5 and 0, and the pre-registered band
+ - `EXPERIMENT_REPORT.md` and `INDEPENDENT_SPEC.md`. The latter specifies the analysis for an independent re-implementation that does not look at this code.
++
++## 11. Procedural deviations before the push
++
++The research protocol allowed only source review, downloads, checksums, structure checks and writing code before this pre-registration was pushed. The following computations were nevertheless run on `xiaotu` before the push. They are recorded here so that nobody can read this file as saying that no analysis code ran before the push. **None of them read any CIFAR-10 or CIFAR-10-C pixel, none used random (synthetic) data, and none was a SMOKE check (T1–T12).** None of them was used to choose the mask, the tolerance or any other part of the design: those were fixed in v0 before any of items 3–4 below ran, and they are unchanged since.
++
++1. **Arithmetic of the generating code** (Checkpoint 1, v0). In NumPy, `float32(k)/255·255` was cast back to uint8 for k = 0..255, once with correctly rounded division and once with multiplication by the rounded reciprocal, to emulate torchvision's `ToTensor` → `ToPILImage`. `np.uint8` was applied to three constants to confirm truncation. No analysis function was called (`SOURCE_ANALYSIS.md`, step 2).
++2. **Residual-clipping bounds** (Revision 1). A standalone script evaluated `σ·(φ(z) − z·Q(z)) + Q(z)` and `P(clip)` at the mask edges for the five severities (the table in section 5). No analysis function was called.
++3. **Model predictions from analysis functions** (Revision 1). `model_pmf`, `model_mean` and `CELLS` from `src/cn_analyze.py` were called with equal weight for every original value (no data). This checked that the rows of the censored model sum to 1 and produced the model values quoted in section 5:
++   - −0.500000 and 0.000000 for the primary mask;
++   - −0.457 to −0.484 for the outcome mask;
++   - −0.03 to −0.10 for method A under rounding;
++   - the per-value outcome-mask table.
++
++   This is a limited unit-level evaluation of the exploratory model functions, not a SMOKE check and not an analysis of data.
++4. **Fixed hand-computed examples for the statistics** (Revision 2). `estimate`, `tost` and `holm` from `src/cn_analyze.py` were called on fixed numbers worked out by hand:
++   - three images with `(n_i, S_i)` = (2, −2), (1, 0), (0, 0), giving D = −2/3 and SE = √(4/27);
++   - one TOST at D = −0.5, SE = 0.05;
++   - Holm on p = (0.01, 0.04, 0.03, 0.005, 0.02).
++
++   All matched the hand results. This is limited unit-level validation of three functions, not the full SMOKE, and it used no official or synthetic data.
++
++The functions involved were not changed as a result of these checks. Item 2 led to a correction in the text: the residual-clipping bound was 2.2e-4, not 1.8e-4, and is now documented in `revisions/`.
++
+diff -ruN v2_revision2/src/cn_analyze.py v3_revision3/src/cn_analyze.py
+--- v2_revision2/src/cn_analyze.py	2026-12-19 22:07:14.289769446 +0800
++++ v3_revision3/src/cn_analyze.py	2026-12-19 22:07:14.287539853 +0800
+@@ -27,8 +27,9 @@
+ squared Euclidean distance) is the original with the same index or pixel-identical to it.
+ Anything else FAILS and stops the run; nothing is excluded, reordered or re-thresholded.
+ Mismatches are classified for the report, never to pass the gate: nn_ambiguity (distance to
+-the own original within T_s = 1.5 * 192 * ((sigma^2 + 1/12)/16 + 1), i.e. a correct pair
+-that lost the nearest-neighbour race) or arrangement_suspect (beyond T_s).
++the own original within T_s = 1.5 * 192 * ((sigma^2 + 1/12)/16 + 1): compatible with correct
++pairing, which it does not confirm) or arrangement_suspect (beyond T_s). T_s is an
++approximate diagnostic threshold, not a strict probability guarantee.
+ 
+ PRIMARY (one metric, the same for all five severities): mean signed difference
+     D_s = sum(c - o) / count, over channel values whose ORIGINAL value o is in [102, 153],
+@@ -238,8 +239,9 @@
+     With pooling k x k, each of the F = 3 (32/k)^2 features is a mean of k^2 differences,
+     each of variance <= sigma^2 + 1/12 and mean in [-1, 0]; so E[distance] <=
+     F ((sigma^2 + 1/12) / k^2 + 1). The sum has F degrees of freedom, so its SD is about
+-    E sqrt(2/F) (0.10 E for k = 4) and 1.5 E is about 5 SD above the mean. Clipping only
+-    lowers the variance. Used only to describe mismatches; it never decides the gate.
++    E sqrt(2/F) (0.10 E for k = 4, normal approximation) and 1.5 E is roughly 5 SD above the
++    mean. Clipping only lowers the variance. An approximate diagnostic threshold, not a strict
++    probability guarantee; used only to describe mismatches, it never decides the gate.
+     """
+     f = 3 * (32 // k) ** 2
+     return 1.5 * f * (((255 * SIGMA[s]) ** 2 + 1 / 12) / k**2 + 1)
+@@ -252,9 +254,9 @@
+     nearest original is its own index or pixel-identical to it. Anything else FAILS and stops
+     the analysis; nothing is excluded, reordered or re-thresholded here. Mismatches are
+     classified to help the team read the failure:
+-      nn_ambiguity         the own original is still within noise distance (own-pair distance
+-                           <= own_pair_threshold), but another original is closer: the noise
+-                           made a correct pair lose the nearest-neighbour race
++      nn_ambiguity         own-pair distance <= own_pair_threshold, so the observed distance
++                           is compatible with correct pairing (this does not confirm the
++                           pairing), but another original is closer
+       arrangement_suspect  the own original is farther than noise allows: the stored image
+                            does not look like a noisy copy of test image i
+     Independently of the nearest-neighbour race, every image's own-pair distance is checked

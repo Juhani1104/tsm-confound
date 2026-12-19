@@ -1,0 +1,39 @@
+{
+  "task": "P3 Phase 2, work A: does CIFAR-10-C Gaussian noise carry a -0.5 level bias from uint8 truncation?",
+  "cifar10c": {
+    "record": "https://zenodo.org/records/2535967",
+    "doi": "10.5281/zenodo.2535967",
+    "url": "https://zenodo.org/records/2535967/files/CIFAR-10-C.tar?download=1",
+    "file": "CIFAR-10-C.tar",
+    "size": 2918471680,
+    "md5": "56bf5dcef84df0e2308c6dcbcbbd8499",
+    "md5_source": "checksum listed by Zenodo for this file (record page and https://zenodo.org/api/records/2535967, files[].checksum); the author's README links this record",
+    "members": ["CIFAR-10-C/gaussian_noise.npy", "CIFAR-10-C/labels.npy"]
+  },
+  "cifar10": {
+    "page": "https://www.cs.toronto.edu/~kriz/cifar.html",
+    "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+    "file": "cifar-10-python.tar.gz",
+    "md5": "c58f30108f718f92721af3b95e74349a",
+    "md5_source": "md5sum published on the CIFAR-10 page",
+    "members": ["cifar-10-batches-py/test_batch", "cifar-10-batches-py/batches.meta"]
+  },
+  "official_code": {
+    "repo": "https://github.com/hendrycks/robustness",
+    "commit": "8190fe329f5f072a06e3a2aea02bb5dda69aed9f",
+    "path": "ImageNet-C/create_c/make_cifar_c.py",
+    "last_commit_touching_path": "ca360085d57889288c4143fddd8a707bbcae01bd",
+    "sha256": "f865ae91dffb2b4834292ce05c876bf3d77f36417f70075a2b5259348b0c83a5"
+  },
+  "n_images": 10000,
+  "severities": [1, 2, 3, 4, 5],
+  "severity_sigma_0_1_scale": [0.04, 0.06, 0.08, 0.09, 0.10],
+  "mask_original_lo": 102,
+  "mask_original_hi": 153,
+  "equivalence_bounds": [-0.6, -0.4],
+  "null_bounds": [-0.1, 0.1],
+  "alpha": 0.05,
+  "correspondence_pool": 4,
+  "exploratory_sigma_factor_grid": [0.90, 1.10, 0.001],
+  "smoke_seed": 20261219
+}

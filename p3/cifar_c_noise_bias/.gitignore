@@ -1,0 +1,5 @@
+.venv/
+# downloads, extracted arrays, the official code checkout and the fetch log
+data/
+# per-severity partial results (rewritten by every run)
+results/.cache/

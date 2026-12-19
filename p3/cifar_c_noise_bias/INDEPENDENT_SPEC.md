@@ -94,6 +94,12 @@ For each `s`, with `Φ` the standard normal CDF:
 - `p_lo = 1 − Φ((D_s + 0.6) / SE_s)`
 - `p_hi = Φ((D_s + 0.4) / SE_s)`
 - `p_s = max(p_lo, p_hi)` (the TOST p-value: the larger of the two one-sided p-values)
+- If `SE_s` = 0 (added in Revision 4), use the limit as SE → 0⁺:
+  - `p_s` = 0 if −0.6 < `D_s` < −0.4;
+  - `p_s` = 0.5 if `D_s` is exactly −0.6 or −0.4;
+  - `p_s` = 1 otherwise.
+
+  A negative SE, or a non-finite `D_s` or SE, is an error.
 
 **Holm adjustment**, applied to the five TOST p-values `p_s` and to nothing else. Sort the five `p_s` ascending as `p_(1) ≤ … ≤ p_(5)`. Set `adj_(k) = max over j ≤ k of min(1, (5 − j + 1) · p_(j))`. Severity `s` is "within bounds" if its adjusted p is ≤ 0.05.
 

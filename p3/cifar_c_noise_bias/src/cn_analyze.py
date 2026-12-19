@@ -43,7 +43,8 @@ per-image means. Uncertainty: image-clustered (linearized ratio estimator) stand
 S_i and n_i the sum and count of image i, G = 10000 images.
 Prediction: D_s within [-0.6, -0.4] for every s. Test per severity: two one-sided z-tests
 (TOST) against -0.6 and -0.4, p_s = max of the two one-sided p; Holm over the five TOST p_s,
-alpha 0.05.
+alpha 0.05. If SE = 0 (Revision 4, found by SMOKE T6) the TOST p is its limit as SE -> 0+:
+0 if D is strictly inside, 0.5 at a bound, 1 outside; a negative or non-finite input is an error.
 SUPPORTED if all five are rejected after Holm. Otherwise NOT SUPPORTED, and each severity is
 described (descriptively, about the observed mean only, not its mechanism) by its 95%
 interval: inside [-0.1, 0.1] (observed mean difference equivalent to zero), entirely outside
@@ -168,10 +169,29 @@ def estimate(n, s, q, a):
     }
 
 
+def _limit_p(z_sign):
+    """Limit of a one-sided normal p-value 1 - Phi(t / se) as se -> 0+, by the sign of t."""
+    return 0.0 if z_sign > 0 else 0.5 if z_sign == 0 else 1.0
+
+
 def tost(d, se, lo=EQ_LO, hi=EQ_HI):
-    """p of H0 'outside [lo, hi]': max of the two one-sided normal p-values."""
-    p_lo = 1 - norm_cdf((d - lo) / se)  # H0: mean <= lo
-    p_hi = norm_cdf((d - hi) / se)  # H0: mean >= hi
+    """p of H0 'outside [lo, hi]': max of the two one-sided normal p-values.
+
+    se > 0: the normal TOST of section 6, unchanged. se == 0 (Revision 4): the limit as
+    se -> 0+, so p = 0 if lo < d < hi, 0.5 if d equals a bound, 1 if d is outside.
+    A negative se or a non-finite d or se is an error, never silently handled.
+    """
+    d, se = float(d), float(se)
+    if not (math.isfinite(d) and math.isfinite(se)):
+        raise ValueError(f"tost: non-finite input d={d!r}, se={se!r}")
+    if se < 0:
+        raise ValueError(f"tost: negative standard error se={se!r}")
+    if se == 0:
+        p_lo = _limit_p(d - lo)  # H0: mean <= lo
+        p_hi = _limit_p(hi - d)  # H0: mean >= hi
+    else:
+        p_lo = 1 - norm_cdf((d - lo) / se)  # H0: mean <= lo
+        p_hi = norm_cdf((d - hi) / se)  # H0: mean >= hi
     return max(p_lo, p_hi), p_lo, p_hi
 
 

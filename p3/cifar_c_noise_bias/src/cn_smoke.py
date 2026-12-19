@@ -35,6 +35,11 @@ Checks (each must pass; any failure stops the analysis until it is understood):
      quantizer that made the data (truncated and rounded data both checked)
   T12 the model mean of the primary mask is -0.5 (truncation) and 0 (rounding) within 3e-4
 
+Order (Revision 4): T1-T12, then results/smoke.json is written and the script stops (exit 1)
+if any of them failed; then the fixed-input TOST boundary tests TB1-TB9 (src/cn_tost_test.py,
+results/tost_boundary.json), stopping if any failed; then the mechanism table. T1-T12, their
+seed and the order of random draws are unchanged from Revision 3.
+
 synthetic_mechanism.json (MECHANISM VALIDATION / EXPLORATORY, synthetic, never CIFAR-10-C):
 per severity, the mean difference before quantization, after truncation and after rounding,
 with and without clipping, under the primary mask, the outcome mask and no mask.
@@ -48,6 +53,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cn_analyze as A  # noqa: E402
+import cn_tost_test  # noqa: E402
 from cn_common import CONFIG, RESULTS, SEVERITIES, SIGMA, N, severity_block  # noqa: E402
 
 SEED = CONFIG["smoke_seed"]
@@ -213,18 +219,23 @@ def main():
         ok = ok and abs(m["trunc"] + 0.5) < 3e-4 and abs(m["round"]) < 3e-4
     check("T12 model mean of the primary mask", ok, per_severity=res)
 
+    # Revision 4: stop at once if T1-T12 failed; then the TOST boundary tests; then the table.
+    json.dump({"seed": SEED, "checks": checks}, open(RESULTS / "smoke.json", "w"),
+              indent=1, default=float)  # fmt: skip
+    failed = [c["name"] for c in checks if not c["passed"]]
+    print("T1-T12 ALL PASSED" if not failed else f"FAILED: {failed}", flush=True)
+    if failed:
+        sys.exit(1)
+    if any(not c["passed"] for c in cn_tost_test.main()):
+        sys.exit(1)
+
     mech = {"label": "MECHANISM VALIDATION / EXPLORATORY: synthetic data, not CIFAR-10-C",
             "seed": SEED, "n_images": 2000, "per_severity": {},
             "note": "outcome-based masks (outcome, symmetric_A) select each quantizer on its own stored values; pre_quant columns use the truncated selection"}  # fmt: skip
     for oname, xs in (("uniform", x[:2000]), ("dark_skewed", xd[:2000])):
         mech["per_severity"][oname] = mechanism(rng, xs)
     json.dump(mech, open(RESULTS / "synthetic_mechanism.json", "w"), indent=1)
-
-    json.dump({"seed": SEED, "checks": checks}, open(RESULTS / "smoke.json", "w"),
-              indent=1, default=float)  # fmt: skip
-    failed = [c["name"] for c in checks if not c["passed"]]
-    print("ALL PASSED" if not failed else f"FAILED: {failed}")
-    sys.exit(1 if failed else 0)
+    print("MECHANISM TABLE WRITTEN", flush=True)
 
 
 def mechanism(rng, xs):

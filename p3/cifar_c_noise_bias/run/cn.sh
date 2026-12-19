@@ -3,7 +3,10 @@
 #   sh run/cn.sh setup     create .venv from requirements-lock.txt
 #   sh run/cn.sh fetch     download (resumable), check md5, extract; official code at its commit
 #   sh run/cn.sh inspect   shapes, dtypes and labels only (allowed before the push)
-#   sh run/cn.sh smoke     synthetic validation (only after the pre-registration is pushed)
+#   sh run/cn.sh smoke     synthetic validation (only after the pre-registration is pushed):
+#                          T1-T12, TOST boundary tests TB1-TB9, mechanism table
+#   sh run/cn.sh calibrate post-SMOKE diagnostic, SE calibration on 200 synthetic seeds
+#                          (Revision 4; not confirmatory; see SE_CALIBRATION.md)
 #   sh run/cn.sh           environment, gate + primary analysis, figure, key numbers
 set -e
 cd "$(dirname "$0")/.."
@@ -17,6 +20,8 @@ inspect)
   $PY src/cn_inspect.py ;;
 smoke)
   $PY src/cn_smoke.py ;;
+calibrate)
+  $PY src/cn_se_calibration.py ;;
 *)
   $PY src/cn_env.py > /dev/null
   $PY src/cn_analyze.py

@@ -3,3 +3,5 @@
 data/
 # per-severity partial results (rewritten by every run)
 results/.cache/
+# permanent run records are kept even though the root .gitignore ignores *.log
+!records/**/*.log

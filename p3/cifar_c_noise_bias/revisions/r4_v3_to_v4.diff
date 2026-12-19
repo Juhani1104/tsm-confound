@@ -1,0 +1,675 @@
+diff -ruN v3_revision3/INDEPENDENT_SPEC.md v4_revision4/INDEPENDENT_SPEC.md
+--- v3_revision3/INDEPENDENT_SPEC.md	2026-12-20 01:21:46.570206896 +0800
++++ v4_revision4/INDEPENDENT_SPEC.md	2026-12-20 01:21:46.572191481 +0800
+@@ -94,6 +94,12 @@
+ - `p_lo = 1 − Φ((D_s + 0.6) / SE_s)`
+ - `p_hi = Φ((D_s + 0.4) / SE_s)`
+ - `p_s = max(p_lo, p_hi)` (the TOST p-value: the larger of the two one-sided p-values)
++- If `SE_s` = 0 (added in Revision 4), use the limit as SE → 0⁺:
++  - `p_s` = 0 if −0.6 < `D_s` < −0.4;
++  - `p_s` = 0.5 if `D_s` is exactly −0.6 or −0.4;
++  - `p_s` = 1 otherwise.
++
++  A negative SE, or a non-finite `D_s` or SE, is an error.
+ 
+ **Holm adjustment**, applied to the five TOST p-values `p_s` and to nothing else. Sort the five `p_s` ascending as `p_(1) ≤ … ≤ p_(5)`. Set `adj_(k) = max over j ≤ k of min(1, (5 − j + 1) · p_(j))`. Severity `s` is "within bounds" if its adjusted p is ≤ 0.05.
+ 
+diff -ruN v3_revision3/PREREGISTRATION.md v4_revision4/PREREGISTRATION.md
+--- v3_revision3/PREREGISTRATION.md	2026-12-20 01:21:46.570235308 +0800
++++ v4_revision4/PREREGISTRATION.md	2026-12-20 01:22:06.696017185 +0800
+@@ -1,5 +1,14 @@
+ # Pre-registration: CIFAR-10-C Gaussian noise and uint8 truncation (P3 Phase 2, work A)
+ 
++Revision 4, 2026-12-20, after the first SMOKE run and still before any pixel analysis of CIFAR-10-C. The first SMOKE run stopped in T6 with a division by zero in the TOST when SE = 0 (`records/smoke_run1_failed/`). The research team approved the fix (option A) at Checkpoint 2. This revision:
++
++- defines the TOST p-value at SE = 0 as its limit as SE → 0⁺, and makes invalid input an error (section 6);
++- adds fixed-input boundary tests TB1–TB9 (section 7);
++- adds a post-SMOKE SE-calibration diagnostic (`SE_CALIBRATION.md`), which is not confirmatory;
++- records the procedure (section 12).
++
++The primary metric, the mask, the bounds, the SE estimator, Holm, α and the SUPPORTED rule are unchanged. For SE > 0 the TOST is computed exactly as before.
++
+ Revision 3, 2026-12-19, at final approval. It changes only the wording of the `nn_ambiguity` class and of `T_s` (section 4), and it adds the record of procedural deviations before the push (section 11). No method, threshold or rule changed.
+ 
+ Revision 2, 2026-12-19, after the conditional approval of Revision 1 and still before any pixel analysis. It changed no primary definition, threshold or decision rule. It:
+@@ -235,6 +244,14 @@
+ - `p_hi = Φ((D_s + 0.4)/SE)` tests H0: mean ≥ −0.4.
+ - `p_s = max(p_lo, p_hi)`.
+ 
++**SE = 0** (Revision 4). Each one-sided p-value is replaced by its limit as SE → 0⁺:
++
++- `p_s` = 0 if `D_s` lies strictly inside (−0.6, −0.4);
++- `p_s` = 0.5 if `D_s` equals −0.6 or −0.4;
++- `p_s` = 1 if `D_s` lies outside [−0.6, −0.4].
++
++A negative SE, or a non-finite `D_s` or SE, is an error that stops the analysis. It is never handled silently. This case was found by SMOKE T6, where a deterministic shift of exactly −1 has SE = 0. It is not expected on the real data.
++
+ **Multiplicity.** Holm step-down over the five `p_s`, at family-wise α = 0.05.
+ 
+ **Verdict.**
+@@ -274,6 +291,10 @@
+    - method B's model means match the observed outcome-mask means for both quantizers on dark-skewed images;
+    - the model mean of the primary mask is −0.5 and 0 within 3e-4.
+ 
++   Revision 4 order: if any of T1–T12 fails, the script stops after writing `results/smoke.json`. Otherwise it runs the fixed-input TOST boundary tests TB1–TB9 (`src/cn_tost_test.py`), and stops if any of them fails. Only then does it write the mechanism table. T1–T12, their seed and the order of random draws are those of Revision 3.
++
++   After that, the post-SMOKE SE-calibration diagnostic (`SE_CALIBRATION.md`, `src/cn_se_calibration.py`) runs on synthetic data. It is labelled as a diagnostic, it is not confirmatory and it has no pass/fail threshold.
++
+    It also writes a mechanism table: pre-quantization, truncated and rounded means, with and without clipping, under the primary mask, the outcome mask, method A and no mask, for both synthetic sets. Outcome-based masks select each quantizer on its own stored values. That table is labelled *mechanism validation / exploratory* and is never mixed with results on CIFAR-10-C.
+ 3. If SMOKE finds a bug, the bug and the fix are recorded. If the fix touches the primary metric, the mask, the test or the decision rule, the work stops for a new approval.
+ 4. Then `src/cn_analyze.py`: the gate, then the primary metric.
+@@ -344,3 +365,43 @@
+ 
+ The functions involved were not changed as a result of these checks. Item 2 led to a correction in the text: the residual-clipping bound was 2.2e-4, not 1.8e-4, and is now documented in `revisions/`.
+ 
++## 12. Revision 4: the first SMOKE failure and its fix
++
++**The failure.** The first SMOKE run was at commit `e6b9487a1574ad8e8c9b25c132a6c9cd7a9b1d3a` on 2026-12-19, about 22:07 +0800. T1–T5 passed. T6 stopped with `ZeroDivisionError` in `tost`: a deterministic shift of exactly −1 makes every image residual 0, so the SE is exactly 0. T7–T12 and the mechanism table did not run. The log, the traceback, the T1–T5 results and the environment are kept unchanged in `records/smoke_run1_failed/`.
++
++**The fix, approved as option A.**
++
++- `tost` keeps its formula for SE > 0.
++- At SE = 0 it uses the limit as SE → 0⁺ (section 6).
++- A negative SE, or a non-finite `D` or SE, raises `ValueError`.
++- T6 is not changed. In particular, no noise was added to avoid the case.
++
++Fixed-input tests TB1–TB9 cover:
++
++- the interior, both bounds and both sides outside;
++- invalid input;
++- that the SE > 0 formula is unchanged;
++- that the SE = 0 values are the limits;
++- `verdict` with SE = 0 rows.
++
++**Also in this revision.**
++
++- `cn_smoke.py` stops after T1–T12 if any of them failed, then runs TB1–TB9.
++- The post-SMOKE SE-calibration diagnostic was added (`SE_CALIBRATION.md`).
++- `run/cn.sh` gained `calibrate`.
++- `.gitignore` gained `!records/**/*.log`. The root `.gitignore` ignores `*.log`, and the failure record must be tracked.
++- Revision 3 is kept as `revisions/v3_revision3/`, with the diff `revisions/r4_v3_to_v4.diff`.
++
++**Not changed.** The primary metric, the mask, the bounds [−0.6, −0.4] and [−0.1, 0.1], the SE estimator, Holm, α, the SUPPORTED rule, the correspondence gate and T1–T12.
++
++**Not fixed in this revision.** `src/cn_inspect.py` calls the private `numpy.lib.format._read_array_header`, which numpy 2.5.5 does not have. The structure check therefore stopped before writing `results/structure.json`, and no pixel value was read. That fix has not been approved and is not part of Revision 4. `cn_analyze.py` still refuses to run without `structure.json`.
++
++**Procedure.** Everything above was written and committed before any test was rerun. Between the first SMOKE run and that commit, the only things executed were these:
++
++- the background CIFAR-10-C download finished, and `cn_fetch.py` checked the md5 and extracted `gaussian_noise.npy` and `labels.npy`;
++- one attempt of `cn_inspect.py`, which failed while reading the first `.npy` header (above);
++- the copying and checksumming of the failure record, and the environment capture for it;
++- linting (`ruff`) and byte-compilation of the changed scripts.
++
++No SMOKE check, no boundary test, no calibration and no analysis function was run.
++
+diff -ruN v3_revision3/README.md v4_revision4/README.md
+--- v3_revision3/README.md	2026-12-20 01:21:46.570275734 +0800
++++ v4_revision4/README.md	2026-12-20 01:21:46.572259237 +0800
+@@ -1,11 +1,13 @@
+ # P3 Phase 2, work A: is CIFAR-10-C Gaussian noise 0.5 level too dark?
+ 
+-**Status: pre-registered (Revision 3), not yet run.** No result on the official data exists yet. When the pre-registration was committed:
++**Status: Revision 4, SMOKE to be rerun; no result on the official data exists yet.**
+ 
+-- the CIFAR-10 archive and the official code were verified;
+-- the CIFAR-10-C download from Zenodo was still in progress, so its md5 and the structure check had **not** been done.
++- The pre-registration was first pushed as Revision 3 (commit `e6b9487`). At that time the CIFAR-10 archive and the official code were verified, but the CIFAR-10-C download from Zenodo was still in progress.
++- The first SMOKE run stopped in T6 with a division by zero in the TOST at SE = 0. It is recorded in [`records/smoke_run1_failed/`](records/smoke_run1_failed/), and the approved fix is Revision 4 (`PREREGISTRATION.md`, section 12).
++- The CIFAR-10-C download has since finished, and its md5 matches Zenodo.
++- The structure check has **not** been done: `src/cn_inspect.py` needs a fix for numpy 2.5.5 that has not yet been approved.
+ 
+-The analysis script refuses to run until both are done. This page is updated once the analysis has run (see `EXPERIMENT_REPORT.md`, written after the analysis).
++The analysis script refuses to run until the md5 and the structure check have both passed. This page is updated once the analysis has run (see `EXPERIMENT_REPORT.md`, written after the analysis).
+ 
+ The script that made CIFAR-10-C (`make_cifar_c.py`, hendrycks/robustness) adds float64 Gaussian noise to each CIFAR-10 test image. It then stores the result with `np.uint8(...)`, which drops the fraction instead of rounding. If the released `gaussian_noise.npy` was made that way, every value that was not clipped is on average 0.5 level darker than its noisy value. This sub-study measures whether that is so in the released file. It does not train a model and makes no claim about accuracy or about the other corruptions.
+ 
+@@ -22,7 +24,10 @@
+ | `config.json` | URLs, checksums, pinned commit, severities, mask, bounds |
+ | `src/cn_fetch.py` | resumable download, md5 checks, extraction, official code at its commit |
+ | `src/cn_inspect.py` | shapes, dtypes and labels only |
+-| `src/cn_smoke.py` | SMOKE and synthetic validation (synthetic data only) |
++| `src/cn_smoke.py` | SMOKE and synthetic validation (synthetic data only): T1–T12, then TOST boundary tests, then mechanism table |
++| `src/cn_tost_test.py` | fixed-input boundary tests of the TOST, including SE = 0 (Revision 4) |
++| [`SE_CALIBRATION.md`](SE_CALIBRATION.md), `src/cn_se_calibration.py` | post-SMOKE diagnostic: SE calibration on 200 synthetic seeds; not confirmatory |
++| [`records/`](records/) | permanent records of runs, such as the first, failed SMOKE run |
+ | `src/cn_analyze.py` | correspondence gate and primary analysis; refuses to run before the pre-registration is pushed |
+ | `src/cn_figures.py`, `src/cn_key_numbers.py`, `src/cn_env.py` | figure, key numbers for a later `verify/key_numbers.py`, environment record |
+ | `requirements-lock.txt` | `pip freeze` of the virtual environment |
+@@ -36,7 +41,8 @@
+ sh run/cn.sh setup     # .venv from requirements-lock.txt (Python 3.12)
+ sh run/cn.sh fetch     # 2.9 GB from Zenodo (resumable) and CIFAR-10; md5 checked
+ sh run/cn.sh inspect   # results/structure.json
+-sh run/cn.sh smoke     # results/smoke.json, results/synthetic_mechanism.json
++sh run/cn.sh smoke     # results/smoke.json, tost_boundary.json, synthetic_mechanism.json
++sh run/cn.sh calibrate # results/se_calibration.json (post-SMOKE diagnostic)
+ sh run/cn.sh           # env, gate, primary analysis, figure, key numbers
+ ```
+ 
+diff -ruN v3_revision3/run/cn.sh v4_revision4/run/cn.sh
+--- v3_revision3/run/cn.sh	2026-12-20 01:21:46.570352407 +0800
++++ v4_revision4/run/cn.sh	2026-12-20 01:21:46.573009624 +0800
+@@ -3,7 +3,10 @@
+ #   sh run/cn.sh setup     create .venv from requirements-lock.txt
+ #   sh run/cn.sh fetch     download (resumable), check md5, extract; official code at its commit
+ #   sh run/cn.sh inspect   shapes, dtypes and labels only (allowed before the push)
+-#   sh run/cn.sh smoke     synthetic validation (only after the pre-registration is pushed)
++#   sh run/cn.sh smoke     synthetic validation (only after the pre-registration is pushed):
++#                          T1-T12, TOST boundary tests TB1-TB9, mechanism table
++#   sh run/cn.sh calibrate post-SMOKE diagnostic, SE calibration on 200 synthetic seeds
++#                          (Revision 4; not confirmatory; see SE_CALIBRATION.md)
+ #   sh run/cn.sh           environment, gate + primary analysis, figure, key numbers
+ set -e
+ cd "$(dirname "$0")/.."
+@@ -17,6 +20,8 @@
+   $PY src/cn_inspect.py ;;
+ smoke)
+   $PY src/cn_smoke.py ;;
++calibrate)
++  $PY src/cn_se_calibration.py ;;
+ *)
+   $PY src/cn_env.py > /dev/null
+   $PY src/cn_analyze.py
+diff -ruN v3_revision3/SE_CALIBRATION.md v4_revision4/SE_CALIBRATION.md
+--- v3_revision3/SE_CALIBRATION.md	1970-01-01 08:00:00.000000000 +0800
++++ v4_revision4/SE_CALIBRATION.md	2026-12-20 01:21:46.572318658 +0800
+@@ -0,0 +1,64 @@
++# SE calibration: a post-SMOKE diagnostic (Revision 4)
++
++**Status: POST-SMOKE DIAGNOSTIC. Not part of the pre-registered confirmatory analysis.**
++
++This diagnostic was proposed after the first SMOKE run (`records/smoke_run1_failed/`) and approved by the research team at Checkpoint 2. It was written and committed before it was run. It uses synthetic data only and never reads CIFAR-10 or CIFAR-10-C. It has no pass/fail threshold. Whatever it shows, it does not change:
++
++- the SE estimator;
++- the primary metric or the mask;
++- the bounds, the TOST, Holm or the verdict rule;
++- any other part of the design.
++
++A result that suggests the SE is miscalibrated is reported to the research team as it is. The team decides what follows.
++
++## Why
++
++T4 and T5 in the first SMOKE run gave ten estimates. In that report the sum of their squared standardized errors was about 23.7 with 10 degrees of freedom. This raised the question whether the image-clustered SE is too small.
++
++One run per condition cannot answer it. That sum also treated the ten values as independent, and they share their synthetic originals. This diagnostic replaces that remark with a direct calibration.
++
++## Design
++
++- **Seeds** 0–199, fixed, 200 replications. Each uses its own `numpy.random.default_rng(seed)`.
++- **Data**, the T4/T5 generator of `src/cn_smoke.py`, unchanged and in the same order of draws:
++  - 10,000 uniform uint8 originals of 32×32×3;
++  - 10,000 labels (drawn so that the stream is the same, then not used);
++  - five truncated severities, using the formula of `make_cifar_c.py` with `np.uint8`;
++  - five rounded severities, using the same formula with `np.rint`.
++- **Estimate**: `D_s` and its image-clustered SE from `cn_analyze.estimate` under the primary mask (original value 102..153), for each of the 10 conditions (2 quantizers × 5 severities). Each condition uses its own SE.
++- **Theoretical expectation**, per seed and condition. The mask depends on the originals only, so given the originals the number of included values is fixed, and
++  `E[D_s | x] = model_mean(n_o(x), model_pmf(255·c_s, q), CELLS["primary"])`.
++  This is the censored Gaussian model of `cn_analyze`. Clipping at 0 and 255 is included exactly, then floor or rounding is applied, and the result is weighted by that seed's own counts of each original value 102..153. The nominal values (−0.5 for truncation, 0 for rounding) are reported beside it. Their difference is the clipping correction, expected below 2.2e-4 level.
++- **Identity check**, first. Seed 20261219, with the T1 draws consumed first, must reproduce exactly the T4 and T5 means of the rerun `results/smoke.json`. If it does not, the script stops. The same output also gives the standardized errors of that SMOKE seed, each computed with its own SE and its own exact expectation.
++
++## Reported, per quantizer and severity
++
++| Quantity | Definition |
++|---|---|
++| empirical mean | mean of `D` over the 200 seeds; also its mean minus the expectation, with Monte Carlo SE |
++| expectation | mean, min and max over seeds of the model expectation; nominal value; clipping correction |
++| empirical SD | SD of `D` over seeds (ddof 1) |
++| RMS estimated SE | `sqrt(mean(SE²))` over seeds |
++| ratio | empirical SD / RMS SE, with an approximate 95% interval `ratio·(1 ± 1.96/sqrt(2·199))` (normal approximation for an SD) |
++| standardized error | `z = (D − E) / SE`: its mean (with Monte Carlo SE) and SD |
++| coverage | share of seeds whose `D ± 1.96·SE` contains `E`, with binomial Monte Carlo SE `sqrt(p(1−p)/200)` |
++
++## Sharing between conditions
++
++- Within one seed, all 10 conditions share the same synthetic originals `x`. Their noise draws are separate and consecutive draws of one generator.
++- Truncated and rounded data use different noise draws.
++- Different seeds use different generators.
++
++Given `x`, the noise of the 10 conditions is independent. However, `x` is common to all of them, and it fixes the counts and the expectation.
++
++The diagnostic reports the 10×10 correlation matrix of `z` across seeds and its largest off-diagonal value. The approximate SE of a zero correlation is 1/sqrt(199) ≈ 0.071. **No pooled chi-square over the conditions is computed.** The per-condition statistics are the result.
++
++## Running
++
++After T1–T12, the TOST boundary tests and the mechanism table have passed and been written:
++
++```sh
++sh run/cn.sh calibrate     # results/se_calibration.json, results/se_calibration_draws.csv
++```
++
++It uses 4 worker processes by default, CPU only. Results do not depend on the number of workers.
+diff -ruN v3_revision3/src/cn_analyze.py v4_revision4/src/cn_analyze.py
+--- v3_revision3/src/cn_analyze.py	2026-12-20 01:21:46.569973281 +0800
++++ v4_revision4/src/cn_analyze.py	2026-12-20 01:21:46.572386554 +0800
+@@ -43,7 +43,8 @@
+ S_i and n_i the sum and count of image i, G = 10000 images.
+ Prediction: D_s within [-0.6, -0.4] for every s. Test per severity: two one-sided z-tests
+ (TOST) against -0.6 and -0.4, p_s = max of the two one-sided p; Holm over the five TOST p_s,
+-alpha 0.05.
++alpha 0.05. If SE = 0 (Revision 4, found by SMOKE T6) the TOST p is its limit as SE -> 0+:
++0 if D is strictly inside, 0.5 at a bound, 1 outside; a negative or non-finite input is an error.
+ SUPPORTED if all five are rejected after Holm. Otherwise NOT SUPPORTED, and each severity is
+ described (descriptively, about the observed mean only, not its mechanism) by its 95%
+ interval: inside [-0.1, 0.1] (observed mean difference equivalent to zero), entirely outside
+@@ -168,10 +169,29 @@
+     }
+ 
+ 
++def _limit_p(z_sign):
++    """Limit of a one-sided normal p-value 1 - Phi(t / se) as se -> 0+, by the sign of t."""
++    return 0.0 if z_sign > 0 else 0.5 if z_sign == 0 else 1.0
++
++
+ def tost(d, se, lo=EQ_LO, hi=EQ_HI):
+-    """p of H0 'outside [lo, hi]': max of the two one-sided normal p-values."""
+-    p_lo = 1 - norm_cdf((d - lo) / se)  # H0: mean <= lo
+-    p_hi = norm_cdf((d - hi) / se)  # H0: mean >= hi
++    """p of H0 'outside [lo, hi]': max of the two one-sided normal p-values.
++
++    se > 0: the normal TOST of section 6, unchanged. se == 0 (Revision 4): the limit as
++    se -> 0+, so p = 0 if lo < d < hi, 0.5 if d equals a bound, 1 if d is outside.
++    A negative se or a non-finite d or se is an error, never silently handled.
++    """
++    d, se = float(d), float(se)
++    if not (math.isfinite(d) and math.isfinite(se)):
++        raise ValueError(f"tost: non-finite input d={d!r}, se={se!r}")
++    if se < 0:
++        raise ValueError(f"tost: negative standard error se={se!r}")
++    if se == 0:
++        p_lo = _limit_p(d - lo)  # H0: mean <= lo
++        p_hi = _limit_p(hi - d)  # H0: mean >= hi
++    else:
++        p_lo = 1 - norm_cdf((d - lo) / se)  # H0: mean <= lo
++        p_hi = norm_cdf((d - hi) / se)  # H0: mean >= hi
+     return max(p_lo, p_hi), p_lo, p_hi
+ 
+ 
+diff -ruN v3_revision3/src/cn_se_calibration.py v4_revision4/src/cn_se_calibration.py
+--- v3_revision3/src/cn_se_calibration.py	1970-01-01 08:00:00.000000000 +0800
++++ v4_revision4/src/cn_se_calibration.py	2026-12-20 01:21:46.572454240 +0800
+@@ -0,0 +1,203 @@
++"""POST-SMOKE DIAGNOSTIC (Revision 4): calibration of the image-clustered SE on synthetic data.
++
++NOT part of the pre-registered confirmatory analysis. It was proposed after the first SMOKE
++run (records/smoke_run1_failed/) and approved at Checkpoint 2. Specification: SE_CALIBRATION.md.
++It never reads CIFAR-10 or CIFAR-10-C, has no pass/fail threshold, and does not change the SE,
++the metric, the mask, the bounds, the test or the verdict rule, whatever it shows.
++
++usage: python -I src/cn_se_calibration.py [workers]
++       writes results/se_calibration.json and results/se_calibration_draws.csv
++
++For each seed 0..199, the T4/T5 generator of src/cn_smoke.py is used unchanged:
++    rng = default_rng(seed); x = 10000 uniform uint8 images; y = labels (drawn, unused);
++    truncated = corrupt(x, rng, 'trunc'); rounded = corrupt(x, rng, 'round')
++and D_s and its own SE are computed with cn_analyze.estimate under the primary mask, for each
++of the 10 conditions (2 quantizers x 5 severities).
++
++Theoretical expectation: the mask depends on x only, so given x the count is fixed and
++E[D_s | x] = model_mean(n_o(x), model_pmf(255 c_s, q), CELLS['primary']): the censored
++Gaussian model of cn_analyze (clipping at 0 and 255 included exactly, floor or round),
++weighted by the seed's own counts of each original value 102..153. The nominal values -0.5 and
++0 are reported beside it, with the difference (the clipping correction).
++
++Per condition: empirical mean of D, mean of the expectation, empirical SD of D (ddof 1), RMS
++of the estimated SE, the ratio empirical SD / RMS SE, mean and SD of z = (D - E) / SE, and the
++share of seeds whose 95% interval D +- 1.96 SE contains E, each with an approximate Monte Carlo
++uncertainty. Sharing: within a seed, the 10 conditions use the same originals x and separate,
++consecutive noise draws from one generator; seeds use separate generators. The correlation
++matrix of z across seeds is reported. No pooled chi-square over conditions is computed.
++
++Identity check (before the 200 seeds): seed 20261219 with the T1 draws consumed first must give
++exactly the T4 and T5 means and SEs of results/smoke.json; otherwise the script stops.
++"""
++
++import csv
++import json
++import math
++import os
++import sys
++import time
++from multiprocessing import get_context
++
++import numpy as np
++
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import cn_analyze as A  # noqa: E402
++from cn_common import RESULTS, SEVERITIES, SIGMA, N, severity_block  # noqa: E402
++from cn_smoke import SEED, corrupt  # noqa: E402
++
++SEEDS = list(range(200))
++QUANTS = ("trunc", "round")
++NOMINAL = {"trunc": -0.5, "round": 0.0}
++COND = [(q, s) for q in QUANTS for s in SEVERITIES]
++PMF = {(q, s): A.model_pmf(255 * SIGMA[s], q) for q, s in COND}
++
++
++def generate(rng):
++    """The T4/T5 data of cn_smoke.main, in the same order of draws."""
++    x = rng.integers(0, 256, size=(N, 32, 32, 3), dtype=np.uint8)
++    rng.integers(
++        0, 10, size=N
++    )  # labels, drawn as in cn_smoke so the stream is the same
++    return x, {"trunc": corrupt(x, rng, "trunc"), "round": corrupt(x, rng, "round")}
++
++
++def measure(x, c):
++    n_o = np.bincount(x.ravel(), minlength=256).astype(np.float64)
++    out = []
++    for q, s in COND:
++        e = A.estimate(*A.image_sums(x, severity_block(c[q], s), A.mask_primary))
++        theory = A.model_mean(n_o, PMF[(q, s)], A.CELLS["primary"])
++        out.append((e["mean"], e["se"], theory, e["n_values"]))
++    return out
++
++
++def one_seed(seed):
++    x, c = generate(np.random.default_rng(seed))
++    return seed, measure(x, c)
++
++
++def identity_check():
++    rng = np.random.default_rng(SEED)
++    rng.uniform(0, 255, 2_000_000)  # T1
++    x, c = generate(rng)
++    got = measure(x, c)
++    smoke = {
++        ch["name"][:2]: ch for ch in json.load(open(RESULTS / "smoke.json"))["checks"]
++    }
++    want = smoke["T4"]["means"] + smoke["T5"]["means"]
++    ok = all(g[0] == w for g, w in zip(got, want))
++    z = [(d - t) / se for d, se, t, _ in got]
++    return ok, {
++        "seed": SEED,
++        "matches_smoke_T4_T5_means_exactly": ok,
++        "per_condition": [
++            {
++                "quant": q,
++                "severity": s,
++                "mean": g[0],
++                "se": g[1],
++                "expectation": g[2],
++                "z": zz,
++            }
++            for (q, s), g, zz in zip(COND, got, z)
++        ],
++        "note": "each condition with its own SE and its own exact expectation",
++    }
++
++
++def summarize(draws):
++    """draws: (seeds, conditions, 4) array of D, SE, E, n."""
++    n_seeds = draws.shape[0]
++    d, se, th = draws[..., 0], draws[..., 1], draws[..., 2]
++    z = (d - th) / se
++    cover = np.abs(d - th) <= A.Z95 * se
++    rows = []
++    for k, (q, s) in enumerate(COND):
++        sd = float(d[:, k].std(ddof=1))
++        rms = float(np.sqrt((se[:, k] ** 2).mean()))
++        ratio = sd / rms
++        rel = 1.96 / math.sqrt(2 * (n_seeds - 1))  # normal approximation for an SD
++        cov = float(cover[:, k].mean())
++        rows.append({
++            "quant": q,
++            "severity": s,
++            "sigma_levels": 255 * SIGMA[s],
++            "nominal_expectation": NOMINAL[q],
++            "expectation_mean": float(th[:, k].mean()),
++            "expectation_min": float(th[:, k].min()),
++            "expectation_max": float(th[:, k].max()),
++            "clipping_correction_mean": float(th[:, k].mean()) - NOMINAL[q],
++            "empirical_mean": float(d[:, k].mean()),
++            "empirical_mean_minus_expectation": float((d[:, k] - th[:, k]).mean()),
++            "mc_se_of_that_difference": float((d[:, k] - th[:, k]).std(ddof=1) / math.sqrt(n_seeds)),
++            "empirical_sd": sd,
++            "rms_estimated_se": rms,
++            "sd_over_rms_se": ratio,
++            "sd_over_rms_se_approx_95": [ratio * (1 - rel), ratio * (1 + rel)],
++            "z_mean": float(z[:, k].mean()),
++            "z_mean_mc_se": float(z[:, k].std(ddof=1) / math.sqrt(n_seeds)),
++            "z_sd": float(z[:, k].std(ddof=1)),
++            "coverage_95": cov,
++            "coverage_mc_se": math.sqrt(cov * (1 - cov) / n_seeds),
++            "n_values_mean": float(draws[:, k, 3].mean()),
++        })  # fmt: skip
++    corr = np.corrcoef(z.T)
++    off = corr[~np.eye(len(COND), dtype=bool)]
++    return rows, {
++        "conditions": [f"{q}_s{s}" for q, s in COND],
++        "z_correlation": corr.round(4).tolist(),
++        "max_abs_off_diagonal": float(np.abs(off).max()),
++        "approx_se_of_a_zero_correlation": 1 / math.sqrt(n_seeds - 1),
++    }
++
++
++def main():
++    workers = int(sys.argv[1]) if len(sys.argv) > 1 else 4
++    t0 = time.time()
++    ok, ident = identity_check()
++    print("IDENTITY CHECK", "PASS" if ok else "FAIL", json.dumps(ident), flush=True)
++    if not ok:
++        sys.exit(1)
++    res = {}
++    with get_context("fork").Pool(workers) as pool:
++        for seed, out in pool.imap_unordered(one_seed, SEEDS):
++            res[seed] = out
++            if len(res) % 20 == 0:
++                print(f"{len(res)} seeds, {time.time() - t0:.0f} s", flush=True)
++    draws = np.array([res[k] for k in SEEDS], dtype=np.float64)
++    rows, corr = summarize(draws)
++    with open(RESULTS / "se_calibration_draws.csv", "w", newline="") as f:
++        w = csv.writer(f)
++        w.writerow(
++            ["seed", "quant", "severity", "mean", "se", "expectation", "n_values"]
++        )
++        for i, seed in enumerate(SEEDS):
++            for k, (q, s) in enumerate(COND):
++                w.writerow([seed, q, s, *(repr(float(v)) for v in draws[i, k, :3]),
++                            int(draws[i, k, 3])])  # fmt: skip
++    out = {
++        "label": "POST-SMOKE DIAGNOSTIC: SE calibration on synthetic data; not confirmatory, "
++        "not CIFAR-10-C, no pass/fail threshold",
++        "seeds": [SEEDS[0], SEEDS[-1]],
++        "n_seeds": len(SEEDS),
++        "workers": workers,
++        "generator": "cn_smoke.generate order: x uniform uint8 (10000, 32, 32, 3), labels, "
++        "truncated (5 severities), rounded (5 severities); numpy default_rng(seed)",
++        "expectation": "model_mean(n_o(x), model_pmf(255 c_s, q), CELLS['primary']): censored "
++        "Gaussian, clipping at 0 and 255 exact, weighted by the seed's original-value counts",
++        "sharing": "within a seed the 10 conditions share the originals x and use separate, "
++        "consecutive noise draws of one generator; seeds use separate generators. "
++        "No pooled chi-square is computed.",
++        "identity_check": ident,
++        "per_condition": rows,
++        "dependence": corr,
++        "wall_seconds": time.time() - t0,
++    }
++    json.dump(out, open(RESULTS / "se_calibration.json", "w"), indent=1)
++    print(json.dumps({k: out[k] for k in ("per_condition", "dependence")}, indent=1))
++    print(f"SE CALIBRATION DONE in {out['wall_seconds']:.0f} s")
++
++
++if __name__ == "__main__":
++    main()
+diff -ruN v3_revision3/src/cn_smoke.py v4_revision4/src/cn_smoke.py
+--- v3_revision3/src/cn_smoke.py	2026-12-20 01:21:46.570152344 +0800
++++ v4_revision4/src/cn_smoke.py	2026-12-20 01:21:46.572859615 +0800
+@@ -35,6 +35,11 @@
+      quantizer that made the data (truncated and rounded data both checked)
+   T12 the model mean of the primary mask is -0.5 (truncation) and 0 (rounding) within 3e-4
+ 
++Order (Revision 4): T1-T12, then results/smoke.json is written and the script stops (exit 1)
++if any of them failed; then the fixed-input TOST boundary tests TB1-TB9 (src/cn_tost_test.py,
++results/tost_boundary.json), stopping if any failed; then the mechanism table. T1-T12, their
++seed and the order of random draws are unchanged from Revision 3.
++
+ synthetic_mechanism.json (MECHANISM VALIDATION / EXPLORATORY, synthetic, never CIFAR-10-C):
+ per severity, the mean difference before quantization, after truncation and after rounding,
+ with and without clipping, under the primary mask, the outcome mask and no mask.
+@@ -48,6 +53,7 @@
+ 
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ import cn_analyze as A  # noqa: E402
++import cn_tost_test  # noqa: E402
+ from cn_common import CONFIG, RESULTS, SEVERITIES, SIGMA, N, severity_block  # noqa: E402
+ 
+ SEED = CONFIG["smoke_seed"]
+@@ -213,18 +219,23 @@
+         ok = ok and abs(m["trunc"] + 0.5) < 3e-4 and abs(m["round"]) < 3e-4
+     check("T12 model mean of the primary mask", ok, per_severity=res)
+ 
++    # Revision 4: stop at once if T1-T12 failed; then the TOST boundary tests; then the table.
++    json.dump({"seed": SEED, "checks": checks}, open(RESULTS / "smoke.json", "w"),
++              indent=1, default=float)  # fmt: skip
++    failed = [c["name"] for c in checks if not c["passed"]]
++    print("T1-T12 ALL PASSED" if not failed else f"FAILED: {failed}", flush=True)
++    if failed:
++        sys.exit(1)
++    if any(not c["passed"] for c in cn_tost_test.main()):
++        sys.exit(1)
++
+     mech = {"label": "MECHANISM VALIDATION / EXPLORATORY: synthetic data, not CIFAR-10-C",
+             "seed": SEED, "n_images": 2000, "per_severity": {},
+             "note": "outcome-based masks (outcome, symmetric_A) select each quantizer on its own stored values; pre_quant columns use the truncated selection"}  # fmt: skip
+     for oname, xs in (("uniform", x[:2000]), ("dark_skewed", xd[:2000])):
+         mech["per_severity"][oname] = mechanism(rng, xs)
+     json.dump(mech, open(RESULTS / "synthetic_mechanism.json", "w"), indent=1)
+-
+-    json.dump({"seed": SEED, "checks": checks}, open(RESULTS / "smoke.json", "w"),
+-              indent=1, default=float)  # fmt: skip
+-    failed = [c["name"] for c in checks if not c["passed"]]
+-    print("ALL PASSED" if not failed else f"FAILED: {failed}")
+-    sys.exit(1 if failed else 0)
++    print("MECHANISM TABLE WRITTEN", flush=True)
+ 
+ 
+ def mechanism(rng, xs):
+diff -ruN v3_revision3/src/cn_tost_test.py v4_revision4/src/cn_tost_test.py
+--- v3_revision3/src/cn_tost_test.py	1970-01-01 08:00:00.000000000 +0800
++++ v4_revision4/src/cn_tost_test.py	2026-12-20 01:21:46.572427931 +0800
+@@ -0,0 +1,126 @@
++"""Fixed-input boundary tests of cn_analyze.tost (Revision 4). No data, no random numbers.
++
++usage: python -I src/cn_tost_test.py     writes results/tost_boundary.json
++       (also run by src/cn_smoke.py after T12 and before the mechanism table)
++
++Added after the first SMOKE run stopped in T6 with SE = 0 (records/smoke_run1_failed/).
++Bounds are the pre-registered [-0.6, -0.4] from config.json. Every case must pass:
++  TB1 SE = 0, D strictly inside the bounds: p = 0 (both one-sided limits 0)
++  TB2 SE = 0, D equal to the lower bound -0.6: p = 0.5 (p_lo 0.5, p_hi 0)
++  TB3 SE = 0, D equal to the upper bound -0.4: p = 0.5 (p_lo 0, p_hi 0.5)
++  TB4 SE = 0, D below the bounds: p = 1
++  TB5 SE = 0, D above the bounds: p = 1
++  TB6 invalid input (negative SE; NaN or infinite D or SE) raises ValueError
++  TB7 SE > 0 is unchanged: equal to the Revision 3 formula, and 1 - Phi(2) at D = -0.5, SE = 0.05
++  TB8 the SE = 0 values are the limits: tost(D, 1e-12) gives the same p for TB1-TB5
++  TB9 verdict() with SE = 0 rows: five means of -1 give NOT SUPPORTED and '95% CI entirely
++      outside [-0.6, -0.4]'; five means of -0.5 give SUPPORTED
++"""
++
++import json
++import math
++import os
++import sys
++
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import cn_analyze as A  # noqa: E402
++from cn_common import RESULTS  # noqa: E402
++
++LO, HI = A.EQ_LO, A.EQ_HI
++
++
++def _same(a, b):
++    return all(x == y for x, y in zip(a, b))
++
++
++def _raises(d, se):
++    try:
++        A.tost(d, se)
++    except ValueError:
++        return True
++    return False
++
++
++def run(check):
++    """Run TB1-TB9 through check(name, ok, **detail)."""
++    zero = {
++        "TB1 SE=0 inside": [(-0.5, (0.0, 0.0, 0.0)), (-0.59, (0.0, 0.0, 0.0)),
++                            (-0.41, (0.0, 0.0, 0.0))],
++        "TB2 SE=0 at lower bound": [(LO, (0.5, 0.5, 0.0))],
++        "TB3 SE=0 at upper bound": [(HI, (0.5, 0.0, 0.5))],
++        "TB4 SE=0 below": [(-0.7, (1.0, 1.0, 0.0)), (-1.0, (1.0, 1.0, 0.0))],
++        "TB5 SE=0 above": [(-0.3, (1.0, 0.0, 1.0)), (0.0, (1.0, 0.0, 1.0))],
++    }  # fmt: skip
++    for name, cases in zero.items():
++        got = [(d, A.tost(d, 0.0)) for d, _ in cases]
++        check(name, all(_same(g, want) for (_, g), (_, want) in zip(got, cases)),
++              cases=[{"d": d, "expected": w, "got": g[1]} for (d, w), g in zip(cases, got)])  # fmt: skip
++
++    bad = [(-0.5, -1e-9), (-0.5, -1.0), (math.nan, 0.01), (math.inf, 0.01),
++           (-math.inf, 0.01), (-0.5, math.nan), (-0.5, math.inf), (math.nan, 0.0)]  # fmt: skip
++    res = [_raises(d, se) for d, se in bad]
++    check("TB6 invalid input raises ValueError", all(res),
++          cases=[{"d": repr(d), "se": repr(se), "raised": r} for (d, se), r in zip(bad, res)])  # fmt: skip
++
++    pos = [
++        (-0.5, 0.05),
++        (-0.55, 0.01),
++        (-0.61, 0.004),
++        (-0.39, 0.02),
++        (0.0, 0.3),
++        (-1.0, 1e-6),
++    ]
++    ok, out = True, []
++    for d, se in pos:
++        ref_lo = 1 - A.norm_cdf((d - LO) / se)
++        ref_hi = A.norm_cdf((d - HI) / se)
++        got = A.tost(d, se)
++        ok = ok and _same(got, (max(ref_lo, ref_hi), ref_lo, ref_hi))
++        out.append({"d": d, "se": se, "got": got})
++    hand = A.tost(-0.5, 0.05)[0]
++    ok = ok and abs(hand - 0.022750131948179) < 1e-12
++    check("TB7 SE>0 unchanged", ok, cases=out, p_at_minus05_se005=hand)
++
++    ok, out = True, []
++    for cases in zero.values():
++        for d, want in cases:
++            lim = A.tost(d, 1e-12)
++            ok = ok and all(abs(a - b) < 1e-9 for a, b in zip(lim, want))
++            out.append({"d": d, "tost_se_1e-12": lim})
++    check("TB8 SE=0 values are the limits", ok, cases=out)
++
++    rows_m1 = [{"mean": -1.0, "se": 0.0, "ci95": [-1.0, -1.0]} for _ in range(5)]
++    rows_h = [{"mean": -0.5, "se": 0.0, "ci95": [-0.5, -0.5]} for _ in range(5)]
++    v1, vh = A.verdict(rows_m1), A.verdict(rows_h)
++    check("TB9 verdict with SE=0 rows",
++          v1 == "NOT SUPPORTED" and vh == "SUPPORTED"
++          and all(r["description"] == "95% CI entirely outside [-0.6, -0.4]" for r in rows_m1)
++          and all(r["description"] == "within [-0.6, -0.4]" for r in rows_h),
++          minus1=v1, minus05=vh, p_holm_minus1=[r["p_holm"] for r in rows_m1],
++          p_holm_minus05=[r["p_holm"] for r in rows_h])  # fmt: skip
++
++
++def main():
++    checks = []
++
++    def check(name, ok, **detail):
++        checks.append({"name": name, "passed": bool(ok), **detail})
++        print(
++            ("PASS " if ok else "FAIL ") + name,
++            json.dumps(detail, default=str),
++            flush=True,
++        )
++
++    run(check)
++    RESULTS.mkdir(exist_ok=True)
++    json.dump({"bounds": [LO, HI], "checks": checks}, open(RESULTS / "tost_boundary.json", "w"),
++              indent=1, default=str)  # fmt: skip
++    failed = [c["name"] for c in checks if not c["passed"]]
++    print(
++        "TOST BOUNDARY ALL PASSED" if not failed else f"TOST BOUNDARY FAILED: {failed}"
++    )
++    return checks
++
++
++if __name__ == "__main__":
++    sys.exit(1 if any(not c["passed"] for c in main()) else 0)

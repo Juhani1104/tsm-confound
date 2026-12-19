@@ -1,5 +1,14 @@
 # Pre-registration: CIFAR-10-C Gaussian noise and uint8 truncation (P3 Phase 2, work A)
 
+Revision 4, 2026-12-20, after the first SMOKE run and still before any pixel analysis of CIFAR-10-C. The first SMOKE run stopped in T6 with a division by zero in the TOST when SE = 0 (`records/smoke_run1_failed/`). The research team approved the fix (option A) at Checkpoint 2. This revision:
+
+- defines the TOST p-value at SE = 0 as its limit as SE → 0⁺, and makes invalid input an error (section 6);
+- adds fixed-input boundary tests TB1–TB9 (section 7);
+- adds a post-SMOKE SE-calibration diagnostic (`SE_CALIBRATION.md`), which is not confirmatory;
+- records the procedure (section 12).
+
+The primary metric, the mask, the bounds, the SE estimator, Holm, α and the SUPPORTED rule are unchanged. For SE > 0 the TOST is computed exactly as before.
+
 Revision 3, 2026-12-19, at final approval. It changes only the wording of the `nn_ambiguity` class and of `T_s` (section 4), and it adds the record of procedural deviations before the push (section 11). No method, threshold or rule changed.
 
 Revision 2, 2026-12-19, after the conditional approval of Revision 1 and still before any pixel analysis. It changed no primary definition, threshold or decision rule. It:
@@ -235,6 +244,14 @@ Here `S_i` and `n_i` are the sum and the count of image `i`, and `G` = 10,000. I
 - `p_hi = Φ((D_s + 0.4)/SE)` tests H0: mean ≥ −0.4.
 - `p_s = max(p_lo, p_hi)`.
 
+**SE = 0** (Revision 4). Each one-sided p-value is replaced by its limit as SE → 0⁺:
+
+- `p_s` = 0 if `D_s` lies strictly inside (−0.6, −0.4);
+- `p_s` = 0.5 if `D_s` equals −0.6 or −0.4;
+- `p_s` = 1 if `D_s` lies outside [−0.6, −0.4].
+
+A negative SE, or a non-finite `D_s` or SE, is an error that stops the analysis. It is never handled silently. This case was found by SMOKE T6, where a deterministic shift of exactly −1 has SE = 0. It is not expected on the real data.
+
 **Multiplicity.** Holm step-down over the five `p_s`, at family-wise α = 0.05.
 
 **Verdict.**
@@ -273,6 +290,10 @@ The tolerance, mask, metric, test, α and severities are fixed. None of them wil
    - method A is centred on −0.5 under truncation;
    - method B's model means match the observed outcome-mask means for both quantizers on dark-skewed images;
    - the model mean of the primary mask is −0.5 and 0 within 3e-4.
+
+   Revision 4 order: if any of T1–T12 fails, the script stops after writing `results/smoke.json`. Otherwise it runs the fixed-input TOST boundary tests TB1–TB9 (`src/cn_tost_test.py`), and stops if any of them fails. Only then does it write the mechanism table. T1–T12, their seed and the order of random draws are those of Revision 3.
+
+   After that, the post-SMOKE SE-calibration diagnostic (`SE_CALIBRATION.md`, `src/cn_se_calibration.py`) runs on synthetic data. It is labelled as a diagnostic, it is not confirmatory and it has no pass/fail threshold.
 
    It also writes a mechanism table: pre-quantization, truncated and rounded means, with and without clipping, under the primary mask, the outcome mask, method A and no mask, for both synthetic sets. Outcome-based masks select each quantizer on its own stored values. That table is labelled *mechanism validation / exploratory* and is never mixed with results on CIFAR-10-C.
 3. If SMOKE finds a bug, the bug and the fix are recorded. If the fix touches the primary metric, the mask, the test or the decision rule, the work stops for a new approval.
@@ -343,4 +364,44 @@ The research protocol allowed only source review, downloads, checksums, structur
    All matched the hand results. This is limited unit-level validation of three functions, not the full SMOKE, and it used no official or synthetic data.
 
 The functions involved were not changed as a result of these checks. Item 2 led to a correction in the text: the residual-clipping bound was 2.2e-4, not 1.8e-4, and is now documented in `revisions/`.
+
+## 12. Revision 4: the first SMOKE failure and its fix
+
+**The failure.** The first SMOKE run was at commit `e6b9487a1574ad8e8c9b25c132a6c9cd7a9b1d3a` on 2026-12-19, about 22:07 +0800. T1–T5 passed. T6 stopped with `ZeroDivisionError` in `tost`: a deterministic shift of exactly −1 makes every image residual 0, so the SE is exactly 0. T7–T12 and the mechanism table did not run. The log, the traceback, the T1–T5 results and the environment are kept unchanged in `records/smoke_run1_failed/`.
+
+**The fix, approved as option A.**
+
+- `tost` keeps its formula for SE > 0.
+- At SE = 0 it uses the limit as SE → 0⁺ (section 6).
+- A negative SE, or a non-finite `D` or SE, raises `ValueError`.
+- T6 is not changed. In particular, no noise was added to avoid the case.
+
+Fixed-input tests TB1–TB9 cover:
+
+- the interior, both bounds and both sides outside;
+- invalid input;
+- that the SE > 0 formula is unchanged;
+- that the SE = 0 values are the limits;
+- `verdict` with SE = 0 rows.
+
+**Also in this revision.**
+
+- `cn_smoke.py` stops after T1–T12 if any of them failed, then runs TB1–TB9.
+- The post-SMOKE SE-calibration diagnostic was added (`SE_CALIBRATION.md`).
+- `run/cn.sh` gained `calibrate`.
+- `.gitignore` gained `!records/**/*.log`. The root `.gitignore` ignores `*.log`, and the failure record must be tracked.
+- Revision 3 is kept as `revisions/v3_revision3/`, with the diff `revisions/r4_v3_to_v4.diff`.
+
+**Not changed.** The primary metric, the mask, the bounds [−0.6, −0.4] and [−0.1, 0.1], the SE estimator, Holm, α, the SUPPORTED rule, the correspondence gate and T1–T12.
+
+**Not fixed in this revision.** `src/cn_inspect.py` calls the private `numpy.lib.format._read_array_header`, which numpy 2.5.5 does not have. The structure check therefore stopped before writing `results/structure.json`, and no pixel value was read. That fix has not been approved and is not part of Revision 4. `cn_analyze.py` still refuses to run without `structure.json`.
+
+**Procedure.** Everything above was written and committed before any test was rerun. Between the first SMOKE run and that commit, the only things executed were these:
+
+- the background CIFAR-10-C download finished, and `cn_fetch.py` checked the md5 and extracted `gaussian_noise.npy` and `labels.npy`;
+- one attempt of `cn_inspect.py`, which failed while reading the first `.npy` header (above);
+- the copying and checksumming of the failure record, and the environment capture for it;
+- linting (`ruff`) and byte-compilation of the changed scripts.
+
+No SMOKE check, no boundary test, no calibration and no analysis function was run.
 

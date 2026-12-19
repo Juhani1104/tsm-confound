@@ -1,0 +1,40 @@
+Traceback (most recent call last):
+  File "/home/Nova_draft/Project-Mirage/tsm-confound/p3/cifar_c_noise_bias/src/cn_smoke.py", line 262, in <module>
+    main()
+  File "/home/Nova_draft/Project-Mirage/tsm-confound/p3/cifar_c_noise_bias/src/cn_smoke.py", line 129, in main
+    rows, v_s = rows_for(x, cs)
+                ^^^^^^^^^^^^^^^
+  File "/home/Nova_draft/Project-Mirage/tsm-confound/p3/cifar_c_noise_bias/src/cn_smoke.py", line 84, in rows_for
+    return rows, A.verdict(rows)
+                 ^^^^^^^^^^^^^^^
+  File "/home/Nova_draft/Project-Mirage/tsm-confound/p3/cifar_c_noise_bias/src/cn_analyze.py", line 199, in verdict
+    ps = [tost(r["mean"], r["se"]) for r in rows]
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/Nova_draft/Project-Mirage/tsm-confound/p3/cifar_c_noise_bias/src/cn_analyze.py", line 173, in tost
+    p_lo = 1 - norm_cdf((d - lo) / se)  # H0: mean <= lo
+                        ~~~~~~~~~^~~~
+ZeroDivisionError: float division by zero
+Command exited with non-zero status 1
+	Command being timed: ".venv/bin/python -I src/cn_smoke.py"
+	User time (seconds): 5.89
+	System time (seconds): 0.29
+	Percent of CPU this job got: 120%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.13
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 701244
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 120277
+	Voluntary context switches: 18
+	Involuntary context switches: 191
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

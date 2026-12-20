@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cn_common import CONFIG, DOCS, RESULTS, SEVERITIES  # noqa: E402
+from cn_common import CONFIG, DOCS, HERE, RESULTS, SEVERITIES  # noqa: E402
 
 
 def main():
@@ -58,7 +58,7 @@ def main():
     fig.tight_layout()
     DOCS.mkdir(exist_ok=True)
     fig.savefig(DOCS / "fig_noise_bias.png", dpi=150)
-    print("wrote", DOCS / "fig_noise_bias.png")
+    print("wrote", (DOCS / "fig_noise_bias.png").relative_to(HERE))
 
 
 if __name__ == "__main__":

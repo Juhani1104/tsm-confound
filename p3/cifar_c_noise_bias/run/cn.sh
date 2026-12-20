@@ -7,7 +7,8 @@
 #                          T1-T12, TOST boundary tests TB1-TB9, mechanism table
 #   sh run/cn.sh calibrate post-SMOKE diagnostic, SE calibration on 200 synthetic seeds
 #                          (Revision 4; not confirmatory; see SE_CALIBRATION.md)
-#   sh run/cn.sh           environment, gate + primary analysis, figure, key numbers
+#   sh run/cn.sh report    EXPERIMENT_REPORT.md from results/ (no computation on data)
+#   sh run/cn.sh           environment, gate + primary analysis, figure, key numbers, report
 set -e
 cd "$(dirname "$0")/.."
 PY="${PY:-.venv/bin/python} -I"
@@ -22,9 +23,12 @@ smoke)
   $PY src/cn_smoke.py ;;
 calibrate)
   $PY src/cn_se_calibration.py ;;
+report)
+  $PY src/cn_report.py ;;
 *)
   $PY src/cn_env.py > /dev/null
   $PY src/cn_analyze.py
   $PY src/cn_figures.py
-  $PY src/cn_key_numbers.py > results/key_numbers.json ;;
+  $PY src/cn_key_numbers.py > results/key_numbers.json
+  $PY src/cn_report.py ;;
 esac

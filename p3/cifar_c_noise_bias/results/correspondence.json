@@ -1,0 +1,117 @@
+{
+ "preregistration_commit": "71ae613acf296c7e106a2b83efe076a4e22725f7",
+ "analysis_commit": "71ae613acf296c7e106a2b83efe076a4e22725f7",
+ "gaussian_noise_sha256": "269c7f8f1b896cb96cf194814171d0cfc6d73a1546cd718ba629756a906ecaf1",
+ "fetch_record": {
+  "code": {
+   "repo": "https://github.com/hendrycks/robustness",
+   "commit": "8190fe329f5f072a06e3a2aea02bb5dda69aed9f",
+   "path": "ImageNet-C/create_c/make_cifar_c.py",
+   "sha256": "f865ae91dffb2b4834292ce05c876bf3d77f36417f70075a2b5259348b0c83a5"
+  },
+  "cifar10": {
+   "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+   "file": "cifar-10-python.tar.gz",
+   "size": 170498071,
+   "md5_expected": "c58f30108f718f92721af3b95e74349a",
+   "md5_source": "md5sum published on the CIFAR-10 page",
+   "md5_actual": "c58f30108f718f92721af3b95e74349a",
+   "extracted_sha256": {
+    "cifar-10-batches-py/test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831",
+    "cifar-10-batches-py/batches.meta": "f962466ef690d46b226450fb9aadc74ba4bc64a76aa526b5827fe4bc5c7125cb"
+   }
+  },
+  "cifar10c": {
+   "downloaded_utc": "2026-12-19T14:51:35+00:00",
+   "url": "https://zenodo.org/records/2535967/files/CIFAR-10-C.tar?download=1",
+   "record": "https://zenodo.org/records/2535967",
+   "doi": "10.5281/zenodo.2535967",
+   "file": "CIFAR-10-C.tar",
+   "size": 2918471680,
+   "md5_expected": "56bf5dcef84df0e2308c6dcbcbbd8499",
+   "md5_source": "checksum listed by Zenodo for this file (record page and https://zenodo.org/api/records/2535967, files[].checksum); the author's README links this record",
+   "md5_actual": "56bf5dcef84df0e2308c6dcbcbbd8499",
+   "extracted_sha256": {
+    "CIFAR-10-C/gaussian_noise.npy": "269c7f8f1b896cb96cf194814171d0cfc6d73a1546cd718ba629756a906ecaf1",
+    "CIFAR-10-C/labels.npy": "e6d972b1238665d8ef54aae5affe8e292dda1eb88a6840bf0f5988cdb649da7b"
+   }
+  },
+  "checked_utc": "2026-12-19T14:51:38+00:00"
+ },
+ "labels_shape": [
+  50000
+ ],
+ "labels_dtype": "uint8",
+ "severity_1": {
+  "labels_equal_test_labels": true,
+  "nearest_is_same_index": 10000,
+  "mismatch_pixel_identical_original": [],
+  "mismatch_nn_ambiguity": [],
+  "mismatch_arrangement_suspect": [],
+  "mismatch_nearest_index": {},
+  "own_pair_threshold": 2162.2200000000003,
+  "own_pair_distance_median": 1299.3671875,
+  "own_pair_distance_max": 3589.5,
+  "own_pair_above_threshold": 94,
+  "best_over_second_distance_max": 0.13727042609229484,
+  "best_over_second_distance_median": 0.005956379656851226
+ },
+ "severity_2": {
+  "labels_equal_test_labels": true,
+  "nearest_is_same_index": 10000,
+  "mismatch_pixel_identical_original": [],
+  "mismatch_nn_ambiguity": [],
+  "mismatch_arrangement_suspect": [],
+  "mismatch_nearest_index": {},
+  "own_pair_threshold": 4503.12,
+  "own_pair_distance_median": 2856.091796875,
+  "own_pair_distance_max": 8117.0703125,
+  "own_pair_above_threshold": 161,
+  "best_over_second_distance_max": 0.2449179633766628,
+  "best_over_second_distance_median": 0.013132180002324384
+ },
+ "severity_3": {
+  "labels_equal_test_labels": true,
+  "nearest_is_same_index": 10000,
+  "mismatch_pixel_identical_original": [],
+  "mismatch_nn_ambiguity": [],
+  "mismatch_arrangement_suspect": [],
+  "mismatch_nearest_index": {},
+  "own_pair_threshold": 7780.380000000001,
+  "own_pair_distance_median": 5035.455078125,
+  "own_pair_distance_max": 14292.3046875,
+  "own_pair_above_threshold": 174,
+  "best_over_second_distance_max": 0.3166588729113122,
+  "best_over_second_distance_median": 0.02319728473116636
+ },
+ "severity_4": {
+  "labels_equal_test_labels": true,
+  "nearest_is_same_index": 10000,
+  "mismatch_pixel_identical_original": [],
+  "mismatch_nn_ambiguity": [],
+  "mismatch_arrangement_suspect": [],
+  "mismatch_nearest_index": {},
+  "own_pair_threshold": 9770.145,
+  "own_pair_distance_median": 6321.564453125,
+  "own_pair_distance_max": 17198.3828125,
+  "own_pair_above_threshold": 196,
+  "best_over_second_distance_max": 0.4151716716836539,
+  "best_over_second_distance_median": 0.028965398209790716
+ },
+ "severity_5": {
+  "labels_equal_test_labels": true,
+  "nearest_is_same_index": 10000,
+  "mismatch_pixel_identical_original": [],
+  "mismatch_nn_ambiguity": [],
+  "mismatch_arrangement_suspect": [],
+  "mismatch_nearest_index": {},
+  "own_pair_threshold": 11994.0,
+  "own_pair_distance_median": 7812.828125,
+  "own_pair_distance_max": 23238.29296875,
+  "own_pair_above_threshold": 203,
+  "best_over_second_distance_max": 0.39512757871878396,
+  "best_over_second_distance_median": 0.0359104282791147
+ },
+ "passed": true,
+ "status": "PASSED"
+}

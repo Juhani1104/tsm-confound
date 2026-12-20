@@ -1,11 +1,13 @@
-# First SMOKE run (failed at T6), kept unchanged
+# First SMOKE run (failed at T6), kept with its content unchanged (sanitized)
 
-This directory is a permanent record. It must not be overwritten or deleted. Later runs write elsewhere.
+This directory is a permanent record. It must not be deleted. Later runs write elsewhere.
+
+**Sanitized at finalization.** The absolute project path in the traceback was replaced by the path relative to the repository root (`p3/cifar_c_noise_bias/...`). The hostname was removed from `env.json`. File names, line numbers, error types, timings and every result are unchanged. `stderr_traceback_and_time.txt` and `env.json` are therefore **no longer byte-identical** to the original logs, and `SHA256SUMS` holds the checksums of the sanitized files. `stdout.log` contained no identifying information and is still byte-identical to the original. The unsanitized versions are in Git history at commit `7cbb04b`.
 
 | | |
 |---|---|
 | Code | commit `e6b9487a1574ad8e8c9b25c132a6c9cd7a9b1d3a` (Revision 3, the pushed pre-registration), branch `p3-blur-train` |
-| Host | `xiaotu`, CPU only |
+| Host | the lab machine (AMD Ryzen 7 7700, 16 threads), CPU only |
 | Command | `/usr/bin/time -v .venv/bin/python -I src/cn_smoke.py > results/smoke.log 2> results/smoke_time.txt`, from `p3/cifar_c_noise_bias/` |
 | Time | 2026-12-19, started about 22:07:42 +0800, ended 22:07:47 +0800 (14:07 UTC) |
 | Wall clock | 5.13 s; peak resident memory 701,244 KiB; exit status 1 |
@@ -14,11 +16,11 @@ This directory is a permanent record. It must not be overwritten or deleted. Lat
 Files:
 
 - `stdout.log` is a byte-for-byte copy of `results/smoke.log`: the PASS lines of T1–T5.
-- `stderr_traceback_and_time.txt` is a byte-for-byte copy of `results/smoke_time.txt`: the traceback and the `/usr/bin/time -v` output.
-- `SHA256SUMS` holds the checksums of those two files.
-- `env.json` is the environment. It was captured on 2026-12-20, after the run, from the same `.venv`, which had not changed since 2026-12-19 21:01:22 +0800, before the run. It matches `requirements-lock.txt`.
+- `stderr_traceback_and_time.txt` holds the traceback and the `/usr/bin/time -v` output from `results/smoke_time.txt`, sanitized as described above.
+- `SHA256SUMS` holds the checksums of the three files as committed after sanitization.
+- `env.json` is the environment. It was captured on 2026-12-20, after the run, from the same `.venv`, which had not changed since 2026-12-19 21:01:22 +0800, before the run. It matches `requirements-lock.txt`. The hostname was removed at finalization.
 
-The originals in `results/` are left in place.
+The unsanitized originals are not committed. They stay in the local `results/` folder.
 
 ## What happened
 

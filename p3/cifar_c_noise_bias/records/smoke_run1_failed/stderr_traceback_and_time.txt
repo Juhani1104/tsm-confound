@@ -1,16 +1,16 @@
 Traceback (most recent call last):
-  File "/home/Nova_draft/Project-Mirage/tsm-confound/p3/cifar_c_noise_bias/src/cn_smoke.py", line 262, in <module>
+  File "p3/cifar_c_noise_bias/src/cn_smoke.py", line 262, in <module>
     main()
-  File "/home/Nova_draft/Project-Mirage/tsm-confound/p3/cifar_c_noise_bias/src/cn_smoke.py", line 129, in main
+  File "p3/cifar_c_noise_bias/src/cn_smoke.py", line 129, in main
     rows, v_s = rows_for(x, cs)
                 ^^^^^^^^^^^^^^^
-  File "/home/Nova_draft/Project-Mirage/tsm-confound/p3/cifar_c_noise_bias/src/cn_smoke.py", line 84, in rows_for
+  File "p3/cifar_c_noise_bias/src/cn_smoke.py", line 84, in rows_for
     return rows, A.verdict(rows)
                  ^^^^^^^^^^^^^^^
-  File "/home/Nova_draft/Project-Mirage/tsm-confound/p3/cifar_c_noise_bias/src/cn_analyze.py", line 199, in verdict
+  File "p3/cifar_c_noise_bias/src/cn_analyze.py", line 199, in verdict
     ps = [tost(r["mean"], r["se"]) for r in rows]
           ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/Nova_draft/Project-Mirage/tsm-confound/p3/cifar_c_noise_bias/src/cn_analyze.py", line 173, in tost
+  File "p3/cifar_c_noise_bias/src/cn_analyze.py", line 173, in tost
     p_lo = 1 - norm_cdf((d - lo) / se)  # H0: mean <= lo
                         ~~~~~~~~~^~~~
 ZeroDivisionError: float division by zero

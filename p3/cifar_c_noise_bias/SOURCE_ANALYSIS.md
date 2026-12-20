@@ -24,7 +24,7 @@ Line numbers refer to `make_cifar_c.py` at `8190fe3`.
    So this step is itself a float-to-uint8 truncation, applied to `float32(float32(k)/255)·255`. Under IEEE float32 arithmetic it was checked to give back `k` exactly for all `k` = 0..255. Both correctly rounded division and multiplication by the rounded reciprocal were checked. The round trip therefore changes no pixel and adds no bias, provided torch's CPU kernels follow IEEE float32. This was checked by emulation in NumPy, not by running the 2019 torch build.
 3. **Noise** (lines 130–134, the whole function):
 
-   ```python
+   ```text
    def gaussian_noise(x, severity=1):
        c = [0.04, 0.06, .08, .09, .10][severity - 1]
 

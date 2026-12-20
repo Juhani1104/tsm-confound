@@ -18,11 +18,11 @@ Revision 2, 2026-12-19, after the conditional approval of Revision 1 and still b
 - spelled out the TOST, Holm and SE computations (section 6);
 - recorded that the CIFAR-10-C data are not yet verified (section 3).
 
-Every earlier version and the diffs between versions are in `revisions/`.
+The history of versions is summarized in `REVISION_HISTORY.md`. The earlier snapshots and diffs are in Git history (commit `7cbb04b`, `revisions/`).
 
-Revision 1, 2026-12-19, after the Checkpoint 1 mathematical review and still before any pixel analysis. The review changed no primary definition, threshold or decision rule. It made the derivation of −0.5 exact (section 2), corrected the residual-clipping bound (1.8e-4 → 2.2e-4, a missing `Q(z)` term), added the comparison of the outcome mask and of methods A, B and C (section 5), and replaced the exploratory likelihood with a censored one that models clipping (section 8). The original version is `revisions/v0_initial/`.
+Revision 1, 2026-12-19, after the Checkpoint 1 mathematical review and still before any pixel analysis. The review changed no primary definition, threshold or decision rule. It made the derivation of −0.5 exact (section 2), corrected the residual-clipping bound (1.8e-4 → 2.2e-4, a missing `Q(z)` term), added the comparison of the outcome mask and of methods A, B and C (section 5), and replaced the exploratory likelihood with a censored one that models clipping (section 8). The original version (v0) is in Git history; see `REVISION_HISTORY.md`.
 
-Written 2026-12-19 on `xiaotu`, before any pixel of the official CIFAR-10-C data was analysed. Until this file is committed and pushed, only the following had been done with the data: download, md5 check, and reading of `.npy` headers, array shapes, dtypes and labels (`src/cn_inspect.py`). The analysis script refuses to run until this file, `src/cn_analyze.py` and `config.json` are committed unchanged and the commit is on a remote branch.
+Written 2026-12-19 on the lab machine, before any pixel of the official CIFAR-10-C data was analysed. Until this file is committed and pushed, only the following had been done with the data: download, md5 check, and reading of `.npy` headers, array shapes, dtypes and labels (`src/cn_inspect.py`). The analysis script refuses to run until this file, `src/cn_analyze.py` and `config.json` are committed unchanged and the commit is on a remote branch.
 
 The same rules are repeated at the top of `src/cn_analyze.py`, following the convention of `src/bt_tool_matrix.py`.
 
@@ -345,7 +345,7 @@ Exploratory findings may suggest new questions. They do not change the verdict, 
 
 ## 11. Procedural deviations before the push
 
-The research protocol allowed only source review, downloads, checksums, structure checks and writing code before this pre-registration was pushed. The following computations were nevertheless run on `xiaotu` before the push. They are recorded here so that nobody can read this file as saying that no analysis code ran before the push. **None of them read any CIFAR-10 or CIFAR-10-C pixel, none used random (synthetic) data, and none was a SMOKE check (T1–T12).** None of them was used to choose the mask, the tolerance or any other part of the design: those were fixed in v0 before any of items 3–4 below ran, and they are unchanged since.
+The research protocol allowed only source review, downloads, checksums, structure checks and writing code before this pre-registration was pushed. The following computations were nevertheless run on the lab machine before the push. They are recorded here so that nobody can read this file as saying that no analysis code ran before the push. **None of them read any CIFAR-10 or CIFAR-10-C pixel, none used random (synthetic) data, and none was a SMOKE check (T1–T12).** None of them was used to choose the mask, the tolerance or any other part of the design: those were fixed in v0 before any of items 3–4 below ran, and they are unchanged since.
 
 1. **Arithmetic of the generating code** (Checkpoint 1, v0). In NumPy, `float32(k)/255·255` was cast back to uint8 for k = 0..255, once with correctly rounded division and once with multiplication by the rounded reciprocal, to emulate torchvision's `ToTensor` → `ToPILImage`. `np.uint8` was applied to three constants to confirm truncation. No analysis function was called (`SOURCE_ANALYSIS.md`, step 2).
 2. **Residual-clipping bounds** (Revision 1). A standalone script evaluated `σ·(φ(z) − z·Q(z)) + Q(z)` and `P(clip)` at the mask edges for the five severities (the table in section 5). No analysis function was called.
@@ -363,7 +363,7 @@ The research protocol allowed only source review, downloads, checksums, structur
 
    All matched the hand results. This is limited unit-level validation of three functions, not the full SMOKE, and it used no official or synthetic data.
 
-The functions involved were not changed as a result of these checks. Item 2 led to a correction in the text: the residual-clipping bound was 2.2e-4, not 1.8e-4, and is now documented in `revisions/`.
+The functions involved were not changed as a result of these checks. Item 2 led to a correction in the text: the residual-clipping bound was 2.2e-4, not 1.8e-4, and is recorded in `REVISION_HISTORY.md`.
 
 ## 12. Revision 4: the first SMOKE failure and its fix
 
@@ -390,7 +390,7 @@ Fixed-input tests TB1–TB9 cover:
 - The post-SMOKE SE-calibration diagnostic was added (`SE_CALIBRATION.md`).
 - `run/cn.sh` gained `calibrate`.
 - `.gitignore` gained `!records/**/*.log`. The root `.gitignore` ignores `*.log`, and the failure record must be tracked.
-- Revision 3 is kept as `revisions/v3_revision3/`, with the diff `revisions/r4_v3_to_v4.diff`.
+- Revision 3 was kept as a snapshot with a diff (removed at finalization; still in Git history at `7cbb04b`, see `REVISION_HISTORY.md`).
 
 **Not changed.** The primary metric, the mask, the bounds [−0.6, −0.4] and [−0.1, 0.1], the SE estimator, Holm, α, the SUPPORTED rule, the correspondence gate and T1–T12.
 
@@ -404,4 +404,13 @@ Fixed-input tests TB1–TB9 cover:
 - linting (`ruff`) and byte-compilation of the changed scripts.
 
 No SMOKE check, no boundary test, no calibration and no analysis function was run.
+
+**Finalization (after the design freeze; no change to the design).**
+
+- `cn_inspect.py` now reads `.npy` headers with numpy's public `read_array_header_1_0` or `read_array_header_2_0`, chosen by the file's format version. The private API it used before is gone in numpy 2.5.5. The structure checks themselves are unchanged.
+- The `revisions/` snapshots and diffs were replaced by `REVISION_HISTORY.md`.
+- The verbatim quotation in `SOURCE_ANALYSIS.md` is now marked `text`, so that `ruff format` cannot change it.
+- Identifying information (hostname, user name, absolute paths) was removed from the documents and the failure record.
+
+The analysis then ran under the rules of Revision 4.
 

@@ -15,11 +15,19 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cn_common import C10C, RESULTS, SEVERITIES, N, load_test, severity_block  # noqa: E402
 
+HEADER_READERS = {
+    (1, 0): np.lib.format.read_array_header_1_0,
+    (2, 0): np.lib.format.read_array_header_2_0,
+}
+
 
 def header(path):
+    """Shape, order and dtype from the .npy header, with numpy's public reader for its version."""
     with open(path, "rb") as f:
-        version = np.lib.format.read_magic(f)
-        shape, fortran, dtype = np.lib.format._read_array_header(f, version)
+        version = tuple(np.lib.format.read_magic(f))
+        if version not in HEADER_READERS:
+            sys.exit(f"{path.name}: unsupported .npy format version {version}: stop")
+        shape, fortran, dtype = HEADER_READERS[version](f)
     return {"npy_version": list(version), "shape": list(shape), "fortran_order": fortran,
             "dtype": str(dtype), "bytes": path.stat().st_size}  # fmt: skip
 

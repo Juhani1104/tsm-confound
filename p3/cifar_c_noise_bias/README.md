@@ -31,7 +31,7 @@ It belongs to P3, the question of whether image-processing implementations act a
 | `src/cn_analyze.py` | correspondence gate and primary analysis; refuses to run before the pre-registration is pushed |
 | `src/cn_figures.py`, `src/cn_key_numbers.py`, `src/cn_env.py` | figure, key numbers for a later `verify/key_numbers.py`, environment record |
 | `requirements-lock.txt` | `pip freeze` of the virtual environment |
-| [`revisions/`](revisions/) | every earlier version of the pre-registration and the diffs between versions |
+| [`REVISION_HISTORY.md`](REVISION_HISTORY.md) | versions, commits, the SMOKE failure and its fix, procedural deviations |
 
 ## Reproduce
 

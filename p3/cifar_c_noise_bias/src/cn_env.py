@@ -1,5 +1,7 @@
 """Record the environment: results/env.json (OS, CPU, Python, packages, data checksums, git).
 
+No hostname, user name or absolute path is recorded (Work A finalization).
+
 usage: python -I src/cn_env.py
 """
 
@@ -24,7 +26,6 @@ cpu = [
     if s.startswith("model name")
 ]
 env = {
-    "hostname": platform.node(),
     "os": run("lsb_release", "-ds") or platform.platform(),
     "kernel": platform.release(),
     "cpu": cpu[0] if cpu else platform.processor(),

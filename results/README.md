@@ -61,3 +61,4 @@ Exploratory experiments. The scripts read and write these paths.
 | `bt_spect_check_*` | 11, Beat This! data |
 | `bt_train*`, `bt_eval*`, `bt_threshold.*`, `summary_bt*` | 12, Beat This! training |
 | `summary_r6_headroom.txt` | 21, speech, step 1 (validation clips) |
+| `r7_headroom.npz`, `summary_r7_headroom.txt` | 22, images, step 1 (validation images) |

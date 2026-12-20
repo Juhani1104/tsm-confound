@@ -14,6 +14,7 @@ Expected layout (download sources in experiments/00-setup.md):
   data/fma_metadata/       tracks.csv from fma_metadata.zip, and track_meta.csv
   data/deezer_split.npy    the Deezer detector's train/test split of FMA
   data/bt/                 Beat This! annotations and spectrogram bundles
+  data/imagenette/         imagenette2-320.tgz, as downloaded (experiment 22)
   ext/panns/, ext/ast/, ext/beat_this-final0.ckpt, ext/piano/, ext/deezer_specnn_amplitude/,
   ext/artifactnet/         model weights
 """

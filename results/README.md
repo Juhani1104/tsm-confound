@@ -42,3 +42,4 @@ Exploratory experiments. The scripts read and write these paths.
 | `vocoder_*` | 10, phase-vocoder timing |
 | `bt_spect_check_*` | 11, Beat This! data |
 | `bt_train*`, `bt_eval*`, `bt_threshold.*`, `summary_bt*` | 12, Beat This! training |
+| `summary_r6_headroom.txt` | 21, speech, step 1 (validation clips) |

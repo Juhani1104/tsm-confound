@@ -74,8 +74,17 @@ Over all values, clipping included, the mean is about −0.54 to −0.57. That f
 - The float32 round trip in torchvision was checked by NumPy emulation, not by running the original 2019 build. The torchvision version used to generate the data is not recorded (`SOURCE_ANALYSIS.md`).
 - The SE assumes independence between images. This is supported only by synthetic calibration.
 - The descriptive threshold `T_s` of the gate is approximate. For severities 1–5, [94, 161, 174, 196, 203] own pairs exceed it (it was used only to classify mismatches, and there were none).
-- The audit was done by the same agent that wrote the code. It is not an independent recomputation. `INDEPENDENT_SPEC.md` specifies the analysis for one.
+- The independent recomputation below was not blind: its author had already read `src/`.
+
+## Independent recomputation
+
+After the analysis, a second agent wrote `independent/recompute.py` from `INDEPENDENT_SPEC.md`. It shares no code with `src/`. It read `gaussian_noise.npy` and `labels.npy` directly from the Zenodo archive by byte range; their sha256 equal those of the original run, but the md5 of the whole archive was not checked a second time. CIFAR-10 was its own download, with the published md5 checked. It agrees by the criteria of section 8 of the spec:
+
+- verdict: SUPPORTED; all counts are equal;
+- largest difference in the means, SEs, SDs, absolute means and intervals: 1.7e-18 level;
+- largest relative difference in the p-values: 3.0e-14;
+- the joint counts are equal cell by cell: True; images whose nearest original is their own, for severities 1–5: [10000, 10000, 10000, 10000, 10000].
 
 ## Reproduce
 
-From `p3/cifar_c_noise_bias/`, CPU only: `sh run/cn.sh setup`, `fetch`, `inspect`, `smoke`, then `sh run/cn.sh`. The SE calibration is `sh run/cn.sh calibrate`, which takes about 6 minutes with 4 processes.
+From `p3/cifar_c_noise_bias/`, CPU only: `sh run/cn.sh setup`, `fetch`, `inspect`, `smoke`, then `sh run/cn.sh`. The SE calibration is `sh run/cn.sh calibrate`, which takes about 6 minutes with 4 processes. The independent recomputation is `independent/recompute.py` (usage in the file).

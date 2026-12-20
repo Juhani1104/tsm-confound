@@ -3,8 +3,8 @@
 usage: python -I src/cn_report.py
 
 Nothing is computed from the data here. Reads results/primary.json, correspondence.json,
-structure.json, all_pixels.csv, exploratory.json, smoke.json, tost_boundary.json and
-se_calibration.json.
+structure.json, all_pixels.csv, exploratory.json, smoke.json, tost_boundary.json,
+se_calibration.json and independent.json.
 """
 
 import csv
@@ -148,12 +148,30 @@ def main():
     w(
         f"- The descriptive threshold `T_s` of the gate is approximate. For severities 1–5, {own} own pairs exceed it (it was used only to classify mismatches, and there were none)."
     )
+    ind = load("independent.json")
+    cmp = ind["comparison"]
+    assert cmp["agrees"], cmp["disagreements"]
+    own_hits = [g["nearest_is_own"] for g in ind["gate"]]
     w(
-        "- The audit was done by the same agent that wrote the code. It is not an independent recomputation. `INDEPENDENT_SPEC.md` specifies the analysis for one.\n"
+        "- The independent recomputation below was not blind: its author had already read `src/`.\n"
+    )
+    w("## Independent recomputation\n")
+    w(
+        "After the analysis, a second agent wrote `independent/recompute.py` from `INDEPENDENT_SPEC.md`. It shares no code with `src/`. It read `gaussian_noise.npy` and `labels.npy` directly from the Zenodo archive by byte range; their sha256 equal those of the original run, but the md5 of the whole archive was not checked a second time. CIFAR-10 was its own download, with the published md5 checked. It agrees by the criteria of section 8 of the spec:\n"
+    )
+    w(f"- verdict: {ind['verdict']}; all counts are equal;")
+    w(
+        f"- largest difference in the means, SEs, SDs, absolute means and intervals: {cmp['largest_absolute_difference']:.1e} level;"
+    )
+    w(
+        f"- largest relative difference in the p-values: {cmp['largest_relative_difference_p']:.1e};"
+    )
+    w(
+        f"- the joint counts are equal cell by cell: {cmp['joint_counts_equal']}; images whose nearest original is their own, for severities 1–5: {own_hits}.\n"
     )
     w("## Reproduce\n")
     w(
-        "From `p3/cifar_c_noise_bias/`, CPU only: `sh run/cn.sh setup`, `fetch`, `inspect`, `smoke`, then `sh run/cn.sh`. The SE calibration is `sh run/cn.sh calibrate`, which takes about 6 minutes with 4 processes."
+        "From `p3/cifar_c_noise_bias/`, CPU only: `sh run/cn.sh setup`, `fetch`, `inspect`, `smoke`, then `sh run/cn.sh`. The SE calibration is `sh run/cn.sh calibrate`, which takes about 6 minutes with 4 processes. The independent recomputation is `independent/recompute.py` (usage in the file)."
     )
     (HERE / "EXPERIMENT_REPORT.md").write_text("\n".join(L) + "\n")
     print("wrote EXPERIMENT_REPORT.md")

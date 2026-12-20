@@ -72,3 +72,5 @@ The design was frozen after Revision 4.
   - The calibration script first checks that seed 20261219 reproduces T4/T5 exactly. This was not in the approved spec, and it only checks the generator.
 - **At finalization:**
   - The failure record was sanitized (absolute paths, hostname), so its files are no longer byte-identical to the original logs. The checksums were updated.
+- **After the analysis:**
+  - An independent recomputation was added (`independent/recompute.py`, `results/independent.json`), and the README and the report now cite it. The pre-registration, the analysis code, the configuration and the original results are unchanged.

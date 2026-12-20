@@ -4,7 +4,8 @@
 
 - Results, provenance and limitations: [`EXPERIMENT_REPORT.md`](EXPERIMENT_REPORT.md), generated from `results/`.
 - The design was frozen at Revision 4. Its history, the first SMOKE failure and its fix are in [`REVISION_HISTORY.md`](REVISION_HISTORY.md).
-- An independent recomputation has not been done yet; [`INDEPENDENT_SPEC.md`](INDEPENDENT_SPEC.md) specifies it.
+- The rules were public on the branch `p3-blur-train` before the results were pushed (2026-12-20, 13:12 and 13:15 +0800). They were not merged into `main` first.
+- An independent recomputation from the official files agrees with the gate, the primary results and the joint counts. The other exploratory numbers were not recomputed. See [`independent/recompute.py`](independent/recompute.py), written from [`INDEPENDENT_SPEC.md`](INDEPENDENT_SPEC.md), with its output in `results/independent.json`.
 
 The script that made CIFAR-10-C (`make_cifar_c.py`, hendrycks/robustness) adds float64 Gaussian noise to each CIFAR-10 test image. It then stores the result with `np.uint8(...)`, which drops the fraction instead of rounding. If the released `gaussian_noise.npy` was made that way, every value that was not clipped is on average 0.5 level darker than its noisy value. This sub-study measures whether that is so in the released file. It does not train a model and makes no claim about accuracy or about the other corruptions.
 
@@ -27,6 +28,7 @@ It belongs to P3, the question of whether image-processing implementations act a
 | [`records/`](records/) | permanent records of runs, such as the first, failed SMOKE run |
 | `src/cn_analyze.py` | correspondence gate and primary analysis; refuses to run before the pre-registration is pushed |
 | `src/cn_figures.py`, `src/cn_key_numbers.py`, `src/cn_env.py` | figure, key numbers for a later `verify/key_numbers.py`, environment record |
+| `independent/recompute.py` | independent recomputation from the spec; shares no code with `src/` |
 | `requirements-lock.txt` | `pip freeze` of the virtual environment |
 | [`REVISION_HISTORY.md`](REVISION_HISTORY.md) | versions, commits, the SMOKE failure and its fix, procedural deviations |
 

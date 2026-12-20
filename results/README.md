@@ -2,7 +2,7 @@
 
 ## Tests of the main claims: `confirmatory/`
 
-Rules, data and thresholds were fixed before each run. For P1, R1, R2 and R3 they were also on the public `main` before the run. For the held-out piano test they were committed locally about an hour before the run (18 December 2026, 07:50 +0800) but pushed only after it, so GitHub does not show the order. Every test is listed, whether it passed or not.
+Rules, data and thresholds were fixed before each run. For P1, R1, R2, R3 and R6 they were also on the public `main` before the run. For the held-out piano test they were committed locally about an hour before the run (18 December 2026, 07:50 +0800) but pushed only after it, so GitHub does not show the order. Every test is listed, whether it passed or not.
 
 | Test | Question | Primary result [95% interval] | Outcome | Rules | Files |
 |---|---|---|---|---|---|
@@ -12,6 +12,8 @@ Rules, data and thresholds were fixed before each run. For P1, R1, R2 and R3 the
 | R2, 16 pieces | Does a timing correction, computed without labels or model output, recover Rubber Band's loss? | +66.11 F1 points [59.23, 72.65] | passed | `experiments/18-r1-r3-holdout.md` | `r2_timing_confirm.jsonl.gz`, `summary_r2_confirm.txt` |
 | R3-A, 240 tracks | Does the test tool affect which augmentation looks better? | AST +4.16 [1.24, 7.08], PANNs +5.21 [2.19, 8.31], points of probability | passed | `experiments/20-r3-confirmation.md` | `r3_per_track.csv.gz`, `summary_r3_confirm_holdout.txt` |
 | R3-B, 240 tracks | Is the gain from librosa augmentation larger on librosa shifts than on resample shifts? (AST) | +7.39 points of probability [3.60, 11.19] | passed | `experiments/20-r3-confirmation.md` | same as R3-A |
+| R6-B, speech, 11,005 clips, 20 networks trained from scratch | Is the gain from librosa augmentation larger on librosa shifts than on resample shifts? (FFT 2048, ±100 cents) | +6.49 points of accuracy [5.71, 7.40] | passed | `experiments/21-r6-speech.md` | `r6_test_compact.npz`, `summary_r6_test.txt` |
+| R6-F, same networks | Is that difference larger with FFT 2048 than with FFT 512 (the hop changes with it)? | +5.35 points of accuracy [4.69, 6.15] | passed | `experiments/21-r6-speech.md` | same as R6-B |
 
 Read with these limits:
 
@@ -21,8 +23,24 @@ Read with these limits:
 - **R1:** Edwards' model keeps a small advantage under direct tuning, +0.96 [0.61, 1.32].
 - **R1, tuning check:** the directly tuned references are within 0.01 cents of the target at ±1 and ±10 cents, for both soundfonts. `summary_r1_details.txt` has the measured values and the mean for every tool, direction and soundfont.
 - **P1, secondary:** S1 (corrected labels) +0.16 [0.03, 0.29] passed after Holm, and S2 (0.00) did not.
+- **R6, B and F were expected to pass.** The rules say so, based on the validation clips. On the test clips, too, the networks without augmentation lose 8.5 points to librosa 2048 but only 0.5 to resampling, so there is little to gain on resample shifts. The intervals in the table are over speakers. Those over the 5 seeds are [6.20, 6.78] for B and [4.99, 5.71] for F.
+- **R6, ranking:** the librosa 2048 arm beats the resample arm by 5.87 points on librosa 2048 and is 0.22 points worse on resample. Both intervals exclude 0, but the second number mainly reflects clean accuracy, as the rules say.
+- **R6, expectations missed:** the librosa 512 arm gained 1.76 points on its own tool (expected at most 1.7) and 0.62 on resample (expected at most 0.5).
+- **R6, scope:** one dataset, one small network, 1 s clips.
 
-`r3_per_track.csv.gz` is written by `src/r3_per_track.py` from embeddings that are too large for git. The `.jsonl.gz` files hold the raw model predictions or per-track scores. Unpack them before passing them to the analysis scripts.
+### R6, secondary: does the repair transfer to other tools?
+
+Points of accuracy won back at ±100 cents, after subtracting the arm's gain on clips without a shift. Not corrected for multiple tests.
+
+| Trained with | on librosa 2048 (loss 8.47) | on librosa 512 (loss 2.22) | on signalsmith (loss 0.89) | on resample (loss 0.46) |
+|---|---|---|---|---|
+| librosa 2048 | +6.64 | +1.17 | +0.56 | +0.15 (seed interval includes 0) |
+| librosa 512 | +2.77 | +1.36 | +0.26 | +0.22 |
+| resample | +0.66 | +0.31 | +0.19 | +0.26 |
+
+Networks trained from scratch learn to undo most of the damage of their own tool (78% for librosa 2048). Part of this carries over between the two librosa settings. Training with resample wins back only 8% of the librosa 2048 loss.
+
+`r3_per_track.csv.gz` is written by `src/r3_per_track.py` from embeddings that are too large for git. `r6_test_compact.npz` is written by `src/r6_compact.py`, which also recomputes B and F from it. The `.jsonl.gz` files hold the raw model predictions or per-track scores. Unpack them before passing them to the analysis scripts.
 
 ## Everything else in this folder
 

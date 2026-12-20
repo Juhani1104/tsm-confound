@@ -289,6 +289,7 @@ def report():
             for arm in ARMS[1:]:
                 for ref in h.TOOLS:
                     t.line(f"gain {arm} on {ref}", t.gain(arm, ref, size))
+                    t.line(f"repair {arm} on {ref}", t.gain(arm, ref, size) - t.gain(arm, "clean", 0))  # fmt: skip
             for arm in ("librosa2048", "librosa512"):
                 t.line(f"inflation {arm}", t.inflation(arm, size))
                 t.line(f"inflation {arm}, signalsmith ref", t.inflation(arm, size, ref="signalsmith"))  # fmt: skip

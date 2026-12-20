@@ -2,7 +2,7 @@
 
 **Status:** registered when this file is merged into the public `main`. At that point no network has been trained on this data with pitch augmentation, and no clip of the official test list has been decoded.
 
-**Question:** Small networks learn 35 spoken words, with pitch-shifted copies made by one tool. Is the measured gain larger when the test clips are shifted by the same tool than when they are shifted by resampling (B)? Does the size of that difference depend on one setting of the tool, the FFT size (F)?
+**Question:** Small networks learn 35 spoken words, with pitch-shifted copies made by one tool. Is the measured gain larger when the test clips are shifted by the same tool than when they are shifted by resampling (B)? Does the size of that difference depend on the tool's FFT size (F)? librosa's hop is a quarter of the FFT size by default, so the hop changes with it: 2048/512 against 512/128. Below, "FFT size" always means this pair.
 
 Experiment 20 asked B with frozen encoders and linear probes. Here the whole network is trained.
 
@@ -42,9 +42,10 @@ Each passes only if two 95% intervals are above 0: a bootstrap over speakers (20
 
 1. "Most of the gain is specific to the tool" is claimed only if own gain minus 2 x resample gain is above 0, by both intervals.
 2. B and F with signalsmith as the reference, at ±200 cents, and for each direction.
-3. The gain of every arm on every tool. This includes whether the resample arm looks worse than the librosa 2048 arm on librosa 2048 and better on resample.
-4. Accuracy without a shift for every arm.
-5. Sensitivity: every contrast with the probability of the correct word.
+3. Repair: the gain of every arm on every tool, minus its gain on clips without a shift. This removes differences in clean accuracy. On the arm's own tool it shows whether the network learns to undo the damage. On the other tools it shows whether the repair transfers, for example from librosa 2048 to librosa 512 or signalsmith, or from resample to librosa 2048.
+4. Ranking of the librosa 2048 arm and the resample arm, on librosa 2048 and on resample. At ±100 cents resampling costs the network without augmentation only 0.26 points, so **the resample side mainly shows which arm has the higher clean accuracy, not which is more robust to pitch**. A flip will be described in those words.
+5. Accuracy without a shift for every arm.
+6. Sensitivity: every contrast with the probability of the correct word.
 
 Secondary results are not corrected for multiple tests.
 
@@ -58,21 +59,27 @@ Secondary results are not corrected for multiple tests.
 | B | +5 to +7.5 |
 | F | +3.5 to +6.5 |
 
-The prediction for F comes from the ±10 cent losses: the setting that does more damage when the pitch hardly changes should show more inflation. We have no firm expectation for how much the resample arm gains on librosa shifts.
+The prediction for F comes from the ±10 cent losses: the setting that does more damage when the pitch hardly changes should show more inflation.
+
+B and F largely follow from step 1. Augmentation can mostly win back only what the tool took away: 8.08 points for librosa 2048, 1.83 for librosa 512 and 0.26 for resample. If augmentation repairs the damage at all, both will probably pass. What step 1 cannot tell us is:
+
+- whether a network trained from scratch learns to repair the damage, and how much of it;
+- whether that repair transfers to other tools. We have no firm expectation here.
 
 ## What each outcome allows us to say
 
 | Outcome | Claim |
 |---|---|
-| B and F | For networks trained from scratch, the measured gain is at least partly specific to the tool, and one tool setting changes by how much |
+| B and F | For networks trained from scratch, the measured gain is at least partly specific to the tool, and the FFT size (with its hop) changes by how much |
 | B only | The gain is at least partly specific to the tool. No claim about the FFT size |
-| F only | The FFT size changes the measured gain. No claim that the gain is inflated |
+| F only | The FFT size (with its hop) changes the measured gain. No claim that the gain is inflated |
 | Neither | Reported as a failure |
 
 ## Limits
 
 - One dataset, one small network, 1 s clips. The librosa damage depends on clip length.
-- The network without augmentation loses only 0.26 points on resample shifts, so augmentation has little to gain there. If librosa augmentation repairs librosa's damage at all, B is likely to pass. B means that the measured gain is repair of the tool. It does not show that augmentation cannot help with real pitch differences between speakers. F is the more informative test.
+- The network without augmentation loses only 0.26 points on resample shifts, so augmentation has little to gain there. If librosa augmentation repairs librosa's damage at all, B is likely to pass. B means that the measured gain is repair of the tool. It does not show that augmentation cannot help with real pitch differences between speakers. The same holds for F, so neither is a surprising result by itself.
+- F cannot separate the FFT size from the hop, because both change together.
 - Training shifts cover ±200 cents and the primary test uses ±100, so the test does not go beyond the trained range.
 - Resample also changes the duration, by about 6% at 100 cents. Signalsmith, which keeps the duration, is the check on this.
 

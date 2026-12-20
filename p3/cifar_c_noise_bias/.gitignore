@@ -1,0 +1,11 @@
+.venv/
+# downloads, extracted arrays, the official code checkout and the fetch log
+data/
+# per-severity partial results (rewritten by every run)
+results/.cache/
+# permanent run records are kept even though the root .gitignore ignores *.log
+!records/**/*.log
+# local run logs (may hold absolute paths); the sanitized record of the first run is in records/
+results/run*/
+results/smoke.log
+results/smoke_time.txt

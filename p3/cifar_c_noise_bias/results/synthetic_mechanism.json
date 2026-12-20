@@ -1,0 +1,312 @@
+{
+ "label": "MECHANISM VALIDATION / EXPLORATORY: synthetic data, not CIFAR-10-C",
+ "seed": 20261219,
+ "n_images": 2000,
+ "per_severity": {
+  "uniform": {
+   "1": {
+    "primary": {
+     "share_truncated": 0.20307698567708332,
+     "pre_quant_no_clip": -0.005873504775135539,
+     "pre_quant_clipped": -0.005873504775135539,
+     "truncated": -0.505936900148673,
+     "rounded": -0.005897227309339948
+    },
+    "outcome": {
+     "share_truncated": 0.96424365234375,
+     "pre_quant_no_clip": 0.01750016807254259,
+     "pre_quant_clipped": 0.01750016807254259,
+     "truncated": -0.48252058930714836,
+     "rounded": 0.001451151949973828
+    },
+    "none": {
+     "share_truncated": 1.0,
+     "pre_quant_no_clip": 0.002105314740463504,
+     "pre_quant_clipped": 0.0010883715126762785,
+     "truncated": -0.48209733072916666,
+     "rounded": 0.00115966796875
+    },
+    "symmetric_A": {
+     "share_truncated": 0.9284651692708333,
+     "pre_quant_no_clip": 0.0008609330665940521,
+     "pre_quant_clipped": 0.0008609330665940521,
+     "truncated": -0.4991515455369367,
+     "rounded": -0.033073928596724866
+    }
+   },
+   "2": {
+    "primary": {
+     "share_truncated": 0.20307698567708332,
+     "pre_quant_no_clip": 0.021694445352583677,
+     "pre_quant_clipped": 0.021694445352583677,
+     "truncated": -0.47787337551745,
+     "rounded": 0.021386465550751178
+    },
+    "outcome": {
+     "share_truncated": 0.948275390625,
+     "pre_quant_no_clip": 0.02364154498276652,
+     "pre_quant_clipped": 0.02364154498276652,
+     "truncated": -0.4764982482590723,
+     "rounded": -0.001414055495370809
+    },
+    "none": {
+     "share_truncated": 1.0,
+     "pre_quant_no_clip": 0.002157047840340695,
+     "pre_quant_clipped": -0.00027594723019163975,
+     "truncated": -0.475591796875,
+     "rounded": -0.00026123046875
+    },
+    "symmetric_A": {
+     "share_truncated": 0.89666455078125,
+     "pre_quant_no_clip": -0.0009920892149930848,
+     "pre_quant_clipped": -0.0009920892149930848,
+     "truncated": -0.5011298564358979,
+     "rounded": -0.05424044714089469
+    }
+   },
+   "3": {
+    "primary": {
+     "share_truncated": 0.20307698567708332,
+     "pre_quant_no_clip": -0.002384809180396496,
+     "pre_quant_clipped": -0.002384809180396496,
+     "truncated": -0.5022349032824265,
+     "rounded": -0.0024981866707274557
+    },
+    "outcome": {
+     "share_truncated": 0.9322047526041667,
+     "pre_quant_no_clip": 0.02474365830405733,
+     "pre_quant_clipped": 0.02474365830405733,
+     "truncated": -0.47524315290566543,
+     "rounded": -0.009352306466948736
+    },
+    "none": {
+     "share_truncated": 1.0,
+     "pre_quant_no_clip": -0.003501582211831756,
+     "pre_quant_clipped": -0.006810299017887885,
+     "truncated": -0.47391927083333335,
+     "rounded": -0.0068225911458333335
+    },
+    "symmetric_A": {
+     "share_truncated": 0.8648133138020834,
+     "pre_quant_no_clip": -0.008562086798218354,
+     "pre_quant_clipped": -0.008562086798218354,
+     "truncated": -0.5085653985489176,
+     "rounded": -0.08206430480624205
+    }
+   },
+   "4": {
+    "primary": {
+     "share_truncated": 0.20307698567708332,
+     "pre_quant_no_clip": 0.012890428392791605,
+     "pre_quant_clipped": 0.012889111090255503,
+     "truncated": -0.48656853983914466,
+     "rounded": 0.012522190742202684
+    },
+    "outcome": {
+     "share_truncated": 0.9243279622395834,
+     "pre_quant_no_clip": 0.03918040988494622,
+     "pre_quant_clipped": 0.03918040988494622,
+     "truncated": -0.46062569036379364,
+     "rounded": 0.0014546198575243782
+    },
+    "none": {
+     "share_truncated": 1.0,
+     "pre_quant_no_clip": -0.00047710046636154855,
+     "pre_quant_clipped": 0.000961967193975493,
+     "truncated": -0.462021484375,
+     "rounded": 0.0010719401041666666
+    },
+    "symmetric_A": {
+     "share_truncated": 0.84899267578125,
+     "pre_quant_no_clip": 0.0018913557723310918,
+     "pre_quant_clipped": 0.0018913557723310918,
+     "truncated": -0.49792790207297977,
+     "rounded": -0.0811905223403156
+    }
+   },
+   "5": {
+    "primary": {
+     "share_truncated": 0.20307698567708332,
+     "pre_quant_no_clip": 0.021768936515733056,
+     "pre_quant_clipped": 0.021723723926549924,
+     "truncated": -0.47833101574490766,
+     "rounded": 0.02179762043111152
+    },
+    "outcome": {
+     "share_truncated": 0.91644970703125,
+     "pre_quant_no_clip": 0.04225214979009357,
+     "pre_quant_clipped": 0.04225214979009357,
+     "truncated": -0.4578945975672154,
+     "rounded": -0.0005860790247645028
+    },
+    "none": {
+     "share_truncated": 1.0,
+     "pre_quant_no_clip": 0.0036783911782476823,
+     "pre_quant_clipped": 0.0006598491553143191,
+     "truncated": -0.45871044921875,
+     "rounded": 0.0008304036458333334
+    },
+    "symmetric_A": {
+     "share_truncated": 0.8329765625,
+     "pre_quant_no_clip": 0.005254771229022331,
+     "pre_quant_clipped": 0.005254771229022331,
+     "truncated": -0.4948989880042393,
+     "rounded": -0.09084584971586673
+    }
+   }
+  },
+  "dark_skewed": {
+   "1": {
+    "primary": {
+     "share_truncated": 0.17032259114583334,
+     "pre_quant_no_clip": 0.004651702374909895,
+     "pre_quant_clipped": 0.004651702374909895,
+     "truncated": -0.49550294229508574,
+     "rounded": 0.004796160777935558
+    },
+    "outcome": {
+     "share_truncated": 0.9158792317708333,
+     "pre_quant_no_clip": 0.8044921346821363,
+     "pre_quant_clipped": 0.8044921346821363,
+     "truncated": 0.3049949512738393,
+     "rounded": 0.7923184332324211
+    },
+    "none": {
+     "share_truncated": 1.0,
+     "pre_quant_no_clip": -0.004578345148805805,
+     "pre_quant_clipped": 0.5884594938311247,
+     "truncated": 0.12742252604166668,
+     "rounded": 0.58828564453125
+    },
+    "symmetric_A": {
+     "share_truncated": 0.8411482747395833,
+     "pre_quant_no_clip": -0.0008367029233131047,
+     "pre_quant_clipped": -0.0008367029233131047,
+     "truncated": -0.50097184315448,
+     "rounded": -0.026394169442827596
+    }
+   },
+   "2": {
+    "primary": {
+     "share_truncated": 0.17032259114583334,
+     "pre_quant_no_clip": -0.01593714392486319,
+     "pre_quant_clipped": -0.01593714392486319,
+     "truncated": -0.515515135762216,
+     "rounded": -0.01596617937392853
+    },
+    "outcome": {
+     "share_truncated": 0.9061212565104166,
+     "pre_quant_no_clip": 1.4795371724340254,
+     "pre_quant_clipped": 1.4795371724340254,
+     "truncated": 0.9800747555911768,
+     "rounded": 1.4570124241341738
+    },
+    "none": {
+     "share_truncated": 1.0,
+     "pre_quant_no_clip": -0.001913453912043743,
+     "pre_quant_clipped": 0.9888638152210621,
+     "truncated": 0.53344140625,
+     "rounded": 0.9888468424479167
+    },
+    "symmetric_A": {
+     "share_truncated": 0.81864794921875,
+     "pre_quant_no_clip": 0.00034580326637952846,
+     "pre_quant_clipped": 0.00034580326637952846,
+     "truncated": -0.499597496745877,
+     "rounded": -0.04315896102295241
+    }
+   },
+   "3": {
+    "primary": {
+     "share_truncated": 0.17032259114583334,
+     "pre_quant_no_clip": -0.022159688399005582,
+     "pre_quant_clipped": -0.022159688399005582,
+     "truncated": -0.5219176616064415,
+     "rounded": -0.022542624576907713
+    },
+    "outcome": {
+     "share_truncated": 0.8945568033854167,
+     "pre_quant_no_clip": 2.3717251199564755,
+     "pre_quant_clipped": 2.3717251199564755,
+     "truncated": 1.8724561543638583,
+     "rounded": 2.3384179990380183
+    },
+    "none": {
+     "share_truncated": 1.0,
+     "pre_quant_no_clip": -0.004572593717431644,
+     "pre_quant_clipped": 1.4607964004170384,
+     "truncated": 1.0116502278645834,
+     "rounded": 1.4604178059895834
+    },
+    "symmetric_A": {
+     "share_truncated": 0.7939296875,
+     "pre_quant_no_clip": -0.0011938580157465069,
+     "pre_quant_clipped": -0.0011938580157465069,
+     "truncated": -0.5008868563218957,
+     "rounded": -0.06591178370673927
+    }
+   },
+   "4": {
+    "primary": {
+     "share_truncated": 0.17032259114583334,
+     "pre_quant_no_clip": -0.01656280348899724,
+     "pre_quant_clipped": -0.016562735637201384,
+     "truncated": -0.5166933916377279,
+     "rounded": -0.016596875949628366
+    },
+    "outcome": {
+     "share_truncated": 0.8883046875,
+     "pre_quant_no_clip": 2.9196446770740785,
+     "pre_quant_clipped": 2.9196446770740785,
+     "truncated": 2.419960335259404,
+     "rounded": 2.879618278639563
+    },
+    "none": {
+     "share_truncated": 1.0,
+     "pre_quant_no_clip": 0.0031662646466719332,
+     "pre_quant_clipped": 1.7356648536077082,
+     "truncated": 1.2893487955729166,
+     "rounded": 1.7355055338541667
+    },
+    "symmetric_A": {
+     "share_truncated": 0.78075927734375,
+     "pre_quant_no_clip": 0.0037004291981599315,
+     "pre_quant_clipped": 0.0037004291981599315,
+     "truncated": -0.496493109734552,
+     "rounded": -0.07269796079873546
+    }
+   },
+   "5": {
+    "primary": {
+     "share_truncated": 0.17032259114583334,
+     "pre_quant_no_clip": -0.020982591938136824,
+     "pre_quant_clipped": -0.0209703054375099,
+     "truncated": -0.5205387295477524,
+     "rounded": -0.020899946677471328
+    },
+    "outcome": {
+     "share_truncated": 0.88174560546875,
+     "pre_quant_no_clip": 3.519777161363894,
+     "pre_quant_clipped": 3.519777161363894,
+     "truncated": 3.0202021432612605,
+     "rounded": 3.472430512742299
+    },
+    "none": {
+     "share_truncated": 1.0,
+     "pre_quant_no_clip": -0.0026210880042220226,
+     "pre_quant_clipped": 2.0252705813052865,
+     "truncated": 1.58236962890625,
+     "rounded": 2.0251315104166667
+    },
+    "symmetric_A": {
+     "share_truncated": 0.7673460286458333,
+     "pre_quant_no_clip": -0.00036496238970776864,
+     "pre_quant_clipped": -0.00036496238970776864,
+     "truncated": -0.5004301555135204,
+     "rounded": -0.09001619859301103
+    }
+   }
+  }
+ },
+ "note": "outcome-based masks (outcome, symmetric_A) select each quantizer on its own stored values; pre_quant columns use the truncated selection"
+}

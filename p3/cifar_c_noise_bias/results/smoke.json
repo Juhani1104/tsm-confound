@@ -1,0 +1,302 @@
+{
+ "seed": 20261219,
+ "checks": [
+  {
+   "name": "T1 truncation -0.5, rounding 0",
+   "passed": true,
+   "trunc": -0.5002752463092106,
+   "round": 0.00013325369078931427
+  },
+  {
+   "name": "T2 signed subtraction",
+   "passed": true,
+   "delta": -197
+  },
+  {
+   "name": "T3 mask is original in [102, 153]",
+   "passed": true
+  },
+  {
+   "name": "T4 truncation detected",
+   "passed": true,
+   "verdict": "SUPPORTED",
+   "means": [
+    -0.5021965067433687,
+    -0.5154749076428691,
+    -0.5021729487037309,
+    -0.513642508831861,
+    -0.49319380990873585
+   ],
+   "ci": [
+    [
+     -0.5101714668239754,
+     -0.49422154666276197
+    ],
+    [
+     -0.5274725231720704,
+     -0.5034772921136678
+    ],
+    [
+     -0.5178917621158409,
+     -0.4864541352916208
+    ],
+    [
+     -0.5316788313926754,
+     -0.49560618627104674
+    ],
+    [
+     -0.5132462305578609,
+     -0.47314138925961086
+    ]
+   ]
+  },
+  {
+   "name": "T5 zero bias detected",
+   "passed": true,
+   "verdict": "NOT SUPPORTED",
+   "means": [
+    0.011062663103366267,
+    0.00042548704243716413,
+    0.004005828291058137,
+    0.011906906319772663,
+    0.023003063506705546
+   ]
+  },
+  {
+   "name": "T6 known shift -1",
+   "passed": true,
+   "means": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+   ]
+  },
+  {
+   "name": "T7 severity indexing by SD",
+   "passed": true,
+   "sd": {
+    "1": 10.20655140026568,
+    "2": 15.304906876177487,
+    "3": 20.40907960157969,
+    "4": 22.966687123525013,
+    "5": 25.49796955658935
+   }
+  },
+  {
+   "name": "T8 correspondence gate",
+   "passed": true,
+   "passed_status": "PASSED",
+   "swapped": {
+    "labels_equal_test_labels": true,
+    "nearest_is_same_index": 9998,
+    "mismatch_pixel_identical_original": [],
+    "mismatch_nn_ambiguity": [],
+    "mismatch_arrangement_suspect": [
+     10,
+     20
+    ],
+    "mismatch_nearest_index": {
+     "10": 20,
+     "20": 10
+    },
+    "own_pair_threshold": 7780.380000000001,
+    "own_pair_distance_median": 4594.931640625,
+    "own_pair_distance_max": 135687.81640625,
+    "own_pair_above_threshold": 2,
+    "best_over_second_distance_max": 0.07589563864681155,
+    "best_over_second_distance_median": 0.049708623848993425
+   },
+   "labels_shifted": "FAILED: labels or arrangement suspected",
+   "ambiguity": {
+    "labels_equal_test_labels": true,
+    "nearest_is_same_index": 9998,
+    "mismatch_pixel_identical_original": [],
+    "mismatch_nn_ambiguity": [
+     10
+    ],
+    "mismatch_arrangement_suspect": [
+     20
+    ],
+    "mismatch_nearest_index": {
+     "10": 20,
+     "20": 2714
+    },
+    "own_pair_threshold": 7780.380000000001,
+    "own_pair_distance_median": 4594.92578125,
+    "own_pair_distance_max": 132621.70703125,
+    "own_pair_above_threshold": 1,
+    "best_over_second_distance_max": 0.9950046573653828,
+    "best_over_second_distance_median": 0.049708623848993425
+   }
+  },
+  {
+   "name": "T9 censored likelihood prefers the true quantizer",
+   "passed": true,
+   "trunc": {
+    "loglik_truncation_nominal": -128924131.92909035,
+    "loglik_rounding_nominal": -128933345.33139327,
+    "loglik_difference_per_value_nominal": 0.0002999154395482037,
+    "profiled": {
+     "trunc": {
+      "sigma_factor": 1.0,
+      "loglik": -128924131.92909035
+     },
+     "round": {
+      "sigma_factor": 1.0,
+      "loglik": -128933345.33139327
+     }
+    },
+    "loglik_difference_per_value_profiled": 0.0002999154395482037,
+    "observed_cells_with_model_prob_below_1e-300": {
+     "trunc": 0,
+     "round": 0
+    }
+   },
+   "round": {
+    "loglik_truncation_nominal": -128943946.55491199,
+    "loglik_rounding_nominal": -128935062.91492014,
+    "loglik_difference_per_value_nominal": -0.00028918098931802284,
+    "profiled": {
+     "trunc": {
+      "sigma_factor": 1.0,
+      "loglik": -128943946.55491199
+     },
+     "round": {
+      "sigma_factor": 1.0,
+      "loglik": -128935062.91492014
+     }
+    },
+    "loglik_difference_per_value_profiled": -0.00028918098931802284,
+    "observed_cells_with_model_prob_below_1e-300": {
+     "trunc": 0,
+     "round": 0
+    }
+   }
+  },
+  {
+   "name": "T10 method A centred on -0.5 under truncation",
+   "passed": true,
+   "per_severity": {
+    "1": {
+     "mean": -0.5002321281727529,
+     "se": 0.00182006933808591,
+     "model_trunc": -0.5
+    },
+    "2": {
+     "mean": -0.505032848938155,
+     "se": 0.002764272917596876,
+     "model_trunc": -0.5000000000000001
+    },
+    "3": {
+     "mean": -0.5033553152087425,
+     "se": 0.0036340346532287536,
+     "model_trunc": -0.5
+    },
+    "4": {
+     "mean": -0.5076542830841216,
+     "se": 0.004098577108095043,
+     "model_trunc": -0.49999999999999994
+    },
+    "5": {
+     "mean": -0.49618752596989946,
+     "se": 0.004593078023609406,
+     "model_trunc": -0.5
+    }
+   }
+  },
+  {
+   "name": "T11 method B model matches the outcome mask",
+   "passed": true,
+   "per_case": {
+    "trunc_1": {
+     "observed": 0.3075101938635948,
+     "se": 0.0019039991462830518,
+     "trunc": 0.30824654884282726,
+     "round": 0.7954514543203898
+    },
+    "trunc_2": {
+     "observed": 0.9807379820830033,
+     "se": 0.002861414989531164,
+     "trunc": 0.9809230203814334,
+     "round": 1.458079799286878
+    },
+    "trunc_3": {
+     "observed": 1.8800173826252495,
+     "se": 0.0037627353129329583,
+     "trunc": 1.8779657078783178,
+     "round": 2.3436446659817824
+    },
+    "trunc_4": {
+     "observed": 2.410682922758728,
+     "se": 0.004191712126568877,
+     "trunc": 2.418620647737265,
+     "round": 2.8780368437195034
+    },
+    "trunc_5": {
+     "observed": 3.0183086962956964,
+     "se": 0.004628675006194539,
+     "trunc": 3.023394376736751,
+     "round": 3.4762373593749505
+    },
+    "round_1": {
+     "observed": 0.7951169565746152,
+     "se": 0.0019076411030949133,
+     "trunc": 0.30824654884282726,
+     "round": 0.7954514543203898
+    },
+    "round_2": {
+     "observed": 1.4597505931824564,
+     "se": 0.0028389017338894557,
+     "trunc": 0.9809230203814334,
+     "round": 1.458079799286878
+    },
+    "round_3": {
+     "observed": 2.3499724508390973,
+     "se": 0.003701760395854304,
+     "trunc": 1.8779657078783178,
+     "round": 2.3436446659817824
+    },
+    "round_4": {
+     "observed": 2.880596274755536,
+     "se": 0.00422225485559805,
+     "trunc": 2.418620647737265,
+     "round": 2.8780368437195034
+    },
+    "round_5": {
+     "observed": 3.4769957301127272,
+     "se": 0.004653399191771459,
+     "trunc": 3.023394376736751,
+     "round": 3.4762373593749505
+    }
+   }
+  },
+  {
+   "name": "T12 model mean of the primary mask",
+   "passed": true,
+   "per_severity": {
+    "1": {
+     "trunc": -0.5,
+     "round": 7.5792342598949e-18
+    },
+    "2": {
+     "trunc": -0.49999999999931233,
+     "round": -2.3180796474878555e-15
+    },
+    "3": {
+     "trunc": -0.4999999761637062,
+     "round": -2.8788105210259363e-11
+    },
+    "4": {
+     "trunc": -0.49999955436700216,
+     "round": 2.7182669477256343e-11
+    },
+    "5": {
+     "trunc": -0.49999617649427774,
+     "round": 4.979442823784798e-09
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+9981 validation clips, 256 speakers; clean accuracy per seed [96.57 96.6  96.65]
+damage in points, mean of seeds [95% over speakers] (per seed)
+    10 c  librosa2048   +3.56 [+3.10, +4.00]  [3.43 3.68 3.58]  up +6.91 down +0.21
+    10 c  librosa512    +0.32 [+0.20, +0.44]  [0.39 0.34 0.24]  up +0.57 down +0.07
+    10 c  signalsmith   +0.57 [+0.31, +0.89]  [0.6  0.6  0.53]  up +0.58 down +0.57
+    10 c  resample      -0.01 [-0.08, +0.06]  [-0.01 -0.03  0.02]  up +0.01 down -0.02
+   100 c  librosa2048   +8.08 [+7.15, +9.00]  [8.1  7.93 8.23]  up +9.94 down +6.23
+   100 c  librosa512    +1.83 [+1.49, +2.20]  [1.84 1.89 1.77]  up +1.91 down +1.76
+   100 c  signalsmith   +0.91 [+0.60, +1.27]  [0.89 0.98 0.86]  up +1.11 down +0.71
+   100 c  resample      +0.26 [+0.12, +0.40]  [0.29 0.27 0.22]  up +0.36 down +0.15
+   200 c  librosa2048  +17.10 [+15.81, +18.37]  [16.93 16.85 17.54]  up +17.11 down +17.10
+   200 c  librosa512    +2.96 [+2.52, +3.40]  [3.04 2.91 2.94]  up +2.91 down +3.02
+   200 c  signalsmith   +1.79 [+1.41, +2.21]  [1.8  1.85 1.72]  up +1.94 down +1.64
+   200 c  resample      +1.24 [+1.01, +1.48]  [1.29 1.28 1.15]  up +1.12 down +1.37
+   300 c  librosa2048  +23.70 [+22.33, +24.98]  [24.   22.9  24.19]  up +22.14 down +25.26
+   300 c  librosa512    +4.77 [+4.22, +5.30]  [5.11 4.55 4.65]  up +4.50 down +5.05
+   300 c  signalsmith   +3.24 [+2.74, +3.75]  [3.32 3.26 3.14]  up +3.09 down +3.39
+   300 c  resample      +3.20 [+2.75, +3.66]  [3.26 3.19 3.14]  up +2.49 down +3.90
+DECISION: GO at +-100 cents; FFT comparison in the main question (gap +6.25)

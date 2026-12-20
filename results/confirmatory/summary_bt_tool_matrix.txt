@@ -1,0 +1,75 @@
+results/bt_tool_matrix.jsonl
+tracks 998, models 12: asis_s0_e25 asis_s1_e25 asis_s2_e25 fixed_s0_e25 fixed_s1_e25 fixed_s2_e25 notempo_s0_e25 notempo_s1_e25 notempo_s2_e25 spectempo_s0_e25 spectempo_s1_e25 spectempo_s2_e25
+
+== PRIMARY: G_asis(rbsmall) - G_asis(resample), F points; passes if the interval is above 0 and all 3 seeds are positive
+  G_asis(rbsmall) - G_asis(resample)                          +0.08 [ -0.04,  +0.20]  p(<=0) 0.0945
+  per seed: +0.06 +0.14 +0.03
+  -> FAIL
+
+== SECONDARY (one-sided, Holm over two, alpha 0.05)
+  S1 G_fixed(rbsmall) - G_fixed(resample)                     +0.16 [ +0.03,  +0.29]  p(<=0) 0.0063
+  S2 [L_spec(rb)-L_spec(res)] - [L_asis(rb)-L_asis(res)]      +0.00 [ -0.12,  +0.12]  p(<=0) 0.4885
+  Holm: S1 p 0.0063 vs 0.025 -> reject H0
+  Holm: S2 p 0.4885 vs 0.050 -> not rejected
+
+== EXPLORATORY
+ primary contrast with other tempo tools in place of rbsmall:
+  G_asis(rubberband) - G_asis(resample)                       +0.05 [ -0.08,  +0.19]  p(<=0) 0.2043
+  G_asis(librosa) - G_asis(resample)                          +0.10 [ -0.06,  +0.26]  p(<=0) 0.1117
+  G_asis(torchaudio) - G_asis(resample)                       +0.09 [ -0.07,  +0.25]  p(<=0) 0.1435
+  G_asis(signalsmith) - G_asis(resample)                      -0.07 [ -0.16,  +0.03]  p(<=0) 0.9067
+ gains per condition and tempo tool (G_c(T) = L(notempo,T) - L(c,T)):
+  G_asis(rbsmall)                                             +0.16 [ +0.02,  +0.30]  p(<=0) 0.0112
+  G_asis(rubberband)                                          +0.13 [ -0.01,  +0.28]  p(<=0) 0.0351
+  G_asis(librosa)                                             +0.18 [ -0.01,  +0.36]  p(<=0) 0.0308
+  G_asis(torchaudio)                                          +0.17 [ -0.02,  +0.36]  p(<=0) 0.0423
+  G_asis(signalsmith)                                         +0.01 [ -0.11,  +0.14]  p(<=0) 0.4259
+  G_asis(resample)                                            +0.08 [ -0.06,  +0.22]  p(<=0) 0.1423
+  G_fixed(rbsmall)                                            +0.22 [ +0.07,  +0.36]  p(<=0) 0.0013
+  G_fixed(rubberband)                                         +0.24 [ +0.11,  +0.39]  p(<=0) 0.0005
+  G_fixed(librosa)                                            -0.17 [ -0.36,  +0.02]  p(<=0) 0.9576
+  G_fixed(torchaudio)                                         -0.20 [ -0.39,  -0.01]  p(<=0) 0.9825
+  G_fixed(signalsmith)                                        +0.10 [ -0.03,  +0.22]  p(<=0) 0.0601
+  G_fixed(resample)                                           +0.06 [ -0.08,  +0.19]  p(<=0) 0.1998
+  G_spectempo(rbsmall)                                        +0.05 [ -0.09,  +0.19]  p(<=0) 0.2480
+  G_spectempo(rubberband)                                     +0.12 [ -0.02,  +0.27]  p(<=0) 0.0437
+  G_spectempo(librosa)                                        +0.09 [ -0.11,  +0.30]  p(<=0) 0.1821
+  G_spectempo(torchaudio)                                     +0.06 [ -0.14,  +0.26]  p(<=0) 0.2934
+  G_spectempo(signalsmith)                                    +0.04 [ -0.08,  +0.17]  p(<=0) 0.2433
+  G_spectempo(resample)                                       -0.03 [ -0.17,  +0.11]  p(<=0) 0.6537
+ asis vs fixed (L(fixed) - L(asis)) per tempo tool:
+  L_fixed(rbsmall) - L_asis(rbsmall)                          -0.06 [ -0.19,  +0.06]  p(<=0) 0.8305
+  L_fixed(rubberband) - L_asis(rubberband)                    -0.11 [ -0.24,  +0.02]  p(<=0) 0.9567
+  L_fixed(librosa) - L_asis(librosa)                          +0.34 [ +0.17,  +0.51]  p(<=0) 0.0001
+  L_fixed(signalsmith) - L_asis(signalsmith)                  -0.08 [ -0.20,  +0.03]  p(<=0) 0.9262
+  L_fixed(resample) - L_asis(resample)                        +0.02 [ -0.11,  +0.15]  p(<=0) 0.3984
+ pitch negative control (same pitch augmentation in every condition; expected near 0):
+  G_asis(pbpitch) - G_asis(resample) [pitch]                  -0.07 [ -0.17,  +0.04]  p(<=0) 0.9028
+  G_fixed(pbpitch) - G_fixed(resample) [pitch]                -0.09 [ -0.19,  +0.02]  p(<=0) 0.9489
+  G_spectempo(pbpitch) - G_spectempo(resample) [pitch]        -0.13 [ -0.23,  -0.03]  p(<=0) 0.9922
+ primary contrast per seed (seed s of asis against seed s of notempo):
+  seed 0                                                      +0.06 [ -0.13,  +0.25]  p(<=0) 0.2478
+  seed 1                                                      +0.14 [ -0.04,  +0.33]  p(<=0) 0.0674
+  seed 2                                                      +0.03 [ -0.16,  +0.22]  p(<=0) 0.3687
+ losses L(c, T) per condition (clean minus shifted):
+  L_asis(rbsmall)                                             +0.12 [ +0.01,  +0.24]  p(<=0) 0.0191
+  L_asis(librosa)                                             +0.31 [ +0.14,  +0.48]  p(<=0) 0.0003
+  L_asis(signalsmith)                                         +0.03 [ -0.07,  +0.13]  p(<=0) 0.2997
+  L_asis(resample)                                            +0.10 [ -0.03,  +0.23]  p(<=0) 0.0656
+  L_fixed(rbsmall)                                            +0.06 [ -0.06,  +0.19]  p(<=0) 0.1599
+  L_fixed(librosa)                                            +0.65 [ +0.44,  +0.86]  p(<=0) 0.0000
+  L_fixed(signalsmith)                                        -0.06 [ -0.16,  +0.04]  p(<=0) 0.8750
+  L_fixed(resample)                                           +0.12 [ +0.01,  +0.23]  p(<=0) 0.0195
+  L_notempo(rbsmall)                                          +0.28 [ +0.15,  +0.41]  p(<=0) 0.0000
+  L_notempo(librosa)                                          +0.49 [ +0.28,  +0.70]  p(<=0) 0.0000
+  L_notempo(signalsmith)                                      +0.04 [ -0.07,  +0.15]  p(<=0) 0.2457
+  L_notempo(resample)                                         +0.18 [ +0.05,  +0.30]  p(<=0) 0.0041
+  L_spectempo(rbsmall)                                        +0.23 [ +0.12,  +0.34]  p(<=0) 0.0000
+  L_spectempo(librosa)                                        +0.39 [ +0.18,  +0.61]  p(<=0) 0.0001
+  L_spectempo(signalsmith)                                    -0.01 [ -0.10,  +0.09]  p(<=0) 0.5402
+  L_spectempo(resample)                                       +0.20 [ +0.09,  +0.32]  p(<=0) 0.0004
+ clean F per condition (mean over seeds):
+  asis       82.99
+  fixed      83.98
+  notempo    84.25
+  spectempo  83.63

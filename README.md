@@ -55,6 +55,10 @@ tools can be compared piece by piece (`src/transforms.py`).
 
 ## Results
 
+The tests of the main claims, with rules fixed before each run, are listed in
+[`results/README.md`](results/README.md), including the one that failed. The table below
+is exploratory.
+
 Each experiment has a short page in [`experiments/`](experiments) that says what it
 asks, how to run it and which files it writes. Figures are drawn from the result files
 by `src/make_figures.py`.

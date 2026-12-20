@@ -11,6 +11,9 @@ results/bt_pred*/
 results/bt_gtzan*.npy
 *.log
 
+# smoke tests, feasibility rounds and exploration kept on the local machine
+results/local/
+
 # pilot and exploratory runs, superseded by the results the run/ scripts produce
 results/artifacts.json
 results/artifacts.txt

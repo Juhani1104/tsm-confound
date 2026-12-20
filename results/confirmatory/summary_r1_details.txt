@@ -1,0 +1,37 @@
+Tuning check: measured cents of a directly tuned A4, relative to the untuned note
+font             +10         -10          +1          -1   largest error
+fluid       +10.0075    -10.0075     +1.0007     -1.0007          0.0075
+tim          +9.9913     -9.9912     +0.9991     -0.9991          0.0088
+
+Length check: all 544 audio versions are within 1 sample of the expected length
+(asserted in src/r1_direct_render.py before each version is scored)
+
+Mean onset F1 over pieces; change from clean in brackets
+
+fluid, kong, 16 pieces, clean 97.59
+tool                 +10 cents         -10 cents          +1 cents          -1 cents
+direct           97.16 (-0.43)     94.72 (-2.87)     97.57 (-0.02)     97.52 (-0.07)
+librosa          88.38 (-9.22)    81.39 (-16.20)     92.69 (-4.91)     96.71 (-0.88)
+signalsmith      97.17 (-0.43)     95.05 (-2.54)     97.73 (+0.13)     97.66 (+0.06)
+resample         97.07 (-0.53)     94.65 (-2.94)     97.63 (+0.03)     97.52 (-0.07)
+
+fluid, edwards, 16 pieces, clean 98.54
+tool                 +10 cents         -10 cents          +1 cents          -1 cents
+direct           98.76 (+0.22)     97.07 (-1.47)     98.60 (+0.06)     98.50 (-0.04)
+librosa          98.15 (-0.39)     94.77 (-3.77)     98.51 (-0.04)     98.58 (+0.04)
+signalsmith      98.71 (+0.17)     96.89 (-1.66)     98.58 (+0.03)     98.42 (-0.12)
+resample         98.76 (+0.21)     97.19 (-1.35)     98.59 (+0.05)     98.55 (+0.01)
+
+tim, kong, 16 pieces, clean 97.81
+tool                 +10 cents         -10 cents          +1 cents          -1 cents
+direct           97.28 (-0.54)     96.31 (-1.51)     97.87 (+0.06)     97.72 (-0.09)
+librosa         82.66 (-15.16)    81.42 (-16.39)     89.99 (-7.82)     96.54 (-1.28)
+signalsmith      96.94 (-0.88)     96.21 (-1.60)     97.73 (-0.08)     97.70 (-0.11)
+resample         97.23 (-0.59)     96.44 (-1.38)     97.90 (+0.08)     97.71 (-0.10)
+
+tim, edwards, 16 pieces, clean 97.49
+tool                 +10 cents         -10 cents          +1 cents          -1 cents
+direct           98.17 (+0.68)     96.57 (-0.92)     97.73 (+0.24)     97.43 (-0.06)
+librosa          97.28 (-0.21)     96.05 (-1.44)     97.50 (+0.01)     97.36 (-0.12)
+signalsmith      98.05 (+0.56)     96.36 (-1.12)     97.69 (+0.21)     97.39 (-0.10)
+resample         98.06 (+0.57)     96.53 (-0.96)     97.60 (+0.11)     97.38 (-0.11)

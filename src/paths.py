@@ -15,6 +15,8 @@ Expected layout (download sources in experiments/00-setup.md):
   data/deezer_split.npy    the Deezer detector's train/test split of FMA
   data/bt/                 Beat This! annotations and spectrogram bundles
   data/imagenette/         imagenette2-320.tgz, as downloaded (experiment 22)
+  data/flowers102/         102flowers.tgz, imagelabels.mat, setid.mat, as downloaded (experiment 23)
+  ext/tvlib/               torchvision 0.23.0 for experiment 23 (pip install --no-deps --target)
   ext/panns/, ext/ast/, ext/beat_this-final0.ckpt, ext/piano/, ext/deezer_specnn_amplitude/,
   ext/artifactnet/         model weights
 """

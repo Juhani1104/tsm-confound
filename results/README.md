@@ -63,3 +63,4 @@ Exploratory experiments. The scripts read and write these paths.
 | `summary_r6_headroom.txt` | 21, speech, step 1 (validation clips) |
 | `r7_headroom.npz`, `summary_r7_headroom.txt` | 22, images, step 1 (validation images) |
 | `r8_headroom.npz`, `summary_r8_headroom.txt` | 23, pretrained ResNet-50, step 1 (official val split) |
+| `r9_headroom.npz`, `summary_r9_headroom.txt` | 24, pretrained ResNet-50 on Imagewoof, step 1 (validation images) |

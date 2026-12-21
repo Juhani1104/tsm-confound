@@ -37,12 +37,51 @@ class Host:
         return self.x[j.cpu()].cuda(non_blocking=True)
 
 
+def stream(files):
+    """The arrays "x" of uncompressed .npz files, concatenated, read in pieces into one array.
+
+    Memory holds one copy of the images. The first registered attempt (np.concatenate, then
+    pin_memory, which rounds 5.4 GB up to 8 GB) was stopped for lack of memory. Pinning gave
+    nothing: Host indexes the buffer, and an indexed copy is not pinned. The zip CRC of every
+    array is checked.
+    """
+    import zipfile
+
+    heads = []
+    for f in files:
+        z = zipfile.ZipFile(f)
+        assert z.getinfo("x.npy").compress_type == zipfile.ZIP_STORED
+        a = z.open("x.npy")
+        v = np.lib.format.read_magic(a)
+        fmt = np.lib.format
+        read = fmt.read_array_header_1_0 if v == (1, 0) else fmt.read_array_header_2_0
+        shape, fortran, dtype = read(a)
+        assert not fortran
+        heads.append((z, a, shape, dtype))
+    shape, dtype = heads[0][2][1:], heads[0][3]
+    assert all(s[1:] == shape and d == dtype for _, _, s, d in heads)
+    n = sum(s[0] for _, _, s, _ in heads)
+    x = np.empty((n, *shape), dtype)
+    buf = memoryview(x.reshape(-1).view(np.uint8))
+    at = 0
+    for z, a, s, d in heads:
+        end = at + int(np.prod(s)) * d.itemsize
+        while at < end:
+            k = a.readinto(buf[at : min(end, at + 2**26)])
+            assert k > 0, "file ended early"
+            at += k
+        assert a.read(1) == b""  # reaching the end checks the CRC
+        z.close()
+    assert at == len(buf)
+    return x
+
+
 def train():
     import torch
 
-    parts = [np.load(h.W / f"{k}.npz") for k in ("train", "val")]
-    x = Host(torch.from_numpy(np.concatenate([p["x"] for p in parts])).pin_memory())
-    y = torch.from_numpy(np.concatenate([p["y"] for p in parts])).long().cuda()
+    parts = [h.W / f"{k}.npz" for k in ("train", "val")]
+    x = Host(torch.from_numpy(stream(parts)))
+    y = torch.from_numpy(np.concatenate([np.load(f)["y"] for f in parts])).long().cuda()
     print(f"{len(x)} training images", flush=True)
     t.CKPT.mkdir(parents=True, exist_ok=True)
     for seed in t.SEEDS:

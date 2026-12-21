@@ -61,6 +61,10 @@ As in experiment 23. The ranking against the reference arm at ±30° has more ro
 - The backbone saw the training images during pretraining (not the test images).
 - Real rotation costs these networks little, so this says little about how much rotation augmentation helps against real rotations.
 
+## Amendment, 2026-12-21
+
+The first attempt of the registered run (rules at 9c130e6) was stopped by the system for lack of memory at 21:00 (UTC+8), while it loaded the training images: before any network was trained and before the test images were read. `train()` in `src/r9_train.py` now reads the images in pieces into one array in ordinary memory, instead of concatenating them and copying them into pinned memory (which PyTorch rounds up from 5.4 to 8 GB). Pinning gave no speed: the training loop indexes the buffer, and an indexed copy is not pinned. The images, their order and everything else are unchanged; the zip CRC of every array is checked. Nothing else in these rules changed.
+
 ## Run it
 
 ```

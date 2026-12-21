@@ -2,7 +2,7 @@
 
 ## Tests of the main claims: `confirmatory/`
 
-Rules, data and thresholds were fixed before each run. For P1, R1, R2, R3, R6 and R7 they were also on the public `main` before the run. For the held-out piano test they were committed locally about an hour before the run (18 December 2026, 07:50 +0800) but pushed only after it, so GitHub does not show the order. Every test is listed, whether it passed or not.
+Rules, data and thresholds were fixed before each run. For P1, R1, R2, R3, R6, R7, R8 and R9 they were also on the public `main` before the run. The first attempt of R9 ran out of memory while loading the training images, before any network was trained or any test image read; the loading code was amended on `main` (#10) before the second attempt. For the held-out piano test they were committed locally about an hour before the run (18 December 2026, 07:50 +0800) but pushed only after it, so GitHub does not show the order. Every test is listed, whether it passed or not.
 
 | Test | Question | Primary result [95% interval] | Outcome | Rules | Files |
 |---|---|---|---|---|---|
@@ -16,6 +16,8 @@ Rules, data and thresholds were fixed before each run. For P1, R1, R2, R3, R6 an
 | R6-F, same networks | Is that difference larger with FFT 2048 than with FFT 512 (the hop changes with it)? | +5.35 points of accuracy [4.69, 6.15] | passed | `experiments/21-r6-speech.md` | same as R6-B |
 | R7-B, images, 3,925 test images, 20 networks trained from scratch | Is the gain from bilinear rotation augmentation larger on bilinear rotations than on a high-resolution reference? (±5°) | +4.25 points of accuracy [3.71, 4.79] | passed | `experiments/22-r7-image.md` | `r7_test_compact.npz`, `summary_r7_test.txt` |
 | R7-N, same networks | The same for nearest-neighbour rotation (±15°) | +21.22 points of accuracy [20.10, 22.35] | passed | `experiments/22-r7-image.md` | same as R7-B |
+| R8-N, Flowers102, 6,149 test images, 20 pretrained ResNet-50 fine-tuned at 224 px | Is the gain from nearest-neighbour rotation augmentation (torchvision's default) larger on nearest rotations than on a high-resolution reference? (±15°) | +6.59 points of accuracy [6.14, 7.05] | passed | `experiments/23-r8-pretrained.md` | `r8_test_compact.npz`, `summary_r8_test.txt` |
+| R9-N, Imagewoof, 3,929 test images, same recipe | The same question | +4.77 points of accuracy [4.25, 5.31] | passed | `experiments/24-r9-imagewoof.md` | `r9_test_compact.npz`, `summary_r9_test.txt` |
 
 Read with these limits:
 
@@ -32,6 +34,11 @@ Read with these limits:
 - **R7, B and N were expected to pass**, as the rules say, and both fell in the expected ranges (B +2.5 to +5, N +12 to +22). The intervals in the table are over images. Those over the 5 seeds are [3.76, 4.74] for B and [20.00, 22.45] for N.
 - **R7, "most of the gain is specific to the tool":** for bilinear, own gain minus 2 x reference gain is above 0 at ±5° (+4.54) and ±15° (+1.79), but not at ±30° (+0.83 [-0.08, +1.73]).
 - **R7, scope:** one dataset, one small network, 64 px input with a disc mask.
+- **R8 and R9, N was expected to pass**, from the validation images, and both fell in the expected ranges (R8 +4 to +8.5, R9 +2.5 to +6). The intervals in the table are over images. Those over the 5 seeds are [5.72, 7.45] for R8 and [4.29, 5.25] for R9.
+- **R8 and R9, the nearest arm's gain is specific to the tool:** at ±15° it gains +6.28 (R8) and +4.78 (R9) on nearest rotations, and -0.31 [-0.48, -0.13] and +0.01 [-0.23, +0.24] on the reference.
+- **R8 and R9, rotation augmentation helps these networks little:** a reference rotation of 30° costs the network without rotation 0.77 (R8) and 1.81 (R9) points, and the reference arm gains +0.08 and +0.66 on it. So these runs show that the gain measured with nearest neighbour is not real, not that it hides a loss.
+- **R8 and R9, bilinear:** at 224 px its inflation is small (+0.2 to +0.5 points), and own gain minus 2 x reference gain is not above 0 in R9 at any angle.
+- **R8 and R9, scope:** one pretrained model (ResNet-50, V1 weights) and one fine-tuning recipe, two datasets, a disc mask.
 
 ### R6, secondary: does the repair transfer to other tools?
 
@@ -60,7 +67,22 @@ Tested with its own tool, each arm looks better than the reference arm. Tested w
 
 The arms saw only rotations. Yet the bilinear arm's inflation on a bilinear shift by half a pixel is +11.89 [11.04, 12.75] (that shift costs the network without rotation 13.64 points), +3.82 on bilinear zoom by 1.05 and +1.79 on bilinear shear by 15°. The nearest arm's is +6.55 on nearest shear. The reference arm's is at most +0.63 anywhere. The networks learn the interpolation, not only the rotation.
 
-`r3_per_track.csv.gz` is written by `src/r3_per_track.py` from embeddings that are too large for git. `r6_test_compact.npz` is written by `src/r6_compact.py`, which also recomputes B and F from it. `r7_test_compact.npz` is written by `src/r7_compact.py`, which reruns the accuracy report from it. The `.jsonl.gz` files hold the raw model predictions or per-track scores. Unpack them before passing them to the analysis scripts.
+### R8 and R9, secondary: ranking against the reference arm, and other changes
+
+Accuracy of the nearest arm minus that of the reference arm, in points [interval over images]. Not corrected for multiple tests.
+
+| Data | Rotation | tested with nearest | tested with the reference |
+|---|---|---|---|
+| R8 Flowers102 | ±15° | +6.39 [5.93, 6.87] | -0.37 [-0.53, -0.21] (seed interval includes 0) |
+| R8 Flowers102 | ±30° | +2.83 [2.50, 3.16] | -0.32 [-0.49, -0.15] |
+| R9 Imagewoof | ±15° | +4.79 [4.24, 5.36] | -0.31 [-0.53, -0.09] (seed interval includes 0) |
+| R9 Imagewoof | ±30° | +3.18 [2.69, 3.68] | -0.39 [-0.63, -0.16] |
+
+At ±30° the ranking flips in both datasets, with both intervals (images and seeds) excluding 0. The deficit on the reference side is about as large as the difference without any rotation (95.04 vs 95.27 in R8, 93.05 vs 93.43 in R9), so it mainly reflects clean accuracy, not robustness to rotation. The bilinear arm is within 0.11 points of the reference arm on the reference at every angle.
+
+The arms saw only rotations. Yet the nearest arm's inflation on nearest shear by 15° is +1.79 [1.56, 2.03] (R8) and +1.21 [0.89, 1.53] (R9). As in R7, the networks learn the interpolation, not only the rotation. Clean accuracy is 95.0 to 95.3 (R8) and 93.0 to 93.4 (R9) in every arm: accuracy without a change does not reveal the inflation.
+
+`r3_per_track.csv.gz` is written by `src/r3_per_track.py` from embeddings that are too large for git. `r6_test_compact.npz` is written by `src/r6_compact.py`, which also recomputes B and F from it. `r7_test_compact.npz` is written by `src/r7_compact.py`, which reruns the accuracy report from it. `r8_test_compact.npz` and `r9_test_compact.npz` are written by `src/r89_compact.py`, which does the same. The `.jsonl.gz` files hold the raw model predictions or per-track scores. Unpack them before passing them to the analysis scripts.
 
 ## Everything else in this folder
 

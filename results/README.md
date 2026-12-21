@@ -2,7 +2,7 @@
 
 ## Tests of the main claims: `confirmatory/`
 
-Rules, data and thresholds were fixed before each run. For P1, R1, R2, R3 and R6 they were also on the public `main` before the run. For the held-out piano test they were committed locally about an hour before the run (18 December 2026, 07:50 +0800) but pushed only after it, so GitHub does not show the order. Every test is listed, whether it passed or not.
+Rules, data and thresholds were fixed before each run. For P1, R1, R2, R3, R6 and R7 they were also on the public `main` before the run. For the held-out piano test they were committed locally about an hour before the run (18 December 2026, 07:50 +0800) but pushed only after it, so GitHub does not show the order. Every test is listed, whether it passed or not.
 
 | Test | Question | Primary result [95% interval] | Outcome | Rules | Files |
 |---|---|---|---|---|---|
@@ -14,6 +14,8 @@ Rules, data and thresholds were fixed before each run. For P1, R1, R2, R3 and R6
 | R3-B, 240 tracks | Is the gain from librosa augmentation larger on librosa shifts than on resample shifts? (AST) | +7.39 points of probability [3.60, 11.19] | passed | `experiments/20-r3-confirmation.md` | same as R3-A |
 | R6-B, speech, 11,005 clips, 20 networks trained from scratch | Is the gain from librosa augmentation larger on librosa shifts than on resample shifts? (FFT 2048, ±100 cents) | +6.49 points of accuracy [5.71, 7.40] | passed | `experiments/21-r6-speech.md` | `r6_test_compact.npz`, `summary_r6_test.txt` |
 | R6-F, same networks | Is that difference larger with FFT 2048 than with FFT 512 (the hop changes with it)? | +5.35 points of accuracy [4.69, 6.15] | passed | `experiments/21-r6-speech.md` | same as R6-B |
+| R7-B, images, 3,925 test images, 20 networks trained from scratch | Is the gain from bilinear rotation augmentation larger on bilinear rotations than on a high-resolution reference? (±5°) | +4.25 points of accuracy [3.71, 4.79] | passed | `experiments/22-r7-image.md` | `r7_test_compact.npz`, `summary_r7_test.txt` |
+| R7-N, same networks | The same for nearest-neighbour rotation (±15°) | +21.22 points of accuracy [20.10, 22.35] | passed | `experiments/22-r7-image.md` | same as R7-B |
 
 Read with these limits:
 
@@ -27,6 +29,9 @@ Read with these limits:
 - **R6, ranking:** the librosa 2048 arm beats the resample arm by 5.87 points on librosa 2048 and is 0.22 points worse on resample. Both intervals exclude 0, but the second number mainly reflects clean accuracy, as the rules say.
 - **R6, expectations missed:** the librosa 512 arm gained 1.76 points on its own tool (expected at most 1.7) and 0.62 on resample (expected at most 0.5).
 - **R6, scope:** one dataset, one small network, 1 s clips.
+- **R7, B and N were expected to pass**, as the rules say, and both fell in the expected ranges (B +2.5 to +5, N +12 to +22). The intervals in the table are over images. Those over the 5 seeds are [3.76, 4.74] for B and [20.00, 22.45] for N.
+- **R7, "most of the gain is specific to the tool":** for bilinear, own gain minus 2 x reference gain is above 0 at ±5° (+4.54) and ±15° (+1.79), but not at ±30° (+0.83 [-0.08, +1.73]).
+- **R7, scope:** one dataset, one small network, 64 px input with a disc mask.
 
 ### R6, secondary: does the repair transfer to other tools?
 
@@ -40,7 +45,22 @@ Points of accuracy won back at ±100 cents, after subtracting the arm's gain on 
 
 Networks trained from scratch learn to undo most of the damage of their own tool (78% for librosa 2048). Part of this carries over between the two librosa settings. Training with resample wins back only 8% of the librosa 2048 loss.
 
-`r3_per_track.csv.gz` is written by `src/r3_per_track.py` from embeddings that are too large for git. `r6_test_compact.npz` is written by `src/r6_compact.py`, which also recomputes B and F from it. The `.jsonl.gz` files hold the raw model predictions or per-track scores. Unpack them before passing them to the analysis scripts.
+### R7, secondary: ranking against the reference arm, and other changes
+
+Accuracy of each tool arm minus that of the reference arm, in points. All intervals (images and seeds) exclude 0. Not corrected for multiple tests.
+
+| Arm | Rotation | tested with its own tool | tested with the reference |
+|---|---|---|---|
+| nearest | ±15° | +20.47 | -2.89 |
+| nearest | ±30° | +28.57 | -6.82 |
+| bilinear | ±15° | +5.47 | -0.61 |
+| bilinear | ±30° | +9.51 | -2.05 |
+
+Tested with its own tool, each arm looks better than the reference arm. Tested with the reference, it is worse. Unlike R3 and R6, the reference side measures real robustness here: a reference rotation of 15° or 30° costs the network without rotation 7 and 21 points.
+
+The arms saw only rotations. Yet the bilinear arm's inflation on a bilinear shift by half a pixel is +11.89 [11.04, 12.75] (that shift costs the network without rotation 13.64 points), +3.82 on bilinear zoom by 1.05 and +1.79 on bilinear shear by 15°. The nearest arm's is +6.55 on nearest shear. The reference arm's is at most +0.63 anywhere. The networks learn the interpolation, not only the rotation.
+
+`r3_per_track.csv.gz` is written by `src/r3_per_track.py` from embeddings that are too large for git. `r6_test_compact.npz` is written by `src/r6_compact.py`, which also recomputes B and F from it. `r7_test_compact.npz` is written by `src/r7_compact.py`, which reruns the accuracy report from it. The `.jsonl.gz` files hold the raw model predictions or per-track scores. Unpack them before passing them to the analysis scripts.
 
 ## Everything else in this folder
 

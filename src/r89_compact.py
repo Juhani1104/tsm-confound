@@ -45,7 +45,9 @@ def report(name):
     try:
         t.report()
     except KeyError:  # the probability part needs the full file
-        print(f"\n(probability contrasts: see results/confirmatory/summary_{name}_test.txt)")
+        print(
+            f"\n(probability contrasts: see results/confirmatory/summary_{name}_test.txt)"
+        )
 
 
 if __name__ == "__main__":

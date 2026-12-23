@@ -18,6 +18,7 @@ Expected layout (download sources in experiments/00-setup.md):
   data/flowers102/         102flowers.tgz, imagelabels.mat, setid.mat, as downloaded (experiment 23)
   data/imagewoof/          imagewoof2.tgz, as downloaded (experiment 24)
   ext/tvlib/               torchvision 0.23.0 for experiment 23 (pip install --no-deps --target)
+  ext/dinov2/              facebookresearch/dinov2 at 7764ea0f, unpacked from GitHub's zip (experiment 25)
   ext/panns/, ext/ast/, ext/beat_this-final0.ckpt, ext/piano/, ext/deezer_specnn_amplitude/,
   ext/artifactnet/         model weights
 """

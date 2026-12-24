@@ -2,7 +2,7 @@
 
 ## Tests of the main claims: `confirmatory/`
 
-Rules, data and thresholds were fixed before each run. For P1, R1, R2, R3, R6, R7, R8 and R9 they were also on the public `main` before the run. The first attempt of R9 ran out of memory while loading the training images, before any network was trained or any test image read; the loading code was amended on `main` (#10) before the second attempt. For the held-out piano test they were committed locally about an hour before the run (18 December 2026, 07:50 +0800) but pushed only after it, so GitHub does not show the order. Every test is listed, whether it passed or not.
+Rules, data and thresholds were fixed before each run. For P1, R1, R2, R3, R6, R7, R8, R9 and R10 they were also on the public `main` before the run. The first attempt of R9 ran out of memory while loading the training images, before any network was trained or any test image read; the loading code was amended on `main` (#10) before the second attempt. For the held-out piano test they were committed locally about an hour before the run (18 December 2026, 07:50 +0800) but pushed only after it, so GitHub does not show the order. Every test is listed, whether it passed or not.
 
 | Test | Question | Primary result [95% interval] | Outcome | Rules | Files |
 |---|---|---|---|---|---|
@@ -18,6 +18,8 @@ Rules, data and thresholds were fixed before each run. For P1, R1, R2, R3, R6, R
 | R7-N, same networks | The same for nearest-neighbour rotation (±15°) | +21.22 points of accuracy [20.10, 22.35] | passed | `experiments/22-r7-image.md` | same as R7-B |
 | R8-N, Flowers102, 6,149 test images, 20 pretrained ResNet-50 fine-tuned at 224 px | Is the gain from nearest-neighbour rotation augmentation (torchvision's default) larger on nearest rotations than on a high-resolution reference? (±15°) | +6.59 points of accuracy [6.14, 7.05] | passed | `experiments/23-r8-pretrained.md` | `r8_test_compact.npz`, `summary_r8_test.txt` |
 | R9-N, Imagewoof, 3,929 test images, same recipe | The same question | +4.77 points of accuracy [4.25, 5.31] | passed | `experiments/24-r9-imagewoof.md` | `r9_test_compact.npz`, `summary_r9_test.txt` |
+| R10-N, Imagewoof, 3,929 test images, 20 self-supervised vision transformers (DINOv2 ViT-S/14) fine-tuned at 224 px | The same question | +2.92 points of accuracy [2.46, 3.38] | passed | `experiments/25-r10-dinov2.md` | `r10_test_compact.npz`, `summary_r10_test.txt` |
+| R10-P, same networks | Does R10-N lie in [+1.8, +4.3], predicted before training from the damage to networks without rotation on the validation images? | +2.92 | held | `experiments/25-r10-dinov2.md` | same as R10-N |
 
 Read with these limits:
 
@@ -37,8 +39,13 @@ Read with these limits:
 - **R8 and R9, N was expected to pass**, from the validation images, and both fell in the expected ranges (R8 +4 to +8.5, R9 +2.5 to +6). The intervals in the table are over images. Those over the 5 seeds are [5.72, 7.45] for R8 and [4.29, 5.25] for R9.
 - **R8 and R9, the nearest arm's gain is specific to the tool:** at ±15° it gains +6.28 (R8) and +4.78 (R9) on nearest rotations, and -0.31 [-0.48, -0.13] and +0.01 [-0.23, +0.24] on the reference.
 - **R8 and R9, rotation augmentation helps these networks little:** a reference rotation of 30° costs the network without rotation 0.77 (R8) and 1.81 (R9) points, and the reference arm gains +0.08 and +0.66 on it. So these runs show that the gain measured with nearest neighbour is not real, not that it hides a loss.
-- **R8 and R9, bilinear:** at 224 px its inflation is small (+0.2 to +0.5 points), and own gain minus 2 x reference gain is not above 0 in R9 at any angle.
+- **R8, R9 and R10, bilinear:** at 224 px its inflation is small (+0.2 to +0.5 points), and own gain minus 2 x reference gain is not above 0 in R9 at any angle. In R10 it is +0.04 to +0.15 and at no angle above 0 with both intervals.
 - **R8 and R9, scope:** one pretrained model (ResNet-50, V1 weights) and one fine-tuning recipe, two datasets, a disc mask.
+- **R10 was registered although step 1 said stop.** On the validation images nearest neighbour at ±15° cost the network without rotation 3.86 points, below the threshold of 5 used in R7 to R9. The rules give the reason before any training with rotation: R10 asks whether the effect appears in a second architecture and how large it is, not whether it can be detected. Flowers102 was dropped at step 1 (99% clean accuracy, little to lose). The fine-tuning recipe was changed once in step 1 (SGD to AdamW, after SGD failed on clean accuracy), before any damage under rotation was used.
+- **R10, expected ranges:** the nearest arm gains +3.15 on nearest rotations (expected +2 to +4.5) and +0.24 [0.06, 0.41] on the reference (expected -0.5 to +1). The interval for N over the 5 seeds is [2.74, 3.10].
+- **R10-P, what it predicts:** inflation equals the excess damage to the network without rotation (damage under the tool minus damage under the reference) minus the excess damage left in the nearest arm. So P predicted that training with nearest removes 50 to 120% of the excess damage. On the test images that excess damage is 3.13 points, and the nearest arm removes 93% of it (inflation minus excess damage -0.22 [-0.39, -0.04]; -0.46 [-0.66, -0.26] at ±30°). The ratio 0.5 to 1.2 comes from exploratory analysis of R6 to R9, not from a registered test.
+- **R10, rotation helps little here too:** a reference rotation of 30° costs the network without rotation 1.01 points, and the reference arm gains +0.29 on it.
+- **R10, scope:** one vision transformer, one dataset, one recipe, a disc mask. DINOv2's pretraining images (LVD-142M) were not checked for near-duplicates of the test images.
 
 ### R6, secondary: does the repair transfer to other tools?
 
@@ -67,7 +74,7 @@ Tested with its own tool, each arm looks better than the reference arm. Tested w
 
 The arms saw only rotations. Yet the bilinear arm's inflation on a bilinear shift by half a pixel is +11.89 [11.04, 12.75] (that shift costs the network without rotation 13.64 points), +3.82 on bilinear zoom by 1.05 and +1.79 on bilinear shear by 15°. The nearest arm's is +6.55 on nearest shear. The reference arm's is at most +0.63 anywhere. The networks learn the interpolation, not only the rotation.
 
-### R8 and R9, secondary: ranking against the reference arm, and other changes
+### R8, R9 and R10, secondary: ranking against the reference arm, and other changes
 
 Accuracy of the nearest arm minus that of the reference arm, in points [interval over images]. Not corrected for multiple tests.
 
@@ -77,12 +84,14 @@ Accuracy of the nearest arm minus that of the reference arm, in points [interval
 | R8 Flowers102 | ±30° | +2.83 [2.50, 3.16] | -0.32 [-0.49, -0.15] |
 | R9 Imagewoof | ±15° | +4.79 [4.24, 5.36] | -0.31 [-0.53, -0.09] (seed interval includes 0) |
 | R9 Imagewoof | ±30° | +3.18 [2.69, 3.68] | -0.39 [-0.63, -0.16] |
+| R10 Imagewoof, DINOv2 | ±15° | +3.20 [2.73, 3.69] | +0.07 [-0.10, +0.24] |
+| R10 Imagewoof, DINOv2 | ±30° | +1.68 [1.26, 2.10] | +0.04 [-0.14, +0.22] |
 
-At ±30° the ranking flips in both datasets, with both intervals (images and seeds) excluding 0. The deficit on the reference side is about as large as the difference without any rotation (95.04 vs 95.27 in R8, 93.05 vs 93.43 in R9), so it mainly reflects clean accuracy, not robustness to rotation. The bilinear arm is within 0.11 points of the reference arm on the reference at every angle.
+At ±30° the ranking flips in R8 and R9, with both intervals (images and seeds) excluding 0. The deficit on the reference side is about as large as the difference without any rotation (95.04 vs 95.27 in R8, 93.05 vs 93.43 in R9), so it mainly reflects clean accuracy, not robustness to rotation. In R10 the clean accuracies of the two arms are 0.09 points apart (94.72 and 94.81) and the ranking does not flip. The bilinear arm is within 0.11 points of the reference arm on the reference at every angle in R8 and R9, and within 0.13 in R10.
 
-The arms saw only rotations. Yet the nearest arm's inflation on nearest shear by 15° is +1.79 [1.56, 2.03] (R8) and +1.21 [0.89, 1.53] (R9). As in R7, the networks learn the interpolation, not only the rotation. Clean accuracy is 95.0 to 95.3 (R8) and 93.0 to 93.4 (R9) in every arm: accuracy without a change does not reveal the inflation.
+The arms saw only rotations. Yet the nearest arm's inflation on nearest shear by 15° is +1.79 [1.56, 2.03] (R8), +1.21 [0.89, 1.53] (R9) and +0.98 [0.68, 1.28] (R10). As in R7, the networks learn the interpolation, not only the rotation. Clean accuracy is 95.0 to 95.3 (R8), 93.0 to 93.4 (R9) and 94.6 to 94.8 (R10) in every arm: accuracy without a change does not reveal the inflation.
 
-`r3_per_track.csv.gz` is written by `src/r3_per_track.py` from embeddings that are too large for git. `r6_test_compact.npz` is written by `src/r6_compact.py`, which also recomputes B and F from it. `r7_test_compact.npz` is written by `src/r7_compact.py`, which reruns the accuracy report from it. `r8_test_compact.npz` and `r9_test_compact.npz` are written by `src/r89_compact.py`, which does the same. The `.jsonl.gz` files hold the raw model predictions or per-track scores. Unpack them before passing them to the analysis scripts.
+`r3_per_track.csv.gz` is written by `src/r3_per_track.py` from embeddings that are too large for git. `r6_test_compact.npz` is written by `src/r6_compact.py`, which also recomputes B and F from it. `r7_test_compact.npz` is written by `src/r7_compact.py`, which reruns the accuracy report from it. `r8_test_compact.npz`, `r9_test_compact.npz` and `r10_test_compact.npz` are written by `src/r89_compact.py`, which does the same (for R10 also the prediction P and the excess damage). The `.jsonl.gz` files hold the raw model predictions or per-track scores. Unpack them before passing them to the analysis scripts.
 
 ## Everything else in this folder
 
@@ -106,3 +115,4 @@ Exploratory experiments. The scripts read and write these paths.
 | `r7_headroom.npz`, `summary_r7_headroom.txt` | 22, images, step 1 (validation images) |
 | `r8_headroom.npz`, `summary_r8_headroom.txt` | 23, pretrained ResNet-50, step 1 (official val split) |
 | `r9_headroom.npz`, `summary_r9_headroom.txt` | 24, pretrained ResNet-50 on Imagewoof, step 1 (validation images) |
+| `r10_headroom.npz`, `r10w_headroom.npz`, `summary_r10_headroom*.txt`, `summary_r10w_headroom.txt` | 25, DINOv2 ViT-S/14, step 1 (Flowers102 and Imagewoof validation images; `_sgd_failed`: the first recipe) |

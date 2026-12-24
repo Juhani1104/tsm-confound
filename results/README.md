@@ -46,6 +46,7 @@ Read with these limits:
 - **R10-P, what it predicts:** inflation equals the excess damage to the network without rotation (damage under the tool minus damage under the reference) minus the excess damage left in the nearest arm. So P predicted that training with nearest removes 50 to 120% of the excess damage. On the test images that excess damage is 3.13 points, and the nearest arm removes 93% of it (inflation minus excess damage -0.22 [-0.39, -0.04]; -0.46 [-0.66, -0.26] at ±30°). The ratio 0.5 to 1.2 comes from exploratory analysis of R6 to R9, not from a registered test.
 - **R10, rotation helps little here too:** a reference rotation of 30° costs the network without rotation 1.01 points, and the reference arm gains +0.29 on it.
 - **R10, scope:** one vision transformer, one dataset, one recipe, a disc mask. DINOv2's pretraining images (LVD-142M) were not checked for near-duplicates of the test images.
+- **R10, the test images were not new, although its rules say so.** The status line of `experiments/25-r10-dinov2.md` says that no image of the official Imagewoof `val` folder had been decoded when the rules were merged. That sentence was copied from R9's rules and is wrong: R9 had scored the same 3,929 images with its ResNet-50 networks on 22 December. R10's networks, recipe and prediction P were fixed from validation images only, before any R10 network saw a test image, but the test set had been used once before.
 
 ### R6, secondary: does the repair transfer to other tools?
 

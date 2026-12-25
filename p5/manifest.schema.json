@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "algorithm": {
+      "const": "p5-rank-v1"
+    },
+    "frame_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_round": {
+      "type": "string",
+      "minLength": 1
+    },
+    "random_hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "allocation": {
+      "type": "object",
+      "properties": {
+        "music": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "speech": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "vision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "music",
+        "speech",
+        "vision"
+      ],
+      "additionalProperties": false
+    },
+    "strata": {
+      "type": "object",
+      "properties": {
+        "music": {
+          "type": "object",
+          "properties": {
+            "N": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "weight": {
+              "type": "number",
+              "minimum": 1
+            },
+            "sample": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "reserves": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "N",
+            "weight",
+            "sample",
+            "reserves"
+          ],
+          "additionalProperties": false
+        },
+        "speech": {
+          "type": "object",
+          "properties": {
+            "N": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "weight": {
+              "type": "number",
+              "minimum": 1
+            },
+            "sample": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "reserves": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "N",
+            "weight",
+            "sample",
+            "reserves"
+          ],
+          "additionalProperties": false
+        },
+        "vision": {
+          "type": "object",
+          "properties": {
+            "N": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "weight": {
+              "type": "number",
+              "minimum": 1
+            },
+            "sample": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "reserves": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "N",
+            "weight",
+            "sample",
+            "reserves"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "music",
+        "speech",
+        "vision"
+      ],
+      "additionalProperties": false
+    },
+    "purpose": {
+      "enum": [
+        "synthetic",
+        "formal"
+      ]
+    },
+    "provenance": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "chain",
+        "round",
+        "response_sha256",
+        "approval_ref"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "round": {
+          "type": "string",
+          "minLength": 1
+        },
+        "response_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "approval_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "required": [
+    "algorithm",
+    "frame_sha256",
+    "source_round",
+    "random_hex",
+    "allocation",
+    "strata",
+    "purpose",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "purpose": {
+        "const": "formal"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "provenance": {
+        "type": "object"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "provenance": {
+        "type": "null"
+      }
+    }
+  }
+}

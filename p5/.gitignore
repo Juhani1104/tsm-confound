@@ -1,0 +1,15 @@
+local/
+__pycache__/
+*.pyc
+.env
+
+cache/
+stage/
+discovery/
+review/
+*.part
+*.csv
+!templates/*.csv
+*.json
+!schema.json
+!manifest.schema.json

@@ -1,0 +1,67 @@
+# P5 · Perturbation implementation and reporting audit
+
+Draft methods and data preparation tools. No official sample or findings. Read [protocol](PROTOCOL.md), [manual](CODEBOOK.md), [analysis plan](ANALYSIS_PLAN.md) and [source log](SOURCES.md) before use. Keep [exploratory work](related_work.md) separate.
+
+## Runbook
+
+Python 3.12 recommended, standard library with optional certifi for trusted CA roots. Never disable TLS verification. Run in PowerShell from the repository root. Replace python with the local interpreter if needed. Use an access-controlled workspace outside cloud sync and version control for real data. The ignored local/ directory is for disposable tests only. Keep tokens, identifying keys, raw quotes and full text private. Treat downloaded CSV fields as untrusted text, disable spreadsheet formula interpretation.
+
+```powershell
+Set-Location p5
+python -m unittest -v
+$work = Join-Path $env:LOCALAPPDATA 'P5-audit-v01'
+python batch.py discover "$work/discovery"
+```
+
+The last command is a dry run. No network or output directory without --execute. Commands below are for authorized later work only. Stop on nonzero exit and inspect diagnostics before proceeding.
+
+### Discover and review
+
+```powershell
+python batch.py discover "$work/discovery" --execute
+Get-Content "$work/discovery/discovery_failures.json"
+Import-Csv "$work/discovery/sources.csv" | Format-Table
+```
+
+Discovery searches up to ten source names per venue and initializes a 40-row plan once. Independently match each source to the exact conference and year. Enter only reviewed S IDs in discovery/plan.csv. Duplicate a row for multiple legitimate source IDs. Never use the top hit automatically. If matches are absent or ambiguous, record the gap, use a separate reviewed subset plan and supplement from authorized official metadata. The full grid remains mandatory for coverage. No adapter for automatic publisher or PDF harvesting is included.
+
+### Bounded check before staging
+
+After reviewing sources, make a separate smoke.csv with the plan header and at most two jobs. Run python batch.py smoke FOLDER --plan PATH first, then add --execute after approval. It reads only page one with up to two results per job. Use a fresh folder. Check failures.json and validate the inventory. Smoke status intentionally has complete=false and cannot initialize screening. Do not mix cache formats across software revisions. A stale .writer.lock after a hard crash requires verifying that no writer remains and starting a fresh directory or recovering the lock under supervision. Cache checksums detect accidental changes only. Review handoff checks output hashes. Never infer census completeness from page counts or operational success.
+
+### Stage candidate metadata
+
+```powershell
+$plan = "$work/discovery/plan.csv"
+python batch.py collect "$work/stage" --plan $plan
+python batch.py collect "$work/stage" --plan $plan --execute --workers 1 --delay 2
+Get-Content "$work/stage/status.json"
+Get-Content "$work/stage/failures.json"
+python validate.py "$work/stage"
+```
+
+One writer per directory. Inspect the job count before execution. The shared limiter spaces starts by at least two seconds, with 1–4 workers. Retries use bounded exponential backoff and Retry-After. Long throttling or repeated 429 pauses new network calls. Wait for quota recovery. Standard output reports venue, year, source, page, accumulated and expected counts. Each successfully decoded page is an atomic URL-keyed checkpoint. An interrupted snapshot remains incomplete. Rerun the identical command to rebuild from cached pages and fetch missing pages. Completed output is regenerated deterministically from the cache. Use a new snapshot for a revised plan, damaged or inconsistent cache, changed provider data or changed parser. Keep prior snapshots for audit. An interrupted run may have stale failure details. A complete status covers planned requests only. Review errors and counts, including zero jobs and page caps, before staging.
+
+### Reconcile and screen
+
+```powershell
+python prepare.py "$work/review" --from-snapshot "$work/stage"
+```
+
+Creates a new directory once. Resume by editing that review copy. Never edit stage outputs. Fill coverage.csv and maintain a separate publication crosswalk per edition. Supplement missing records, adjust year to publication edition, establish track, update screening and dedup rows for every added ID, and review all candidate pairs. Recheck normalized titles, authors and DOIs after supplements. CSV definitions live in schema.json and templates/. Missing optional tables are treated as empty for early phases. The plan and coverage helper headers are validated by batch.jobs and validate.check_coverage. Preliminary screening rows intentionally require completion before frame validation.
+
+Only after eligibility review and reconciliation, generate a candidate frame once in a versioned review folder. The following does not select papers.
+
+```powershell
+python prepare.py "$work/review"
+python validate.py "$work/review" --phase coverage
+python sampling.py hash "$work/review/frame.csv"
+```
+
+The frame phase checks eligibility and deduplication. The coverage phase additionally checks the approved grid and counts. Neither verifies source authenticity or item-level correspondence. Archive the hashes and review record separately. Do not freeze on validation failure.
+
+### Later gates
+
+- sampling.py exposes hash, draw and verify. Draw requires separate authorization and a verified public round. Verify with the original independently archived commitment, canonical frame and manifest. See manifest.schema.json and PROTOCOL.md. A successful replay alone cannot prove the round was predesignated.
+- After authorized annotation, merge locked submissions in a separate review copy. Run python validate.py FOLDER --phase annotations. This checks structure, evidence channels, distinct human annotators and overall overlap among submitted papers. Check the exact random overlap subset, domain quotas, authentic independence, submission completeness against the draw and content fidelity separately.
+- All tests use temporary synthetic records or simulated HTTP responses. No private data, official inventory, random draw or reviewer identity belongs in this directory.

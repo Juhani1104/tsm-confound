@@ -2,7 +2,7 @@
 
 ## Tests of the main claims: `confirmatory/`
 
-Rules, data and thresholds were fixed before each run. For P1, R1, R2, R3, R6, R7, R8, R9, R10 and R11 they were also on the public `main` before the run. The first attempt of R9 ran out of memory while loading the training images, before any network was trained or any test image read; the loading code was amended on `main` (#10) before the second attempt. For the held-out piano test they were committed locally about an hour before the run (18 December 2026, 07:50 +0800) but pushed only after it, so GitHub does not show the order. Every test is listed, whether it passed or not.
+Rules, data and thresholds were fixed before each run. For P1, R1, R2, R3, R6, R7, R8, R9, R10, R11 and R13 they were also on the public `main` before the run. The first attempt of R9 ran out of memory while loading the training images, before any network was trained or any test image read; the loading code was amended on `main` (#10) before the second attempt. For the held-out piano test they were committed locally about an hour before the run (18 December 2026, 07:50 +0800) but pushed only after it, so GitHub does not show the order. Every test is listed, whether it passed or not.
 
 | Test | Question | Primary result [95% interval] | Outcome | Rules | Files |
 |---|---|---|---|---|---|
@@ -21,6 +21,7 @@ Rules, data and thresholds were fixed before each run. For P1, R1, R2, R3, R6, R
 | R10-N, Imagewoof, 3,929 test images, 20 self-supervised vision transformers (DINOv2 ViT-S/14) fine-tuned at 224 px | The same question | +2.92 points of accuracy [2.46, 3.38] | passed | `experiments/25-r10-dinov2.md` | `r10_test_compact.npz`, `summary_r10_test.txt` |
 | R10-P, same networks | Does R10-N lie in [+1.8, +4.3], predicted before training from the damage to networks without rotation on the validation images? | +2.92 | held | `experiments/25-r10-dinov2.md` | same as R10-N |
 | R11-N, Imagewoof, 3,929 test images, 20 pretrained ResNet-50 fine-tuned with TrivialAugmentWide | Is the gain from torchvision's default TrivialAugmentWide (nearest neighbour) larger on nearest rotations than on a high-resolution reference? (±15°) | +3.76 points of accuracy [3.29, 4.24] | passed | `experiments/26-r11-trivialaugment.md` | `r11_test_compact.npz`, `summary_r11_test.txt` |
+| R13-N, ImageNet-100, 5,000 test images never opened before, 20 pretrained ResNet-50 fine-tuned with TrivialAugmentWide | The same question as R11 | +8.57 points of accuracy [7.94, 9.20] | passed | `experiments/28-r13-imagenet100.md` | `r13_test_compact.npz`, `summary_r13_test.txt` |
 
 Read with these limits:
 
@@ -54,6 +55,11 @@ Read with these limits:
 - **R11, the test images were used before**, as its rules say: R9 (22 December) and R10 (24 December) scored the same 3,929 images with networks trained with rotation only. R11's design and expected values come from validation images only.
 - **R11, report header:** `summary_r11_test.txt` reuses the report code of R9, whose header for shear, translation and zoom says "arms saw only rotations". In R11 the arms trained with all of TrivialAugmentWide, which includes shear and translation.
 - **R11, scope:** one recipe (RandAugment and AutoAugment have the same default but were not run), one pretrained model, one dataset, a disc mask. Our GPU implementation shears about the image centre; torchvision shears about the top-left corner.
+- **R13, expected ranges:** all seven values written before training fell inside them. N +8.57 (expected +6 to +11.5); the default arm's own gain at ±15° +8.69 (+6 to +11.5); its gain on the reference +0.12 (-1 to +1); its inflation at ±30° +7.83 (+6 to +12); its inflation on nearest shear by 15° +2.03 (+1 to +4); the default arm minus the reference arm at ±15° +7.39 tested with nearest (+5 to +10.5) and -0.29 tested with the reference (-1 to +1). The interval for N over the 5 seeds is [7.87, 9.27].
+- **R13, what the default recipe really gains:** at ±15° the default arm gains +0.12 [-0.17, +0.41] on reference rotations (seeds [-0.16, +0.39]), and +8.69 on nearest ones. At ±30° it gains +1.66 [1.28, 2.05] on the reference and +9.49 on nearest. The arm that applies the same operations through the reference gains +0.41 and +2.01 on the reference.
+- **R13, inflation against excess damage (exploratory, computed after the run with the code of R10's report, not registered):** at ±15° nearest neighbour costs the network without TrivialAugmentWide 10.09 [9.40, 10.79] points more than the reference does, and the default arm removes 85% of it (inflation minus excess damage -1.52 [-1.85, -1.19]). At ±30° it removes 88% (-1.04 [-1.31, -0.78]).
+- **R13, data and hardware:** ImageNet-100 (the 100 classes of CMC), with 126,689 training images and the 5,000 official validation images of these classes as test images. No script had decoded those before the registered test. The pretrained weights saw the training images (all 1,000 classes) during pretraining. Images were stored as JPEG quality 95 at 448 px. Training ran on rented A100 GPUs (Modal), with batch 128, 3 epochs and learning rate 0.01, chosen in step 1. Clean accuracy is 89.8 to 90.4 in every arm, lower than on the validation images held out from the training set (92.8 to 93.6).
+- **R13, report header and scope:** as in R11. The report header "arms saw only rotations" is wrong for these arms. The run covers one recipe, one pretrained model and a disc mask.
 
 ### R6, secondary: does the repair transfer to other tools?
 
@@ -82,7 +88,7 @@ Tested with its own tool, each arm looks better than the reference arm. Tested w
 
 The arms saw only rotations. Yet the bilinear arm's inflation on a bilinear shift by half a pixel is +11.89 [11.04, 12.75] (that shift costs the network without rotation 13.64 points), +3.82 on bilinear zoom by 1.05 and +1.79 on bilinear shear by 15°. The nearest arm's is +6.55 on nearest shear. The reference arm's is at most +0.63 anywhere. The networks learn the interpolation, not only the rotation.
 
-### R8 to R11, secondary: ranking against the reference arm, and other changes
+### R8 to R13, secondary: ranking against the reference arm, and other changes
 
 Accuracy of the nearest arm minus that of the reference arm, in points [interval over images]. Not corrected for multiple tests.
 
@@ -96,14 +102,16 @@ Accuracy of the nearest arm minus that of the reference arm, in points [interval
 | R10 Imagewoof, DINOv2 | ±30° | +1.68 [1.26, 2.10] | +0.04 [-0.14, +0.22] |
 | R11 Imagewoof, TrivialAugmentWide | ±15° | +4.63 [4.12, 5.15] | -0.27 [-0.49, -0.06] (seed interval includes 0) |
 | R11 Imagewoof, TrivialAugmentWide | ±30° | +2.95 [2.52, 3.39] | -0.38 [-0.61, -0.17] |
+| R13 ImageNet-100, TrivialAugmentWide | ±15° | +7.39 [6.83, 7.96] | -0.29 [-0.49, -0.09] |
+| R13 ImageNet-100, TrivialAugmentWide | ±30° | +5.43 [4.95, 5.92] | -0.35 [-0.57, -0.13] |
 
-At ±30° the ranking flips in R8, R9 and R11, with both intervals (images and seeds) excluding 0. The deficit on the reference side is about as large as the difference without any rotation (95.04 vs 95.27 in R8, 93.05 vs 93.43 in R9), so it mainly reflects clean accuracy, not robustness to rotation. In R10 the clean accuracies of the two arms are 0.09 points apart (94.72 and 94.81) and the ranking does not flip. In R11 they are 0.14 points apart (93.55 and 93.69), less than the deficit of 0.38 at ±30°. The bilinear arm is within 0.11 points of the reference arm on the reference at every angle in R8 and R9, within 0.13 in R10 and within 0.10 in R11.
+At ±30° the ranking flips in R8, R9 and R11, with both intervals (images and seeds) excluding 0. The deficit on the reference side is about as large as the difference without any rotation (95.04 vs 95.27 in R8, 93.05 vs 93.43 in R9), so it mainly reflects clean accuracy, not robustness to rotation. In R10 the clean accuracies of the two arms are 0.09 points apart (94.72 and 94.81) and the ranking does not flip. In R11 they are 0.14 points apart (93.55 and 93.69), less than the deficit of 0.38 at ±30°. In R13 the ranking flips at ±15° and at ±30°, with both intervals excluding 0, and the two arms' clean accuracies are 0.02 points apart (89.90 and 89.88). So there the deficit is not a matter of clean accuracy: tested with the reference, the default arm is slightly less robust to rotation than the arm that made the same operations through the reference. The bilinear arm is within 0.11 points of the reference arm on the reference at every angle in R8 and R9, within 0.13 in R10 and within 0.10 in R11.
 
 The arms saw only rotations. Yet the nearest arm's inflation on nearest shear by 15° is +1.79 [1.56, 2.03] (R8), +1.21 [0.89, 1.53] (R9) and +0.98 [0.68, 1.28] (R10). As in R7, the networks learn the interpolation, not only the rotation. Clean accuracy is 95.0 to 95.3 (R8), 93.0 to 93.4 (R9) and 94.6 to 94.8 (R10) in every arm: accuracy without a change does not reveal the inflation.
 
-In R11 the arms trained with all of TrivialAugmentWide, shear included. Its default arm's inflation on nearest shear by 15° is +1.30 [0.99, 1.62]; on a half-pixel translation and a 5% zoom it is -0.05 and +0.10. Clean accuracy is 93.2 to 93.7 in every arm.
+In R11 the arms trained with all of TrivialAugmentWide, shear included. Its default arm's inflation on nearest shear by 15° is +1.30 [0.99, 1.62]; on a half-pixel translation and a 5% zoom it is -0.05 and +0.10. Clean accuracy is 93.2 to 93.7 in every arm. In R13 (the same recipe on ImageNet-100) these are +2.03 [1.68, 2.39], +0.05 and +0.19.
 
-`r3_per_track.csv.gz` is written by `src/r3_per_track.py` from embeddings that are too large for git. `r6_test_compact.npz` is written by `src/r6_compact.py`, which also recomputes B and F from it. `r7_test_compact.npz` is written by `src/r7_compact.py`, which reruns the accuracy report from it. `r8_test_compact.npz`, `r9_test_compact.npz`, `r10_test_compact.npz` and `r11_test_compact.npz` are written by `src/r89_compact.py`, which does the same (for R10 also the prediction P and the excess damage). The `.jsonl.gz` files hold the raw model predictions or per-track scores. Unpack them before passing them to the analysis scripts.
+`r3_per_track.csv.gz` is written by `src/r3_per_track.py` from embeddings that are too large for git. `r6_test_compact.npz` is written by `src/r6_compact.py`, which also recomputes B and F from it. `r7_test_compact.npz` is written by `src/r7_compact.py`, which reruns the accuracy report from it. `r8_test_compact.npz`, `r9_test_compact.npz`, `r10_test_compact.npz`, `r11_test_compact.npz` and `r13_test_compact.npz` are written by `src/r89_compact.py`, which does the same (for R10 also the prediction P and the excess damage). The `.jsonl.gz` files hold the raw model predictions or per-track scores. Unpack them before passing them to the analysis scripts.
 
 ## Everything else in this folder
 
@@ -129,3 +137,5 @@ Exploratory experiments. The scripts read and write these paths.
 | `r9_headroom.npz`, `summary_r9_headroom.txt` | 24, pretrained ResNet-50 on Imagewoof, step 1 (validation images) |
 | `r10_headroom.npz`, `r10w_headroom.npz`, `summary_r10_headroom*.txt`, `summary_r10w_headroom.txt` | 25, DINOv2 ViT-S/14, step 1 (Flowers102 and Imagewoof validation images; `_sgd_failed`: the first recipe) |
 | `r11_headroom.npz`, `summary_r11_headroom.txt` | 26, ResNet-50 with TrivialAugmentWide on Imagewoof, step 1 (validation images, seed 0) |
+| `r12_damage.npz`, `r12_headroom.npz`, `summary_r12_damage.txt`, `summary_r12_headroom.txt` | 27, lower resolutions, step 1 (validation images) |
+| `r13_headroom.npz`, `summary_r13_headroom.txt` | 28, ResNet-50 with TrivialAugmentWide on ImageNet-100, step 1 (5,000 held-out training images, seeds 0 and 1) |

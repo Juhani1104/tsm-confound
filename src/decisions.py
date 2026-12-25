@@ -142,6 +142,7 @@ def main():
         err_held.append(abs(g[1] - g[2]))
         print(f"  {name:24s} {g[0]:+20.2f} {g[1]:+10.2f} {g[2]:+10.2f}   ({held})")
     print(f"  mean absolute error against the reference: nearest {np.mean(err_near):.2f}, held-out {np.mean(err_held):.2f}")  # fmt: skip
+    print(f"  the same without R7 (added after the first run): nearest {np.mean(err_near[3:]):.2f}, held-out {np.mean(err_held[3:]):.2f}")  # fmt: skip
 
     print(f"\nDECISION 2: regret of the chosen recipe (and % of choices not the best), {SPLITS} splits x 5 seeds")  # fmt: skip
     pooled = {}
@@ -159,6 +160,12 @@ def main():
         }
         cells = "".join(f"{means[e][0]:8.2f} ({means[e][1]:4.0f}%)" if e in means else f"{'-':>17s}" for e in EVALS)  # fmt: skip
         print(f"  {'mean of the 22 settings':24s}{cells}")
+        # added after the first run: R7 (from scratch, 64 px) dominates the means
+        means = {
+            e: np.mean(pooled[(cname, e)][3:], 0) for e in EVALS if (cname, e) in pooled
+        }
+        cells = "".join(f"{means[e][0]:8.2f} ({means[e][1]:4.0f}%)" if e in means else f"{'-':>17s}" for e in EVALS)  # fmt: skip
+        print(f"  {'mean without R7 (19)':24s}{cells}")
 
 
 if __name__ == "__main__":

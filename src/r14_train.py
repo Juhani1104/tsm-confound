@@ -3,7 +3,7 @@ trained with give the right estimate and the right choice, where the training to
 
 usage: python -I src/r14_train.py train     7 arms x 5 seeds (GPU)
        python -I src/r14_train.py test      decodes the official test split once and scores it
-       python -I src/r14_train.py report    the registered tests
+       python -I src/r14_train.py report    the registered test (C) and the secondary results
        SMOKE=1 ...                          the same on random data, in a separate folder
 
 Rules: experiments/29-r14-choice.md. Everything is src/r14_headroom.py (data, arms, tests and

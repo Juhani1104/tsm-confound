@@ -66,6 +66,9 @@ Planned registered tests of experiment 29 (computed here on val, to set expected
 Decision, fixed before measuring: E becomes a primary test of experiment 29 if, on val,
 |E1| <= 0.5 and E2 >= 2; C does if the two tests pick different arms and C >= 1. A part that
 misses its condition is registered as secondary only. If both miss, experiment 29 is not run.
+
+Step 1 (2026-12-26, 2 seeds): E1 +0.93, E2 +16.41; C +9.09 (antialias picked ds_reference,
+nearest picked ds_nearest). So E is secondary only and C is the one primary test.
 """
 
 import io
@@ -390,11 +393,9 @@ class Analysis:
             print(f"\nDECISION: E {'primary' if ok_e else 'secondary only'}; C {'primary' if ok_c else 'secondary only'}"
                   f"{'; experiment 29 is not run' if not (ok_e or ok_c) else ''}")  # fmt: skip
         else:
-            e_ok = inside(e1, 1) and lower(e2) > 1
-            c_ok = lower(c) > 0
-            print(
-                f"\n  E: {'PASS' if e_ok else 'FAIL'}   C: {'PASS' if c_ok else 'FAIL'}"
-            )
+            print(f"\n  C, the primary test: {'PASS' if lower(c) > 0 else 'FAIL'}")
+            print(f"  E, secondary only after step 1: E1 within (-1, +1) {'yes' if inside(e1, 1) else 'no'};"
+                  f" E2 above +1 {'yes' if lower(e2) > 1 else 'no'}")  # fmt: skip
         self.secondary()
         self.toolcheck()
 

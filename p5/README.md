@@ -4,6 +4,8 @@ Draft methods and data preparation tools. No official sample or findings. Read [
 
 ## Runbook
 
+For offline official metadata staging and partial probe reconciliation, see [OFFICIAL.md](OFFICIAL.md). Keep this separate from the CSV sampling workflow.
+
 Python 3.12 recommended, standard library with optional certifi for trusted CA roots. Never disable TLS verification. Run in PowerShell from the repository root. Replace python with the local interpreter if needed. Use an access-controlled workspace outside cloud sync and version control for real data. The ignored local/ directory is for disposable tests only. Keep tokens, identifying keys, raw quotes and full text private. Treat downloaded CSV fields as untrusted text, disable spreadsheet formula interpretation.
 
 ```powershell

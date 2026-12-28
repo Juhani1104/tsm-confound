@@ -1,0 +1,270 @@
+3333 test images, 5 seeds; points of accuracy
+Exploratory, after the registered result. Pick on even positions, judge on odd.
+
+rotate 5
+ truth reference: gap to the reference 0.00 grey levels; damage to none 1.66
+   gains under it: ta_nearest +0.75  ta_bilinear +1.16  ta_reference +1.25
+   best on the judging half: ta_reference; of the pair: ta_bilinear
+   nearest       picks ta_nearest   regret +0.45 [-0.10, +1.00]  pair: ta_nearest   +0.30   error of ta_nearest's gain +12.77
+   bilinear      picks ta_bilinear  regret +0.15 [-0.38, +0.67]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  +0.61
+   bicubic       picks ta_bilinear  regret +0.15 [-0.38, +0.67]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  +0.14
+   spline        picks ta_bilinear  regret +0.15 [-0.38, +0.67]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  +0.08
+ truth orig_box: gap to the reference 2.11 grey levels; damage to none 2.57
+   gains under it: ta_nearest +1.64  ta_bilinear +2.09  ta_reference +2.28
+   best on the judging half: ta_bilinear; of the pair: ta_bilinear
+   nearest       picks ta_nearest   regret +0.49 [-0.07, +1.06]  pair: ta_nearest   +0.49   error of ta_nearest's gain +11.88
+   bilinear      picks ta_bilinear  regret +0.00 [+0.00, +0.00]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -0.28
+   bicubic       picks ta_bilinear  regret +0.00 [+0.00, +0.00]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -0.76
+   spline        picks ta_bilinear  regret +0.00 [+0.00, +0.00]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -0.82
+ truth orig_lanczos: gap to the reference 1.92 grey levels; damage to none 2.47
+   gains under it: ta_nearest +1.69  ta_bilinear +2.02  ta_reference +2.27
+   best on the judging half: ta_reference; of the pair: ta_bilinear
+   nearest       picks ta_nearest   regret +0.56 [+0.03, +1.09]  pair: ta_nearest   +0.43   error of ta_nearest's gain +11.84
+   bilinear      picks ta_bilinear  regret +0.13 [-0.40, +0.65]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -0.32
+   bicubic       picks ta_bilinear  regret +0.13 [-0.40, +0.65]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -0.80
+   spline        picks ta_bilinear  regret +0.13 [-0.40, +0.65]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -0.86
+
+rotate 15
+ truth reference: gap to the reference 0.00 grey levels; damage to none 14.06
+   gains under it: ta_nearest +9.60  ta_bilinear +10.35  ta_reference +10.39
+   best on the judging half: ta_reference; of the pair: ta_bilinear
+   nearest       picks ta_nearest   regret +0.61 [-0.01, +1.23]  pair: ta_nearest   +0.59   error of ta_nearest's gain +22.41
+   bilinear      picks ta_bilinear  regret +0.02 [-0.55, +0.58]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  +1.02
+   bicubic       picks ta_bilinear  regret +0.02 [-0.55, +0.58]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  +0.40
+   spline        picks ta_reference regret +0.00 [+0.00, +0.00]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  +0.27
+ truth orig_box: gap to the reference 2.08 grey levels; damage to none 16.88
+   gains under it: ta_nearest +12.65  ta_bilinear +12.75  ta_reference +12.86
+   best on the judging half: ta_reference; of the pair: ta_bilinear
+   nearest       picks ta_nearest   regret +0.19 [-0.42, +0.80]  pair: ta_nearest   +0.13   error of ta_nearest's gain +19.36
+   bilinear      picks ta_bilinear  regret +0.05 [-0.53, +0.63]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -2.03
+   bicubic       picks ta_bilinear  regret +0.05 [-0.53, +0.63]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -2.65
+   spline        picks ta_reference regret +0.00 [+0.00, +0.00]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -2.78
+ truth orig_lanczos: gap to the reference 1.95 grey levels; damage to none 16.97
+   gains under it: ta_nearest +12.70  ta_bilinear +13.05  ta_reference +13.16
+   best on the judging half: ta_reference; of the pair: ta_bilinear
+   nearest       picks ta_nearest   regret +0.42 [-0.18, +1.02]  pair: ta_nearest   +0.31   error of ta_nearest's gain +19.31
+   bilinear      picks ta_bilinear  regret +0.11 [-0.44, +0.66]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -2.08
+   bicubic       picks ta_bilinear  regret +0.11 [-0.44, +0.66]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -2.70
+   spline        picks ta_reference regret +0.00 [+0.00, +0.00]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -2.84
+
+rotate 30
+ truth reference: gap to the reference 0.00 grey levels; damage to none 41.47
+   gains under it: ta_nearest +31.03  ta_bilinear +32.63  ta_reference +33.08
+   best on the judging half: ta_reference; of the pair: ta_bilinear
+   nearest       picks ta_nearest   regret +1.97 [+1.31, +2.64]  pair: ta_nearest   +1.44   error of ta_nearest's gain +15.80
+   bilinear      picks ta_bilinear  regret +0.53 [-0.07, +1.12]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  +1.00
+   bicubic       picks ta_reference regret +0.00 [+0.00, +0.00]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  +0.21
+   spline        picks ta_reference regret +0.00 [+0.00, +0.00]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  +0.14
+ truth orig_box: gap to the reference 2.07 grey levels; damage to none 45.61
+   gains under it: ta_nearest +35.71  ta_bilinear +35.92  ta_reference +36.24
+   best on the judging half: ta_reference; of the pair: ta_bilinear
+   nearest       picks ta_nearest   regret +0.67 [-0.03, +1.37]  pair: ta_nearest   +0.63   error of ta_nearest's gain +11.12
+   bilinear      picks ta_bilinear  regret +0.04 [-0.58, +0.65]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -3.68
+   bicubic       picks ta_reference regret +0.00 [+0.00, +0.00]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -4.47
+   spline        picks ta_reference regret +0.00 [+0.00, +0.00]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -4.54
+ truth orig_lanczos: gap to the reference 2.13 grey levels; damage to none 46.11
+   gains under it: ta_nearest +35.98  ta_bilinear +36.61  ta_reference +37.07
+   best on the judging half: ta_reference; of the pair: ta_bilinear
+   nearest       picks ta_nearest   regret +1.14 [+0.46, +1.84]  pair: ta_nearest   +0.97   error of ta_nearest's gain +10.85
+   bilinear      picks ta_bilinear  regret +0.17 [-0.44, +0.79]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -3.95
+   bicubic       picks ta_reference regret +0.00 [+0.00, +0.00]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -4.74
+   spline        picks ta_reference regret +0.00 [+0.00, +0.00]  pair: ta_bilinear  +0.00   error of ta_nearest's gain  -4.81
+
+lowres 0.75
+ truth reference: gap to the reference 0.00 grey levels; damage to none 2.51
+   gains under it: ds_nearest +1.07  ds_bilinear +1.13  ds_reference +1.72
+   best on the judging half: ds_reference; of the pair: ds_nearest
+   nearest       picks ds_nearest   regret +0.68 [-0.05, +1.43]  pair: ds_nearest   +0.00   error of ds_nearest's gain  +2.38
+   bilinear      picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.43   error of ds_nearest's gain  +1.60
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.43   error of ds_nearest's gain  +3.30
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.43   error of ds_nearest's gain  +4.76
+   pil_nearest   picks ds_nearest   regret +0.68 [-0.05, +1.43]  pair: ds_nearest   +0.00   error of ds_nearest's gain  +2.35
+   bicubic_noaa  picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.43   error of ds_nearest's gain  +0.45
+ truth orig_box: gap to the reference 1.16 grey levels; damage to none 2.52
+   gains under it: ds_nearest +1.11  ds_bilinear +1.15  ds_reference +1.52
+   best on the judging half: ds_reference; of the pair: ds_nearest
+   nearest       picks ds_nearest   regret +0.50 [-0.24, +1.26]  pair: ds_nearest   +0.00   error of ds_nearest's gain  +2.34
+   bilinear      picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.19   error of ds_nearest's gain  +1.56
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.19   error of ds_nearest's gain  +3.26
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.19   error of ds_nearest's gain  +4.72
+   pil_nearest   picks ds_nearest   regret +0.50 [-0.24, +1.26]  pair: ds_nearest   +0.00   error of ds_nearest's gain  +2.31
+   bicubic_noaa  picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.19   error of ds_nearest's gain  +0.41
+ truth orig_lanczos: gap to the reference 0.56 grey levels; damage to none 1.85
+   gains under it: ds_nearest +0.56  ds_bilinear +0.67  ds_reference +1.22
+   best on the judging half: ds_reference; of the pair: ds_nearest
+   nearest       picks ds_nearest   regret +0.82 [+0.08, +1.55]  pair: ds_nearest   +0.00   error of ds_nearest's gain  +2.89
+   bilinear      picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.07   error of ds_nearest's gain  +2.11
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.07   error of ds_nearest's gain  +3.81
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.07   error of ds_nearest's gain  +5.27
+   pil_nearest   picks ds_nearest   regret +0.82 [+0.08, +1.55]  pair: ds_nearest   +0.00   error of ds_nearest's gain  +2.86
+   bicubic_noaa  picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.07   error of ds_nearest's gain  +0.96
+ truth orig_jpeg: gap to the reference 2.99 grey levels; damage to none 3.08
+   gains under it: ds_nearest +1.31  ds_bilinear +1.37  ds_reference +1.48
+   best on the judging half: ds_reference; of the pair: ds_bilinear
+   nearest       picks ds_nearest   regret +0.52 [-0.22, +1.26]  pair: ds_nearest   +0.12   error of ds_nearest's gain  +2.14
+   bilinear      picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +1.36
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +3.07
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +4.52
+   pil_nearest   picks ds_nearest   regret +0.52 [-0.22, +1.26]  pair: ds_nearest   +0.12   error of ds_nearest's gain  +2.11
+   bicubic_noaa  picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +0.22
+
+lowres 0.5
+ truth reference: gap to the reference 0.00 grey levels; damage to none 13.00
+   gains under it: ds_nearest +9.19  ds_bilinear +9.87  ds_reference +10.96
+   best on the judging half: ds_reference; of the pair: ds_bilinear
+   nearest       picks ds_nearest   regret +1.82 [+1.02, +2.65]  pair: ds_nearest   +0.42   error of ds_nearest's gain  +0.49
+   bilinear      picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +0.49
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +6.36
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +0.49
+   pil_nearest   picks ds_bilinear  regret +1.40 [+0.67, +2.14]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +0.36
+   bicubic_noaa  picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  -1.25
+ truth orig_box: gap to the reference 1.09 grey levels; damage to none 12.66
+   gains under it: ds_nearest +9.20  ds_bilinear +9.68  ds_reference +10.28
+   best on the judging half: ds_reference; of the pair: ds_bilinear
+   nearest       picks ds_nearest   regret +1.50 [+0.67, +2.36]  pair: ds_nearest   +0.43   error of ds_nearest's gain  +0.47
+   bilinear      picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +0.47
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +6.35
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +0.47
+   pil_nearest   picks ds_bilinear  regret +1.07 [+0.32, +1.81]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +0.35
+   bicubic_noaa  picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  -1.27
+ truth orig_lanczos: gap to the reference 0.59 grey levels; damage to none 11.74
+   gains under it: ds_nearest +8.14  ds_bilinear +8.75  ds_reference +9.73
+   best on the judging half: ds_reference; of the pair: ds_bilinear
+   nearest       picks ds_nearest   regret +1.79 [+0.97, +2.62]  pair: ds_nearest   +0.52   error of ds_nearest's gain  +1.54
+   bilinear      picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +1.54
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +7.42
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +1.54
+   pil_nearest   picks ds_bilinear  regret +1.27 [+0.55, +2.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +1.42
+   bicubic_noaa  picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  -0.20
+ truth orig_jpeg: gap to the reference 2.56 grey levels; damage to none 14.53
+   gains under it: ds_nearest +10.72  ds_bilinear +10.95  ds_reference +11.03
+   best on the judging half: ds_reference; of the pair: ds_bilinear
+   nearest       picks ds_nearest   regret +0.34 [-0.55, +1.24]  pair: ds_nearest   +0.05   error of ds_nearest's gain  -1.04
+   bilinear      picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  -1.04
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +4.83
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  -1.04
+   pil_nearest   picks ds_bilinear  regret +0.29 [-0.52, +1.08]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  -1.17
+   bicubic_noaa  picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  -2.78
+
+lowres 0.375
+ truth reference: gap to the reference 0.00 grey levels; damage to none 25.15
+   gains under it: ds_nearest +18.03  ds_bilinear +19.00  ds_reference +21.04
+   best on the judging half: ds_reference; of the pair: ds_bilinear
+   nearest       picks ds_nearest   regret +3.35 [+2.42, +4.29]  pair: ds_nearest   +1.14   error of ds_nearest's gain  +4.95
+   bilinear      picks ds_bilinear  regret +2.21 [+1.39, +3.05]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +1.15
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +5.04
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +3.82
+   pil_nearest   picks ds_nearest   regret +3.35 [+2.42, +4.29]  pair: ds_nearest   +1.14   error of ds_nearest's gain  +4.48
+   bicubic_noaa  picks ds_bilinear  regret +2.21 [+1.39, +3.05]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +1.84
+ truth orig_box: gap to the reference 1.14 grey levels; damage to none 24.19
+   gains under it: ds_nearest +18.16  ds_bilinear +18.75  ds_reference +19.35
+   best on the judging half: ds_reference; of the pair: ds_bilinear
+   nearest       picks ds_nearest   regret +1.39 [+0.44, +2.38]  pair: ds_nearest   +0.46   error of ds_nearest's gain  +4.82
+   bilinear      picks ds_bilinear  regret +0.94 [+0.08, +1.80]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +1.02
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +4.91
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +3.70
+   pil_nearest   picks ds_nearest   regret +1.39 [+0.44, +2.38]  pair: ds_nearest   +0.46   error of ds_nearest's gain  +4.36
+   bicubic_noaa  picks ds_bilinear  regret +0.94 [+0.08, +1.80]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +1.72
+ truth orig_lanczos: gap to the reference 0.67 grey levels; damage to none 23.41
+   gains under it: ds_nearest +16.53  ds_bilinear +17.59  ds_reference +19.33
+   best on the judging half: ds_reference; of the pair: ds_bilinear
+   nearest       picks ds_nearest   regret +2.94 [+2.06, +3.83]  pair: ds_nearest   +1.10   error of ds_nearest's gain  +6.45
+   bilinear      picks ds_bilinear  regret +1.84 [+1.03, +2.64]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +2.65
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +6.54
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +5.32
+   pil_nearest   picks ds_nearest   regret +2.94 [+2.06, +3.83]  pair: ds_nearest   +1.10   error of ds_nearest's gain  +5.98
+   bicubic_noaa  picks ds_bilinear  regret +1.84 [+1.03, +2.64]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +3.34
+ truth orig_jpeg: gap to the reference 3.59 grey levels; damage to none 26.06
+   gains under it: ds_nearest +19.57  ds_bilinear +19.78  ds_reference +19.98
+   best on the judging half: ds_reference; of the pair: ds_nearest
+   nearest       picks ds_nearest   regret +0.44 [-0.48, +1.39]  pair: ds_nearest   +0.00   error of ds_nearest's gain  +3.41
+   bilinear      picks ds_bilinear  regret +0.44 [-0.43, +1.33]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  -0.40
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +3.50
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +2.28
+   pil_nearest   picks ds_nearest   regret +0.44 [-0.48, +1.39]  pair: ds_nearest   +0.00   error of ds_nearest's gain  +2.94
+   bicubic_noaa  picks ds_bilinear  regret +0.44 [-0.43, +1.33]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +0.30
+
+lowres 0.25
+ truth reference: gap to the reference 0.00 grey levels; damage to none 52.36
+   gains under it: ds_nearest +33.19  ds_bilinear +35.21  ds_reference +40.85
+   best on the judging half: ds_reference; of the pair: ds_bilinear
+   nearest       picks ds_nearest   regret +7.83 [+6.65, +9.00]  pair: ds_nearest   +1.92   error of ds_nearest's gain  +6.24
+   bilinear      picks ds_bilinear  regret +5.91 [+4.83, +7.01]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +3.59
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +0.56
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +0.81
+   pil_nearest   picks ds_nearest   regret +7.83 [+6.65, +9.00]  pair: ds_nearest   +1.92   error of ds_nearest's gain  +6.14
+   bicubic_noaa  picks ds_nearest   regret +7.83 [+6.65, +9.00]  pair: ds_nearest   +1.92   error of ds_nearest's gain  +5.54
+ truth orig_box: gap to the reference 1.23 grey levels; damage to none 50.35
+   gains under it: ds_nearest +33.97  ds_bilinear +35.63  ds_reference +38.56
+   best on the judging half: ds_reference; of the pair: ds_bilinear
+   nearest       picks ds_nearest   regret +4.11 [+2.94, +5.26]  pair: ds_nearest   +1.49   error of ds_nearest's gain  +5.46
+   bilinear      picks ds_bilinear  regret +2.62 [+1.56, +3.67]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +2.81
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  -0.22
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +0.03
+   pil_nearest   picks ds_nearest   regret +4.11 [+2.94, +5.26]  pair: ds_nearest   +1.49   error of ds_nearest's gain  +5.36
+   bicubic_noaa  picks ds_nearest   regret +4.11 [+2.94, +5.26]  pair: ds_nearest   +1.49   error of ds_nearest's gain  +4.76
+ truth orig_lanczos: gap to the reference 0.77 grey levels; damage to none 50.95
+   gains under it: ds_nearest +32.42  ds_bilinear +33.74  ds_reference +39.40
+   best on the judging half: ds_reference; of the pair: ds_bilinear
+   nearest       picks ds_nearest   regret +7.02 [+5.86, +8.19]  pair: ds_nearest   +0.89   error of ds_nearest's gain  +7.01
+   bilinear      picks ds_bilinear  regret +6.13 [+5.04, +7.25]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +4.36
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +1.33
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +1.58
+   pil_nearest   picks ds_nearest   regret +7.02 [+5.86, +8.19]  pair: ds_nearest   +0.89   error of ds_nearest's gain  +6.92
+   bicubic_noaa  picks ds_nearest   regret +7.02 [+5.86, +8.19]  pair: ds_nearest   +0.89   error of ds_nearest's gain  +6.32
+ truth orig_jpeg: gap to the reference 3.23 grey levels; damage to none 52.46
+   gains under it: ds_nearest +34.96  ds_bilinear +36.61  ds_reference +38.55
+   best on the judging half: ds_reference; of the pair: ds_bilinear
+   nearest       picks ds_nearest   regret +3.71 [+2.50, +4.93]  pair: ds_nearest   +1.43   error of ds_nearest's gain  +4.47
+   bilinear      picks ds_bilinear  regret +2.28 [+1.15, +3.41]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  +1.82
+   antialias     picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  -1.21
+   area          picks ds_reference regret +0.00 [+0.00, +0.00]  pair: ds_bilinear  +0.00   error of ds_nearest's gain  -0.96
+   pil_nearest   picks ds_nearest   regret +3.71 [+2.50, +4.93]  pair: ds_nearest   +1.43   error of ds_nearest's gain  +4.37
+   bicubic_noaa  picks ds_nearest   regret +3.71 [+2.50, +4.93]  pair: ds_nearest   +1.43   error of ds_nearest's gain  +3.77
+
+MEAN OVER THE SETTINGS: regret among all three | among the pair | absolute error of the default arm's gain
+ rotate (3 settings)
+  truth reference
+    nearest        1.01 |  0.78 |  16.99
+    bilinear       0.23 |  0.00 |   0.88
+    bicubic        0.06 |  0.00 |   0.25
+    spline         0.05 |  0.00 |   0.16
+  truth orig_box
+    nearest        0.45 |  0.42 |  14.12
+    bilinear       0.03 |  0.00 |   2.00
+    bicubic        0.02 |  0.00 |   2.63
+    spline         0.00 |  0.00 |   2.72
+  truth orig_lanczos
+    nearest        0.71 |  0.57 |  14.00
+    bilinear       0.14 |  0.00 |   2.12
+    bicubic        0.08 |  0.00 |   2.75
+    spline         0.04 |  0.00 |   2.84
+ lowres (4 settings)
+  truth reference
+    nearest        3.42 |  0.87 |   3.51
+    bilinear       2.03 |  0.11 |   1.70
+    antialias      0.00 |  0.11 |   3.81
+    area           0.00 |  0.11 |   2.47
+    pil_nearest    3.32 |  0.77 |   3.33
+    bicubic_noaa   2.51 |  0.59 |   2.27
+  truth orig_box
+    nearest        1.88 |  0.59 |   3.27
+    bilinear       0.89 |  0.05 |   1.47
+    antialias      0.00 |  0.05 |   3.69
+    area           0.00 |  0.05 |   2.23
+    pil_nearest    1.77 |  0.49 |   3.09
+    bicubic_noaa   1.26 |  0.42 |   2.04
+  truth orig_lanczos
+    nearest        3.14 |  0.63 |   4.47
+    bilinear       1.99 |  0.02 |   2.66
+    antialias      0.00 |  0.02 |   4.77
+    area           0.00 |  0.02 |   3.43
+    pil_nearest    3.01 |  0.50 |   4.29
+    bicubic_noaa   2.21 |  0.24 |   2.70
+  truth orig_jpeg
+    nearest        1.25 |  0.40 |   2.77
+    bilinear       0.68 |  0.00 |   1.16
+    antialias      0.00 |  0.00 |   3.15
+    area           0.00 |  0.00 |   2.20
+    pil_nearest    1.24 |  0.39 |   2.65
+    bicubic_noaa   1.04 |  0.36 |   1.77

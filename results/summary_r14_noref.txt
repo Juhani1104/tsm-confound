@@ -1,0 +1,98 @@
+
+TEST (R14 registered run): 3333 images, 5 seeds; points
+ rotate 5: better under the reference on the judging half: ta_bilinear
+  ta_bilinear - ta_nearest, reference, judging half            +0.30  images [-0.25, +0.86]  seeds [-0.20, +0.80]  [ 0.54 -0.21  0.75  0.45 -0.03]
+  pick with nearest   -> ta_nearest  regret                    +0.30  images [-0.25, +0.86]  seeds [-0.20, +0.80]  [ 0.54 -0.21  0.75  0.45 -0.03]
+  pick with bilinear  -> ta_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with bicubic   -> ta_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with spline    -> ta_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+ rotate 15: better under the reference on the judging half: ta_bilinear
+  ta_bilinear - ta_nearest, reference, judging half            +0.59  images [+0.01, +1.19]  seeds [-0.14, +1.33]  [ 1.05  1.2  -0.03  0.78 -0.03]
+  pick with nearest   -> ta_nearest  regret                    +0.59  images [+0.01, +1.19]  seeds [-0.14, +1.33]  [ 1.05  1.2  -0.03  0.78 -0.03]
+  pick with bilinear  -> ta_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with bicubic   -> ta_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with spline    -> ta_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+ rotate 30: better under the reference on the judging half: ta_bilinear
+  ta_bilinear - ta_nearest, reference, judging half            +1.44  images [+0.80, +2.09]  seeds [+0.43, +2.45]  [0.45 2.28 0.84 2.22 1.41]
+  pick with nearest   -> ta_nearest  regret                    +1.44  images [+0.80, +2.09]  seeds [+0.43, +2.45]  [0.45 2.28 0.84 2.22 1.41]
+  pick with bilinear  -> ta_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with bicubic   -> ta_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with spline    -> ta_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+ lowres 0.75: better under the reference on the judging half: ds_nearest
+  ds_bilinear - ds_nearest, reference, judging half            -0.43  images [-1.12, +0.25]  seeds [-1.83, +0.97]  [ 0.06  0.54 -0.96 -2.16  0.36]
+  pick with nearest   -> ds_nearest  regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with bilinear  -> ds_bilinear regret                    +0.43  images [-0.25, +1.12]  seeds [-0.97, +1.83]  [-0.06 -0.54  0.96  2.16 -0.36]
+  pick with antialias -> ds_bilinear regret                    +0.43  images [-0.25, +1.12]  seeds [-0.97, +1.83]  [-0.06 -0.54  0.96  2.16 -0.36]
+  pick with area      -> ds_bilinear regret                    +0.43  images [-0.25, +1.12]  seeds [-0.97, +1.83]  [-0.06 -0.54  0.96  2.16 -0.36]
+ lowres 0.5: better under the reference on the judging half: ds_bilinear
+  ds_bilinear - ds_nearest, reference, judging half            +0.42  images [-0.25, +1.12]  seeds [-0.36, +1.20]  [ 0.78  0.6   0.18 -0.54  1.08]
+  pick with nearest   -> ds_nearest  regret                    +0.42  images [-0.25, +1.12]  seeds [-0.36, +1.20]  [ 0.78  0.6   0.18 -0.54  1.08]
+  pick with bilinear  -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with antialias -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with area      -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+ lowres 0.375: better under the reference on the judging half: ds_bilinear
+  ds_bilinear - ds_nearest, reference, judging half            +1.14  images [+0.36, +1.90]  seeds [-0.27, +2.56]  [2.76 0.66 0.42 0.   1.86]
+  pick with nearest   -> ds_nearest  regret                    +1.14  images [+0.36, +1.90]  seeds [-0.27, +2.56]  [2.76 0.66 0.42 0.   1.86]
+  pick with bilinear  -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with antialias -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with area      -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+ lowres 0.25: better under the reference on the judging half: ds_bilinear
+  ds_bilinear - ds_nearest, reference, judging half            +1.92  images [+0.98, +2.86]  seeds [+0.16, +3.68]  [3.72 2.28 0.48 0.48 2.64]
+  pick with nearest   -> ds_nearest  regret                    +1.92  images [+0.98, +2.86]  seeds [+0.16, +3.68]  [3.72 2.28 0.48 0.48 2.64]
+  pick with bilinear  -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with antialias -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with area      -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+ mean regret over the seven settings
+  nearest              +0.83
+  bilinear             +0.06
+  bicubic / antialias  +0.06
+  spline / area        +0.06
+
+VAL (R14 step 1): 3333 images, 2 seeds; points
+ rotate 5: better under the reference on the judging half: ta_nearest
+  ta_bilinear - ta_nearest, reference, judging half            -0.05  images [-0.98, +0.90]  [ 0.45 -0.54]
+  pick with nearest   -> ta_nearest  regret                    +0.00  images [+0.00, +0.00]  [0. 0.]
+  pick with bilinear  -> ta_bilinear regret                    +0.05  images [-0.90, +0.98]  [-0.45  0.54]
+  pick with bicubic   -> ta_bilinear regret                    +0.05  images [-0.90, +0.98]  [-0.45  0.54]
+  pick with spline    -> ta_bilinear regret                    +0.05  images [-0.90, +0.98]  [-0.45  0.54]
+ rotate 15: better under the reference on the judging half: ta_bilinear
+  ta_bilinear - ta_nearest, reference, judging half            +1.13  images [+0.17, +2.10]  [1.41 0.84]
+  pick with nearest   -> ta_nearest  regret                    +1.13  images [+0.17, +2.10]  [1.41 0.84]
+  pick with bilinear  -> ta_bilinear regret                    +0.00  images [+0.00, +0.00]  [0. 0.]
+  pick with bicubic   -> ta_bilinear regret                    +0.00  images [+0.00, +0.00]  [0. 0.]
+  pick with spline    -> ta_bilinear regret                    +0.00  images [+0.00, +0.00]  [0. 0.]
+ rotate 30: better under the reference on the judging half: ta_bilinear
+  ta_bilinear - ta_nearest, reference, judging half            +1.20  images [+0.14, +2.27]  [1.41 0.99]
+  pick with nearest   -> ta_nearest  regret                    +1.20  images [+0.14, +2.27]  [1.41 0.99]
+  pick with bilinear  -> ta_bilinear regret                    +0.00  images [+0.00, +0.00]  [0. 0.]
+  pick with bicubic   -> ta_bilinear regret                    +0.00  images [+0.00, +0.00]  [0. 0.]
+  pick with spline    -> ta_bilinear regret                    +0.00  images [+0.00, +0.00]  [0. 0.]
+ lowres 0.75: better under the reference on the judging half: ds_bilinear
+  ds_bilinear - ds_nearest, reference, judging half            +0.09  images [-1.11, +1.29]  [-0.84  1.02]
+  pick with nearest   -> ds_nearest  regret                    +0.09  images [-1.11, +1.29]  [-0.84  1.02]
+  pick with bilinear  -> ds_nearest  regret                    +0.09  images [-1.11, +1.29]  [-0.84  1.02]
+  pick with antialias -> ds_nearest  regret                    +0.09  images [-1.11, +1.29]  [-0.84  1.02]
+  pick with area      -> ds_nearest  regret                    +0.09  images [-1.11, +1.29]  [-0.84  1.02]
+ lowres 0.5: better under the reference on the judging half: ds_bilinear
+  ds_bilinear - ds_nearest, reference, judging half            +0.36  images [-0.90, +1.62]  [-0.42  1.14]
+  pick with nearest   -> ds_nearest  regret                    +0.36  images [-0.90, +1.62]  [-0.42  1.14]
+  pick with bilinear  -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  [0. 0.]
+  pick with antialias -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  [0. 0.]
+  pick with area      -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  [0. 0.]
+ lowres 0.375: better under the reference on the judging half: ds_bilinear
+  ds_bilinear - ds_nearest, reference, judging half            +0.81  images [-0.48, +2.10]  [0.9  0.72]
+  pick with nearest   -> ds_nearest  regret                    +0.81  images [-0.48, +2.10]  [0.9  0.72]
+  pick with bilinear  -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  [0. 0.]
+  pick with antialias -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  [0. 0.]
+  pick with area      -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  [0. 0.]
+ lowres 0.25: better under the reference on the judging half: ds_bilinear
+  ds_bilinear - ds_nearest, reference, judging half            +2.34  images [+0.90, +3.81]  [1.08 3.6 ]
+  pick with nearest   -> ds_nearest  regret                    +2.34  images [+0.90, +3.81]  [1.08 3.6 ]
+  pick with bilinear  -> ds_nearest  regret                    +2.34  images [+0.90, +3.81]  [1.08 3.6 ]
+  pick with antialias -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  [0. 0.]
+  pick with area      -> ds_bilinear regret                    +0.00  images [+0.00, +0.00]  [0. 0.]
+ mean regret over the seven settings
+  nearest              +0.85
+  bilinear             +0.35
+  bicubic / antialias  +0.02
+  spline / area        +0.02

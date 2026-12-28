@@ -1,0 +1,401 @@
+3333 test images, 5 seeds; points of accuracy
+
+E  rotation 15, default arm ta_nearest: error of the estimated gain
+  E1 gain with bicubic - gain with the reference               +0.40  images [+0.15, +0.65]  seeds [-0.06, +0.86]  [0.98 0.15 0.44 0.02 0.42]
+  E2 gain with nearest - gain with the reference              +22.41  images [+21.41, +23.42]  seeds [+19.41, +25.42]  [22.44 19.47 21.11 25.97 23.07]
+
+C  lower resolution 0.25: pick on the first half, reference accuracy on the second
+  picked with antialias: ds_reference; picked with nearest: ds_nearest
+  C  picked with antialias - picked with nearest               +7.83  images [+6.65, +9.00]  seeds [+6.72, +8.93]  [9.18 7.92 6.96 7.98 7.08]
+
+  C, the primary test: PASS
+  E, secondary only after step 1: E1 within (-1, +1) yes; E2 above +1 yes
+
+SECONDARY
+ rotate 5
+  damage none, nearest                                        +17.53  images [+16.51, +18.55]  seeds [+16.24, +18.82]  [17.73 16.25 18.57 16.67 18.44]
+  damage none, bilinear                                        +3.07  images [+2.63, +3.51]  seeds [+2.61, +3.53]  [2.96 2.9  3.56 2.61 3.32]
+  damage none, bicubic                                         +1.98  images [+1.59, +2.37]  seeds [+1.59, +2.37]  [1.76 2.03 2.24 1.58 2.31]
+  damage none, spline                                          +1.94  images [+1.55, +2.33]  seeds [+1.58, +2.29]  [1.8  1.92 2.09 1.56 2.31]
+  damage none, reference                                       +1.66  images [+1.27, +2.04]  seeds [+1.32, +1.99]  [1.5  1.73 1.64 1.35 2.07]
+  gain ta_nearest, tested with nearest                        +13.52  images [+12.66, +14.37]  seeds [+12.69, +14.35]  [14.06 12.63 13.94 12.98 14.01]
+  gain ta_nearest, tested with bilinear                        +1.36  images [+0.85, +1.88]  seeds [+0.64, +2.09]  [2.03 1.41 0.72 0.83 1.83]
+  gain ta_nearest, tested with bicubic                         +0.89  images [+0.39, +1.39]  seeds [+0.29, +1.49]  [1.28 0.92 0.47 0.35 1.44]
+  gain ta_nearest, tested with spline                          +0.83  images [+0.33, +1.33]  seeds [+0.12, +1.53]  [1.29 0.92 0.26 0.23 1.44]
+  gain ta_nearest, tested with reference                       +0.75  images [+0.27, +1.23]  seeds [-0.13, +1.63]  [1.2  0.83 0.02 0.08 1.64]
+  gain ta_bilinear, tested with nearest                        +5.70  images [+5.01, +6.40]  seeds [+4.10, +7.30]  [6.93 6.33 6.39 5.13 3.72]
+  gain ta_bilinear, tested with bilinear                       +1.79  images [+1.27, +2.30]  seeds [+1.29, +2.28]  [2.12 1.95 1.88 1.1  1.91]
+  gain ta_bilinear, tested with bicubic                        +1.36  images [+0.85, +1.87]  seeds [+0.87, +1.85]  [1.65 1.55 1.37 0.68 1.55]
+  gain ta_bilinear, tested with spline                         +1.26  images [+0.76, +1.77]  seeds [+0.71, +1.81]  [1.7  1.37 0.84 0.75 1.65]
+  gain ta_bilinear, tested with reference                      +1.16  images [+0.67, +1.66]  seeds [+0.63, +1.69]  [1.58 1.16 0.83 0.65 1.59]
+  gain ta_reference, tested with nearest                       +5.10  images [+4.46, +5.75]  seeds [+4.30, +5.90]  [4.22 4.86 5.99 5.25 5.21]
+  gain ta_reference, tested with bilinear                      +1.85  images [+1.34, +2.36]  seeds [+1.17, +2.54]  [1.65 1.79 2.36 1.07 2.4 ]
+  gain ta_reference, tested with bicubic                       +1.37  images [+0.88, +1.86]  seeds [+0.51, +2.23]  [1.04 1.59 1.64 0.38 2.21]
+  gain ta_reference, tested with spline                        +1.33  images [+0.85, +1.82]  seeds [+0.43, +2.24]  [1.01 1.56 1.68 0.26 2.16]
+  gain ta_reference, tested with reference                     +1.25  images [+0.79, +1.73]  seeds [+0.42, +2.09]  [0.9  1.26 1.44 0.44 2.24]
+  error of the estimate of ta_nearest's gain, nearest         +12.77  images [+11.93, +13.61]  seeds [+11.80, +13.74]  [12.86 11.81 13.92 12.9  12.38]
+  error of the estimate of ta_nearest's gain, bilinear         +0.61  images [+0.31, +0.92]  seeds [+0.30, +0.92]  [0.83 0.59 0.71 0.75 0.2 ]
+  error of the estimate of ta_nearest's gain, bicubic          +0.14  images [-0.06, +0.35]  seeds [-0.16, +0.44]  [ 0.08  0.09  0.45  0.27 -0.2 ]
+  error of the estimate of ta_nearest's gain, spline           +0.08  images [-0.12, +0.26]  seeds [-0.13, +0.28]  [ 0.09  0.09  0.24  0.15 -0.2 ]
+  pick with own       -> ta_reference regret vs best on half 2 (ta_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with nearest   -> ta_nearest   regret vs best on half 2 (ta_reference)   +0.45  images [-0.10, +1.00]  seeds [-0.74, +1.64]  [-0.78  0.03  1.77  0.3   0.93]
+  pick with bilinear  -> ta_bilinear  regret vs best on half 2 (ta_reference)   +0.15  images [-0.38, +0.67]  seeds [-1.04, +1.34]  [-1.32  0.24  1.02 -0.15  0.96]
+  pick with bicubic   -> ta_bilinear  regret vs best on half 2 (ta_reference)   +0.15  images [-0.38, +0.67]  seeds [-1.04, +1.34]  [-1.32  0.24  1.02 -0.15  0.96]
+  pick with spline    -> ta_bilinear  regret vs best on half 2 (ta_reference)   +0.15  images [-0.38, +0.67]  seeds [-1.04, +1.34]  [-1.32  0.24  1.02 -0.15  0.96]
+  pick with reference -> ta_reference regret vs best on half 2 (ta_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  picked with bicubic - picked with nearest                    +0.30  images [-0.25, +0.86]  seeds [-0.20, +0.80]  [ 0.54 -0.21  0.75  0.45 -0.03]
+  picked with bicubic - picked with own                        -0.15  images [-0.67, +0.38]  seeds [-1.34, +1.04]  [ 1.32 -0.24 -1.02  0.15 -0.96]
+  picked with spline - picked with nearest                     +0.30  images [-0.25, +0.86]  seeds [-0.20, +0.80]  [ 0.54 -0.21  0.75  0.45 -0.03]
+  picked with spline - picked with own                         -0.15  images [-0.67, +0.38]  seeds [-1.34, +1.04]  [ 1.32 -0.24 -1.02  0.15 -0.96]
+ rotate 15
+  damage none, nearest                                        +37.69  images [+36.50, +38.91]  seeds [+34.21, +41.17]  [38.48 33.45 36.89 41.06 38.57]
+  damage none, bilinear                                       +15.96  images [+15.08, +16.85]  seeds [+14.53, +17.38]  [16.94 15.35 17.33 15.62 14.55]
+  damage none, bicubic                                        +14.62  images [+13.77, +15.50]  seeds [+13.74, +15.50]  [15.68 13.91 14.93 14.51 14.09]
+  damage none, spline                                         +14.50  images [+13.66, +15.37]  seeds [+13.71, +15.30]  [15.18 13.89 15.11 14.49 13.85]
+  damage none, reference                                      +14.06  images [+13.21, +14.93]  seeds [+13.39, +14.74]  [14.72 13.44 14.48 14.06 13.62]
+  gain ta_nearest, tested with nearest                        +32.01  images [+30.89, +33.14]  seeds [+28.84, +35.18]  [32.73 28.2  30.98 34.92 33.21]
+  gain ta_nearest, tested with bilinear                       +10.62  images [+9.88, +11.37]  seeds [+9.28, +11.96]  [11.88  9.96 11.7   9.65  9.9 ]
+  gain ta_nearest, tested with bicubic                        +10.00  images [+9.28, +10.74]  seeds [+8.71, +11.29]  [11.27  8.88 10.31  8.97 10.56]
+  gain ta_nearest, tested with spline                          +9.86  images [+9.15, +10.60]  seeds [+8.87, +10.86]  [10.91  9.05 10.26  9.06 10.05]
+  gain ta_nearest, tested with reference                       +9.60  images [+8.88, +10.34]  seeds [+8.72, +10.48]  [10.29  8.73  9.87  8.96 10.14]
+  gain ta_bilinear, tested with nearest                       +23.51  images [+22.53, +24.50]  seeds [+19.11, +27.90]  [25.25 18.92 21.38 28.13 23.87]
+  gain ta_bilinear, tested with bilinear                      +11.51  images [+10.74, +12.29]  seeds [+10.17, +12.84]  [12.68 11.09 12.59 10.92 10.26]
+  gain ta_bilinear, tested with bicubic                       +10.63  images [+9.89, +11.40]  seeds [+9.68, +11.58]  [11.88  9.93 10.77 10.34 10.23]
+  gain ta_bilinear, tested with spline                        +10.64  images [+9.89, +11.41]  seeds [+9.84, +11.44]  [11.69 10.32 10.82 10.32 10.05]
+  gain ta_bilinear, tested with reference                     +10.35  images [+9.61, +11.11]  seeds [+9.52, +11.17]  [11.49  9.83 10.34 10.02 10.05]
+  gain ta_reference, tested with nearest                      +21.70  images [+20.75, +22.66]  seeds [+19.17, +24.23]  [21.95 19.01 20.76 24.56 22.22]
+  gain ta_reference, tested with bilinear                     +11.39  images [+10.64, +12.15]  seeds [+10.25, +12.53]  [12.12 10.59 12.62 10.85 10.76]
+  gain ta_reference, tested with bicubic                      +10.74  images [+10.01, +11.48]  seeds [+9.74, +11.73]  [11.63  9.6  11.18 10.26 11.01]
+  gain ta_reference, tested with spline                       +10.80  images [+10.07, +11.56]  seeds [+10.14, +11.46]  [11.18 10.07 11.42 10.53 10.83]
+  gain ta_reference, tested with reference                    +10.39  images [+9.65, +11.15]  seeds [+9.74, +11.04]  [10.82  9.86 10.85  9.8  10.65]
+  error of the estimate of ta_nearest's gain, nearest         +22.41  images [+21.41, +23.42]  seeds [+19.41, +25.42]  [22.44 19.47 21.11 25.97 23.07]
+  error of the estimate of ta_nearest's gain, bilinear         +1.02  images [+0.66, +1.37]  seeds [-0.00, +2.04]  [ 1.59  1.23  1.83  0.69 -0.24]
+  error of the estimate of ta_nearest's gain, bicubic          +0.40  images [+0.15, +0.65]  seeds [-0.06, +0.86]  [0.98 0.15 0.44 0.02 0.42]
+  error of the estimate of ta_nearest's gain, spline           +0.27  images [+0.07, +0.47]  seeds [-0.07, +0.60]  [ 0.62  0.32  0.39  0.11 -0.09]
+  pick with own       -> ta_reference regret vs best on half 2 (ta_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with nearest   -> ta_nearest   regret vs best on half 2 (ta_reference)   +0.61  images [-0.01, +1.23]  seeds [+0.25, +0.97]  [0.12 0.72 0.87 0.75 0.6 ]
+  pick with bilinear  -> ta_bilinear  regret vs best on half 2 (ta_reference)   +0.02  images [-0.55, +0.58]  seeds [-0.92, +0.96]  [-0.93 -0.48  0.9  -0.03  0.63]
+  pick with bicubic   -> ta_bilinear  regret vs best on half 2 (ta_reference)   +0.02  images [-0.55, +0.58]  seeds [-0.92, +0.96]  [-0.93 -0.48  0.9  -0.03  0.63]
+  pick with spline    -> ta_reference regret vs best on half 2 (ta_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with reference -> ta_reference regret vs best on half 2 (ta_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  picked with bicubic - picked with nearest                    +0.59  images [+0.01, +1.19]  seeds [-0.14, +1.33]  [ 1.05  1.2  -0.03  0.78 -0.03]
+  picked with bicubic - picked with own                        -0.02  images [-0.58, +0.55]  seeds [-0.96, +0.92]  [ 0.93  0.48 -0.9   0.03 -0.63]
+  picked with spline - picked with nearest                     +0.61  images [-0.01, +1.23]  seeds [+0.25, +0.97]  [0.12 0.72 0.87 0.75 0.6 ]
+  picked with spline - picked with own                         +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+ rotate 30
+  damage none, nearest                                        +57.11  images [+55.85, +58.36]  seeds [+55.20, +59.01]  [57.8  56.2  54.86 58.33 58.36]
+  damage none, bilinear                                       +43.63  images [+42.40, +44.85]  seeds [+40.54, +46.72]  [46.25 41.34 46.01 40.97 43.58]
+  damage none, bicubic                                        +41.83  images [+40.62, +43.04]  seeds [+39.55, +44.11]  [43.83 39.84 42.92 39.92 42.63]
+  damage none, spline                                         +41.85  images [+40.63, +43.06]  seeds [+39.45, +44.25]  [43.67 39.83 43.46 39.74 42.56]
+  damage none, reference                                      +41.47  images [+40.25, +42.68]  seeds [+39.37, +43.58]  [43.16 39.68 42.53 39.6  42.39]
+  gain ta_nearest, tested with nearest                        +46.83  images [+45.62, +48.04]  seeds [+44.99, +48.66]  [48.14 46.35 44.46 47.39 47.78]
+  gain ta_nearest, tested with bilinear                       +32.03  images [+30.95, +33.09]  seeds [+28.50, +35.57]  [35.36 29.79 34.17 28.61 32.22]
+  gain ta_nearest, tested with bicubic                        +31.24  images [+30.18, +32.30]  seeds [+28.33, +34.14]  [33.89 28.91 32.55 28.64 32.21]
+  gain ta_nearest, tested with spline                         +31.16  images [+30.11, +32.22]  seeds [+28.23, +34.09]  [33.54 29.06 32.93 28.28 32.01]
+  gain ta_nearest, tested with reference                      +31.03  images [+29.98, +32.09]  seeds [+28.29, +33.77]  [33.48 28.86 32.1  28.52 32.18]
+  gain ta_bilinear, tested with nearest                       +41.65  images [+40.49, +42.81]  seeds [+38.38, +44.93]  [43.49 41.81 37.11 43.44 42.41]
+  gain ta_bilinear, tested with bilinear                      +34.06  images [+32.95, +35.17]  seeds [+30.72, +37.39]  [37.32 31.5  36.35 31.59 33.51]
+  gain ta_bilinear, tested with bicubic                       +32.91  images [+31.81, +34.02]  seeds [+30.43, +35.39]  [35.46 30.96 34.11 30.87 33.14]
+  gain ta_bilinear, tested with spline                        +32.95  images [+31.86, +34.05]  seeds [+30.51, +35.38]  [35.24 31.07 34.43 30.86 33.14]
+  gain ta_bilinear, tested with reference                     +32.63  images [+31.54, +33.72]  seeds [+30.30, +34.97]  [34.85 31.01 33.71 30.38 33.23]
+  gain ta_reference, tested with nearest                      +39.65  images [+38.48, +40.82]  seeds [+37.50, +41.80]  [39.47 40.56 37.01 39.53 41.67]
+  gain ta_reference, tested with bilinear                     +33.89  images [+32.78, +34.99]  seeds [+30.43, +37.34]  [36.75 31.61 36.08 30.38 34.61]
+  gain ta_reference, tested with bicubic                      +33.01  images [+31.93, +34.11]  seeds [+30.47, +35.56]  [35.19 31.11 33.96 30.56 34.23]
+  gain ta_reference, tested with spline                       +33.05  images [+31.95, +34.15]  seeds [+30.44, +35.65]  [34.95 31.22 34.62 30.38 34.05]
+  gain ta_reference, tested with reference                    +33.08  images [+31.98, +34.17]  seeds [+30.62, +35.54]  [35.04 31.4  33.72 30.6  34.64]
+  error of the estimate of ta_nearest's gain, nearest         +15.80  images [+14.95, +16.64]  seeds [+12.66, +18.93]  [14.66 17.49 12.36 18.87 15.6 ]
+  error of the estimate of ta_nearest's gain, bilinear         +1.00  images [+0.59, +1.41]  seeds [-0.19, +2.19]  [1.88 0.93 2.07 0.09 0.05]
+  error of the estimate of ta_nearest's gain, bicubic          +0.21  images [-0.04, +0.46]  seeds [-0.04, +0.46]  [0.41 0.05 0.45 0.12 0.03]
+  error of the estimate of ta_nearest's gain, spline           +0.14  images [-0.10, +0.37]  seeds [-0.39, +0.66]  [ 0.06  0.2   0.83 -0.24 -0.17]
+  pick with own       -> ta_reference regret vs best on half 2 (ta_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with nearest   -> ta_nearest   regret vs best on half 2 (ta_reference)   +1.97  images [+1.31, +2.64]  seeds [+0.76, +3.18]  [0.78 3.03 1.41 1.71 2.91]
+  pick with bilinear  -> ta_bilinear  regret vs best on half 2 (ta_reference)   +0.53  images [-0.07, +1.12]  seeds [-0.37, +1.43]  [ 0.33  0.75  0.57 -0.51  1.5 ]
+  pick with bicubic   -> ta_reference regret vs best on half 2 (ta_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with spline    -> ta_reference regret vs best on half 2 (ta_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with reference -> ta_reference regret vs best on half 2 (ta_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  picked with bicubic - picked with nearest                    +1.97  images [+1.31, +2.64]  seeds [+0.76, +3.18]  [0.78 3.03 1.41 1.71 2.91]
+  picked with bicubic - picked with own                        +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  picked with spline - picked with nearest                     +1.97  images [+1.31, +2.64]  seeds [+0.76, +3.18]  [0.78 3.03 1.41 1.71 2.91]
+  picked with spline - picked with own                         +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+ lowres 0.75
+  damage none, nearest                                         +5.41  images [+4.81, +6.03]  seeds [+4.93, +5.90]  [5.16 5.37 6.09 5.28 5.16]
+  damage none, bilinear                                        +4.86  images [+4.30, +5.44]  seeds [+3.75, +5.97]  [4.71 4.77 6.27 4.77 3.78]
+  damage none, antialias                                       +6.92  images [+6.26, +7.60]  seeds [+5.73, +8.12]  [6.78 6.84 8.46 6.75 5.79]
+  damage none, area                                            +8.48  images [+7.76, +9.20]  seeds [+7.62, +9.34]  [8.28 9.   9.39 7.95 7.77]
+  damage none, reference                                       +2.51  images [+2.09, +2.93]  seeds [+1.92, +3.10]  [2.19 2.88 2.79 2.85 1.83]
+  gain ds_nearest, tested with nearest                         +3.45  images [+2.78, +4.13]  seeds [+2.60, +4.30]  [3.96 4.17 3.66 2.7  2.76]
+  gain ds_nearest, tested with bilinear                        +2.67  images [+2.03, +3.33]  seeds [+1.65, +3.69]  [2.64 3.27 3.54 2.46 1.44]
+  gain ds_nearest, tested with antialias                       +4.37  images [+3.70, +5.06]  seeds [+3.21, +5.54]  [4.5  5.19 5.25 3.93 3.  ]
+  gain ds_nearest, tested with area                            +5.83  images [+5.11, +6.56]  seeds [+4.60, +7.06]  [5.88 6.96 6.63 5.04 4.65]
+  gain ds_nearest, tested with reference                       +1.07  images [+0.50, +1.66]  seeds [+0.12, +2.03]  [0.78 1.98 0.93 1.65 0.03]
+  gain ds_bilinear, tested with nearest                        +3.18  images [+2.54, +3.82]  seeds [+2.34, +4.02]  [3.24 4.14 3.3  2.97 2.25]
+  gain ds_bilinear, tested with bilinear                       +2.96  images [+2.30, +3.63]  seeds [+1.87, +4.05]  [2.88 4.08 3.6  2.1  2.13]
+  gain ds_bilinear, tested with antialias                      +4.76  images [+4.06, +5.47]  seeds [+3.64, +5.88]  [4.74 5.82 5.49 3.93 3.81]
+  gain ds_bilinear, tested with area                           +6.01  images [+5.27, +6.74]  seeds [+4.74, +7.28]  [6.   7.62 6.06 4.86 5.49]
+  gain ds_bilinear, tested with reference                      +1.13  images [+0.54, +1.73]  seeds [+0.01, +2.24]  [1.08 2.67 0.39 0.84 0.66]
+  gain ds_reference, tested with nearest                       +3.07  images [+2.44, +3.68]  seeds [+2.27, +3.86]  [3.51 3.3  3.75 2.37 2.4 ]
+  gain ds_reference, tested with bilinear                      +3.76  images [+3.12, +4.42]  seeds [+2.56, +4.96]  [4.17 4.05 4.86 3.45 2.28]
+  gain ds_reference, tested with antialias                     +5.61  images [+4.92, +6.31]  seeds [+4.27, +6.95]  [6.09 5.76 6.93 5.25 4.02]
+  gain ds_reference, tested with area                          +6.26  images [+5.56, +6.97]  seeds [+4.96, +7.56]  [7.17 6.99 6.87 5.34 4.92]
+  gain ds_reference, tested with reference                     +1.72  images [+1.13, +2.30]  seeds [+0.91, +2.53]  [1.92 2.49 1.8  1.68 0.69]
+  error of the estimate of ds_nearest's gain, nearest          +2.38  images [+1.84, +2.92]  seeds [+1.36, +3.39]  [3.18 2.19 2.73 1.05 2.73]
+  error of the estimate of ds_nearest's gain, bilinear         +1.60  images [+1.22, +1.99]  seeds [+0.75, +2.44]  [1.86 1.29 2.61 0.81 1.41]
+  error of the estimate of ds_nearest's gain, antialias        +3.30  images [+2.81, +3.80]  seeds [+2.34, +4.26]  [3.72 3.21 4.32 2.28 2.97]
+  error of the estimate of ds_nearest's gain, area             +4.76  images [+4.18, +5.35]  seeds [+3.69, +5.82]  [5.1  4.98 5.7  3.39 4.62]
+  pick with own       -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with nearest   -> ds_nearest   regret vs best on half 2 (ds_reference)   +0.68  images [-0.05, +1.43]  seeds [-0.21, +1.58]  [ 1.62  0.96  0.66 -0.36  0.54]
+  pick with bilinear  -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with antialias -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with area      -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with reference -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  picked with antialias - picked with nearest                  +0.68  images [-0.05, +1.43]  seeds [-0.21, +1.58]  [ 1.62  0.96  0.66 -0.36  0.54]
+  picked with antialias - picked with own                      +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  picked with area - picked with nearest                       +0.68  images [-0.05, +1.43]  seeds [-0.21, +1.58]  [ 1.62  0.96  0.66 -0.36  0.54]
+  picked with area - picked with own                           +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+ lowres 0.5
+  damage none, nearest                                        +12.78  images [+11.88, +13.68]  seeds [+11.32, +14.23]  [12.36 13.08 14.19 13.2  11.04]
+  damage none, bilinear                                       +13.59  images [+12.66, +14.50]  seeds [+11.93, +15.24]  [13.17 13.83 15.66 13.23 12.03]
+  damage none, antialias                                      +21.88  images [+20.79, +22.98]  seeds [+19.41, +24.34]  [21.03 22.59 24.96 20.97 19.83]
+  damage none, area                                           +13.59  images [+12.66, +14.50]  seeds [+11.93, +15.24]  [13.17 13.83 15.66 13.23 12.03]
+  damage none, reference                                      +13.00  images [+12.10, +13.89]  seeds [+11.31, +14.70]  [12.63 13.14 14.94 13.17 11.13]
+  gain ds_nearest, tested with nearest                         +9.68  images [+8.80, +10.56]  seeds [+8.01, +11.35]  [ 9.48 11.19 10.44  9.69  7.59]
+  gain ds_nearest, tested with bilinear                        +9.68  images [+8.83, +10.53]  seeds [+7.85, +11.51]  [ 9.42 11.01 11.34  8.73  7.89]
+  gain ds_nearest, tested with antialias                      +15.55  images [+14.55, +16.53]  seeds [+12.28, +18.83]  [14.19 17.76 18.93 14.07 12.81]
+  gain ds_nearest, tested with area                            +9.68  images [+8.83, +10.53]  seeds [+7.85, +11.51]  [ 9.42 11.01 11.34  8.73  7.89]
+  gain ds_nearest, tested with reference                       +9.19  images [+8.35, +10.04]  seeds [+7.36, +11.02]  [ 8.79 10.38 10.8   8.91  7.08]
+  gain ds_bilinear, tested with nearest                        +9.57  images [+8.71, +10.42]  seeds [+8.08, +11.06]  [ 9.87 10.53 10.26  9.69  7.5 ]
+  gain ds_bilinear, tested with bilinear                      +10.34  images [+9.48, +11.20]  seeds [+8.81, +11.87]  [ 9.87 11.55 11.76  9.36  9.15]
+  gain ds_bilinear, tested with antialias                     +17.11  images [+16.10, +18.10]  seeds [+14.64, +19.58]  [16.17 18.63 19.8  15.42 15.51]
+  gain ds_bilinear, tested with area                          +10.34  images [+9.48, +11.20]  seeds [+8.81, +11.87]  [ 9.87 11.55 11.76  9.36  9.15]
+  gain ds_bilinear, tested with reference                      +9.87  images [+9.02, +10.73]  seeds [+8.36, +11.39]  [ 9.78 10.89 11.01  9.69  7.98]
+  gain ds_reference, tested with nearest                       +8.81  images [+8.00, +9.61]  seeds [+7.10, +10.52]  [ 8.46  9.45 10.05  9.51  6.57]
+  gain ds_reference, tested with bilinear                     +11.25  images [+10.40, +12.10]  seeds [+9.65, +12.85]  [11.25 11.64 13.02 10.89  9.45]
+  gain ds_reference, tested with antialias                    +18.66  images [+17.65, +19.66]  seeds [+16.57, +20.75]  [18.12 19.44 21.18 17.67 16.89]
+  gain ds_reference, tested with area                         +11.25  images [+10.40, +12.10]  seeds [+9.65, +12.85]  [11.25 11.64 13.02 10.89  9.45]
+  gain ds_reference, tested with reference                    +10.96  images [+10.12, +11.81]  seeds [+9.48, +12.45]  [10.86 11.25 12.27 11.4   9.03]
+  error of the estimate of ds_nearest's gain, nearest          +0.49  images [-0.17, +1.15]  seeds [-0.12, +1.09]  [ 0.69  0.81 -0.36  0.78  0.51]
+  error of the estimate of ds_nearest's gain, bilinear         +0.49  images [+0.15, +0.82]  seeds [+0.01, +0.96]  [ 0.63  0.63  0.54 -0.18  0.81]
+  error of the estimate of ds_nearest's gain, antialias        +6.36  images [+5.72, +7.01]  seeds [+4.73, +8.00]  [5.4  7.38 8.13 5.16 5.73]
+  error of the estimate of ds_nearest's gain, area             +0.49  images [+0.15, +0.82]  seeds [+0.01, +0.96]  [ 0.63  0.63  0.54 -0.18  0.81]
+  pick with own       -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with nearest   -> ds_nearest   regret vs best on half 2 (ds_reference)   +1.82  images [+1.02, +2.65]  seeds [+1.24, +2.41]  [2.1  1.44 1.26 1.92 2.4 ]
+  pick with bilinear  -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with antialias -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with area      -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with reference -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  picked with antialias - picked with nearest                  +1.82  images [+1.02, +2.65]  seeds [+1.24, +2.41]  [2.1  1.44 1.26 1.92 2.4 ]
+  picked with antialias - picked with own                      +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  picked with area - picked with nearest                       +1.82  images [+1.02, +2.65]  seeds [+1.24, +2.41]  [2.1  1.44 1.26 1.92 2.4 ]
+  picked with area - picked with own                           +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+ lowres 0.375
+  damage none, nearest                                        +29.23  images [+28.00, +30.45]  seeds [+26.06, +32.41]  [26.01 30.48 32.82 28.41 28.44]
+  damage none, bilinear                                       +24.50  images [+23.34, +25.64]  seeds [+21.30, +27.70]  [22.29 25.11 28.65 23.88 22.56]
+  damage none, antialias                                      +32.85  images [+31.61, +34.10]  seeds [+29.34, +36.37]  [31.68 33.72 37.11 32.28 29.46]
+  damage none, area                                           +30.37  images [+29.16, +31.57]  seeds [+27.10, +33.64]  [28.47 30.81 34.68 29.73 28.14]
+  damage none, reference                                      +25.15  images [+23.98, +26.31]  seeds [+22.22, +28.08]  [23.16 25.41 28.98 24.9  23.28]
+  gain ds_nearest, tested with nearest                        +22.98  images [+21.82, +24.10]  seeds [+19.73, +26.23]  [19.71 25.47 25.86 21.99 21.87]
+  gain ds_nearest, tested with bilinear                       +19.18  images [+18.10, +20.24]  seeds [+15.98, +22.38]  [17.1  20.64 22.86 18.6  16.68]
+  gain ds_nearest, tested with antialias                      +23.07  images [+21.96, +24.19]  seeds [+19.59, +26.56]  [21.27 25.17 26.76 22.14 20.01]
+  gain ds_nearest, tested with area                           +21.85  images [+20.74, +22.95]  seeds [+18.28, +25.42]  [19.56 23.31 26.16 20.85 19.38]
+  gain ds_nearest, tested with reference                      +18.03  images [+16.99, +19.08]  seeds [+14.95, +21.11]  [15.78 19.44 21.57 17.52 15.84]
+  gain ds_bilinear, tested with nearest                       +22.57  images [+21.44, +23.66]  seeds [+19.92, +25.22]  [20.1  24.12 25.35 21.33 21.93]
+  gain ds_bilinear, tested with bilinear                      +19.21  images [+18.15, +20.26]  seeds [+16.11, +22.32]  [17.04 20.79 22.77 18.36 17.1 ]
+  gain ds_bilinear, tested with antialias                     +24.45  images [+23.34, +25.56]  seeds [+21.33, +27.56]  [23.52 26.28 27.75 23.1  21.57]
+  gain ds_bilinear, tested with area                          +23.09  images [+21.97, +24.18]  seeds [+19.85, +26.33]  [21.   24.66 26.94 21.36 21.48]
+  gain ds_bilinear, tested with reference                     +19.00  images [+17.95, +20.06]  seeds [+16.49, +21.52]  [17.49 20.04 22.05 18.18 17.25]
+  gain ds_reference, tested with nearest                      +17.73  images [+16.75, +18.72]  seeds [+14.76, +20.71]  [15.27 19.77 20.73 15.99 16.89]
+  gain ds_reference, tested with bilinear                     +17.04  images [+16.05, +18.02]  seeds [+13.81, +20.28]  [15.15 18.27 20.94 16.32 14.52]
+  gain ds_reference, tested with antialias                    +27.50  images [+26.35, +28.65]  seeds [+24.09, +30.91]  [26.43 29.01 31.29 26.67 24.09]
+  gain ds_reference, tested with area                         +24.98  images [+23.87, +26.10]  seeds [+21.71, +28.25]  [23.04 25.59 29.25 24.24 22.77]
+  gain ds_reference, tested with reference                    +21.04  images [+19.96, +22.09]  seeds [+18.19, +23.89]  [19.53 21.54 24.72 20.52 18.87]
+  error of the estimate of ds_nearest's gain, nearest          +4.95  images [+3.99, +5.91]  seeds [+3.70, +6.20]  [3.93 6.03 4.29 4.47 6.03]
+  error of the estimate of ds_nearest's gain, bilinear         +1.15  images [+0.43, +1.85]  seeds [+0.90, +1.39]  [1.32 1.2  1.29 1.08 0.84]
+  error of the estimate of ds_nearest's gain, antialias        +5.04  images [+4.43, +5.65]  seeds [+4.25, +5.83]  [5.49 5.73 5.19 4.62 4.17]
+  error of the estimate of ds_nearest's gain, area             +3.82  images [+3.29, +4.36]  seeds [+3.23, +4.42]  [3.78 3.87 4.59 3.33 3.54]
+  pick with own       -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with nearest   -> ds_nearest   regret vs best on half 2 (ds_reference)   +3.35  images [+2.42, +4.29]  seeds [+2.37, +4.32]  [4.56 2.52 3.6  3.18 2.88]
+  pick with bilinear  -> ds_bilinear  regret vs best on half 2 (ds_reference)   +2.21  images [+1.39, +3.05]  seeds [+1.03, +3.39]  [1.8  1.86 3.18 3.18 1.02]
+  pick with antialias -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with area      -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with reference -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  picked with antialias - picked with nearest                  +3.35  images [+2.42, +4.29]  seeds [+2.37, +4.32]  [4.56 2.52 3.6  3.18 2.88]
+  picked with antialias - picked with own                      +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  picked with area - picked with nearest                       +3.35  images [+2.42, +4.29]  seeds [+2.37, +4.32]  [4.56 2.52 3.6  3.18 2.88]
+  picked with area - picked with own                           +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+ lowres 0.25
+  damage none, nearest                                        +55.03  images [+53.71, +56.35]  seeds [+51.32, +58.73]  [51.76 54.61 59.74 55.51 53.53]
+  damage none, bilinear                                       +50.87  images [+49.54, +52.19]  seeds [+46.51, +55.23]  [47.04 50.47 56.2  52.   48.66]
+  damage none, antialias                                      +58.25  images [+56.96, +59.52]  seeds [+54.65, +61.85]  [56.17 59.35 62.41 58.36 54.97]
+  damage none, area                                           +50.75  images [+49.43, +52.04]  seeds [+46.97, +54.54]  [48.3  51.94 55.   51.19 47.34]
+  damage none, reference                                      +52.36  images [+51.05, +53.65]  seeds [+48.82, +55.89]  [50.35 52.84 56.47 53.05 49.08]
+  gain ds_nearest, tested with nearest                        +39.43  images [+38.13, +40.72]  seeds [+36.12, +42.74]  [36.72 39.87 43.2  40.32 37.02]
+  gain ds_nearest, tested with bilinear                       +36.78  images [+35.50, +38.03]  seeds [+32.62, +40.93]  [33.09 36.66 41.91 37.5  34.71]
+  gain ds_nearest, tested with antialias                      +33.75  images [+32.50, +34.98]  seeds [+30.10, +37.40]  [31.32 35.82 37.74 32.85 30.99]
+  gain ds_nearest, tested with area                           +34.00  images [+32.75, +35.23]  seeds [+29.97, +38.03]  [30.99 36.06 38.28 33.9  30.75]
+  gain ds_nearest, tested with reference                      +33.19  images [+31.95, +34.42]  seeds [+29.57, +36.81]  [30.45 34.47 37.38 33.15 30.48]
+  gain ds_bilinear, tested with nearest                       +38.70  images [+37.45, +39.96]  seeds [+35.00, +42.41]  [35.4  38.67 43.53 38.34 37.56]
+  gain ds_bilinear, tested with bilinear                      +36.84  images [+35.58, +38.06]  seeds [+32.97, +40.72]  [33.57 36.93 41.61 37.5  34.59]
+  gain ds_bilinear, tested with antialias                     +36.47  images [+35.22, +37.72]  seeds [+34.27, +38.66]  [35.31 37.32 39.18 35.46 35.04]
+  gain ds_bilinear, tested with area                          +35.67  images [+34.44, +36.90]  seeds [+32.70, +38.63]  [33.81 37.44 38.88 34.77 33.42]
+  gain ds_bilinear, tested with reference                     +35.21  images [+33.96, +36.45]  seeds [+32.56, +37.86]  [33.54 35.76 38.61 34.74 33.39]
+  gain ds_reference, tested with nearest                      +26.40  images [+25.29, +27.52]  seeds [+21.38, +31.43]  [20.97 28.05 32.01 25.71 25.26]
+  gain ds_reference, tested with bilinear                     +31.48  images [+30.27, +32.67]  seeds [+27.10, +35.85]  [27.63 32.04 36.9  31.59 29.22]
+  gain ds_reference, tested with antialias                    +44.15  images [+42.88, +45.42]  seeds [+40.45, +47.86]  [41.64 45.45 48.45 44.07 41.13]
+  gain ds_reference, tested with area                         +39.18  images [+37.94, +40.43]  seeds [+35.46, +42.90]  [37.17 40.26 43.38 39.51 35.58]
+  gain ds_reference, tested with reference                    +40.85  images [+39.59, +42.12]  seeds [+37.55, +44.16]  [39.15 41.52 44.64 41.31 37.62]
+  error of the estimate of ds_nearest's gain, nearest          +6.24  images [+5.10, +7.37]  seeds [+5.40, +7.08]  [6.27 5.4  5.82 7.17 6.54]
+  error of the estimate of ds_nearest's gain, bilinear         +3.59  images [+2.66, +4.52]  seeds [+2.24, +4.94]  [2.64 2.19 4.53 4.35 4.23]
+  error of the estimate of ds_nearest's gain, antialias        +0.56  images [-0.07, +1.17]  seeds [-0.20, +1.32]  [ 0.87  1.35  0.36 -0.3   0.51]
+  error of the estimate of ds_nearest's gain, area             +0.81  images [+0.28, +1.34]  seeds [+0.19, +1.43]  [0.54 1.59 0.9  0.75 0.27]
+  pick with own       -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with nearest   -> ds_nearest   regret vs best on half 2 (ds_reference)   +7.83  images [+6.65, +9.00]  seeds [+6.72, +8.93]  [9.18 7.92 6.96 7.98 7.08]
+  pick with bilinear  -> ds_bilinear  regret vs best on half 2 (ds_reference)   +5.91  images [+4.83, +7.01]  seeds [+4.48, +7.33]  [5.46 5.64 6.48 7.5  4.44]
+  pick with antialias -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with area      -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  pick with reference -> ds_reference regret vs best on half 2 (ds_reference)   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  picked with antialias - picked with nearest                  +7.83  images [+6.65, +9.00]  seeds [+6.72, +8.93]  [9.18 7.92 6.96 7.98 7.08]
+  picked with antialias - picked with own                      +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+  picked with area - picked with nearest                       +7.83  images [+6.65, +9.00]  seeds [+6.72, +8.93]  [9.18 7.92 6.96 7.98 7.08]
+  picked with area - picked with own                           +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  [0. 0. 0. 0. 0.]
+ accuracy without a change
+  none                                                        +83.46  images [+82.39, +84.53]  seeds [+83.11, +83.82]  [83.17 83.17 83.74 83.74 83.5 ]
+  ta_nearest                                                  +83.66  images [+82.57, +84.72]  seeds [+83.10, +84.22]  [83.86 83.5  82.96 84.1  83.89]
+  ta_bilinear                                                 +83.89  images [+82.81, +84.94]  seeds [+83.54, +84.23]  [84.1  83.65 83.53 84.07 84.1 ]
+  ta_reference                                                +83.91  images [+82.83, +84.96]  seeds [+83.46, +84.35]  [83.41 84.22 84.16 84.1  83.65]
+  ds_nearest                                                  +82.84  images [+81.75, +83.94]  seeds [+82.51, +83.17]  [82.9  83.08 82.96 82.9  82.39]
+  ds_bilinear                                                 +82.61  images [+81.51, +83.70]  seeds [+81.92, +83.30]  [82.48 83.32 82.03 82.18 83.05]
+  ds_reference                                                +83.09  images [+81.99, +84.16]  seeds [+82.70, +83.48]  [83.53 83.08 82.93 83.23 82.69]
+
+TOOLCHECK rotate 15, yardstick the first held-out implementation
+Gain over the model without augmentation, points of accuracy [95% intervals]
+ ta_nearest (trained with nearest)
+   tested with nearest       +32.01 [+30.88, +33.13] seeds [+28.84, +35.18]  <- its training tool
+   tested with bilinear      +10.62 [+9.89, +11.36] seeds [+9.28, +11.96]
+   tested with bicubic       +10.00 [+9.27, +10.73] seeds [+8.71, +11.29]
+   tested with spline         +9.86 [+9.13, +10.59] seeds [+8.87, +10.86]
+   tested with reference      +9.60 [+8.87, +10.34] seeds [+8.72, +10.48]
+ ta_bilinear (trained with bilinear)
+   tested with nearest       +23.51 [+22.53, +24.48] seeds [+19.11, +27.90]
+   tested with bilinear      +11.51 [+10.75, +12.28] seeds [+10.17, +12.84]  <- its training tool
+   tested with bicubic       +10.63 [+9.88, +11.40] seeds [+9.68, +11.58]
+   tested with spline        +10.64 [+9.89, +11.41] seeds [+9.84, +11.44]
+   tested with reference     +10.35 [+9.59, +11.11] seeds [+9.52, +11.17]
+ ta_reference (trained with reference)
+   tested with nearest       +21.70 [+20.75, +22.65] seeds [+19.17, +24.23]
+   tested with bilinear      +11.39 [+10.63, +12.15] seeds [+10.25, +12.53]
+   tested with bicubic       +10.74 [+10.01, +11.47] seeds [+9.74, +11.73]
+   tested with spline        +10.80 [+10.05, +11.55] seeds [+10.14, +11.46]
+   tested with reference     +10.39 [+9.66, +11.14] seeds [+9.74, +11.04]  <- its training tool
+
+Part of the gain specific to the training tool (gain with it minus gain with bicubic)
+   ta_nearest    +22.01 [+21.01, +23.01] seeds [+18.89, +25.13]  -> specific to the tool; with bicubic: more robust
+   ta_bilinear    +0.88 [+0.55, +1.20] seeds [+0.05, +1.70]  -> specific to the tool; with bicubic: more robust
+   ta_reference   -0.34 [-0.61, -0.08] seeds [-0.82, +0.14]  -> not shown to be specific; with bicubic: more robust
+
+Choice of model, by accuracy under the change (yardstick: bicubic)
+   tested with nearest      ta_nearest > ta_bilinear > ta_reference > none   picks ta_nearest, which is worse with bicubic by +0.74 [+0.32, +1.15] seeds [+0.28, +1.20]
+   tested with bilinear     ta_bilinear > ta_reference > ta_nearest > none   picks ta_bilinear, which is worse with bicubic by +0.11 [-0.28, +0.49] seeds [-0.48, +0.69]
+   tested with bicubic      ta_reference > ta_bilinear > ta_nearest > none
+   tested with spline       ta_reference > ta_bilinear > ta_nearest > none
+   tested with reference    ta_reference > ta_bilinear > ta_nearest > none
+   each with its own tool   ta_reference > ta_bilinear > ta_nearest > none
+
+TOOLCHECK rotate 15, yardstick reference
+Gain over the model without augmentation, points of accuracy [95% intervals]
+ ta_nearest (trained with nearest)
+   tested with nearest       +32.01 [+30.88, +33.13] seeds [+28.84, +35.18]  <- its training tool
+   tested with bilinear      +10.62 [+9.89, +11.36] seeds [+9.28, +11.96]
+   tested with bicubic       +10.00 [+9.27, +10.73] seeds [+8.71, +11.29]
+   tested with spline         +9.86 [+9.13, +10.59] seeds [+8.87, +10.86]
+   tested with reference      +9.60 [+8.87, +10.34] seeds [+8.72, +10.48]
+ ta_bilinear (trained with bilinear)
+   tested with nearest       +23.51 [+22.53, +24.48] seeds [+19.11, +27.90]
+   tested with bilinear      +11.51 [+10.75, +12.28] seeds [+10.17, +12.84]  <- its training tool
+   tested with bicubic       +10.63 [+9.88, +11.40] seeds [+9.68, +11.58]
+   tested with spline        +10.64 [+9.89, +11.41] seeds [+9.84, +11.44]
+   tested with reference     +10.35 [+9.59, +11.11] seeds [+9.52, +11.17]
+ ta_reference (trained with reference)
+   tested with nearest       +21.70 [+20.75, +22.65] seeds [+19.17, +24.23]
+   tested with bilinear      +11.39 [+10.63, +12.15] seeds [+10.25, +12.53]
+   tested with bicubic       +10.74 [+10.01, +11.47] seeds [+9.74, +11.73]
+   tested with spline        +10.80 [+10.05, +11.55] seeds [+10.14, +11.46]
+   tested with reference     +10.39 [+9.66, +11.14] seeds [+9.74, +11.04]  <- its training tool
+
+Part of the gain specific to the training tool (gain with it minus gain with reference)
+   ta_nearest    +22.41 [+21.38, +23.44] seeds [+19.41, +25.42]  -> specific to the tool; with reference: more robust
+   ta_bilinear    +1.16 [+0.80, +1.52] seeds [+0.25, +2.08]  -> specific to the tool; with reference: more robust
+
+Choice of model, by accuracy under the change (yardstick: reference)
+   tested with nearest      ta_nearest > ta_bilinear > ta_reference > none   picks ta_nearest, which is worse with reference by +0.80 [+0.37, +1.21] seeds [+0.46, +1.13]
+   tested with bilinear     ta_bilinear > ta_reference > ta_nearest > none   picks ta_bilinear, which is worse with reference by +0.05 [-0.35, +0.44] seeds [-0.61, +0.70]
+   tested with bicubic      ta_reference > ta_bilinear > ta_nearest > none
+   tested with spline       ta_reference > ta_bilinear > ta_nearest > none
+   tested with reference    ta_reference > ta_bilinear > ta_nearest > none
+   each with its own tool   ta_reference > ta_bilinear > ta_nearest > none
+
+TOOLCHECK lowres 0.25, yardstick the first held-out implementation
+Gain over the model without augmentation, points of accuracy [95% intervals]
+ ds_nearest (trained with nearest)
+   tested with nearest       +39.43 [+38.15, +40.71] seeds [+36.12, +42.74]  <- its training tool
+   tested with bilinear      +36.78 [+35.51, +38.06] seeds [+32.62, +40.93]
+   tested with antialias     +33.75 [+32.51, +35.00] seeds [+30.10, +37.40]
+   tested with area          +34.00 [+32.75, +35.28] seeds [+29.97, +38.03]
+   tested with reference     +33.19 [+31.95, +34.46] seeds [+29.57, +36.81]
+ ds_bilinear (trained with bilinear)
+   tested with nearest       +38.70 [+37.46, +39.97] seeds [+35.00, +42.41]
+   tested with bilinear      +36.84 [+35.60, +38.09] seeds [+32.97, +40.72]  <- its training tool
+   tested with antialias     +36.47 [+35.19, +37.74] seeds [+34.27, +38.66]
+   tested with area          +35.67 [+34.42, +36.91] seeds [+32.70, +38.63]
+   tested with reference     +35.21 [+33.95, +36.47] seeds [+32.56, +37.86]
+ ds_reference (trained with reference)
+   tested with nearest       +26.40 [+25.29, +27.54] seeds [+21.38, +31.43]
+   tested with bilinear      +31.48 [+30.29, +32.70] seeds [+27.10, +35.85]
+   tested with antialias     +44.15 [+42.89, +45.42] seeds [+40.45, +47.86]
+   tested with area          +39.18 [+37.94, +40.44] seeds [+35.46, +42.90]
+   tested with reference     +40.85 [+39.59, +42.12] seeds [+37.55, +44.16]  <- its training tool
+
+Part of the gain specific to the training tool (gain with it minus gain with antialias)
+   ds_nearest     +5.68 [+4.52, +6.85] seeds [+4.15, +7.22]  -> specific to the tool; with antialias: more robust
+   ds_bilinear    +0.38 [-0.65, +1.42] seeds [-1.84, +2.59]  -> not shown to be specific; with antialias: more robust
+   ds_reference   -3.30 [-3.89, -2.72] seeds [-4.10, -2.50]  -> not shown to be specific; with antialias: more robust
+
+Choice of model, by accuracy under the change (yardstick: antialias)
+   tested with nearest      ds_nearest > ds_bilinear > ds_reference > none   picks ds_nearest, which is worse with antialias by +10.41 [+9.55, +11.28] seeds [+9.66, +11.15]
+   tested with bilinear     ds_bilinear > ds_nearest > ds_reference > none   picks ds_bilinear, which is worse with antialias by +7.69 [+6.89, +8.50] seeds [+5.94, +9.44]
+   tested with antialias    ds_reference > ds_bilinear > ds_nearest > none
+   tested with area         ds_reference > ds_bilinear > ds_nearest > none
+   tested with reference    ds_reference > ds_bilinear > ds_nearest > none
+   each with its own tool   ds_reference > ds_bilinear > ds_nearest > none
+
+TOOLCHECK lowres 0.25, yardstick reference
+Gain over the model without augmentation, points of accuracy [95% intervals]
+ ds_nearest (trained with nearest)
+   tested with nearest       +39.43 [+38.15, +40.71] seeds [+36.12, +42.74]  <- its training tool
+   tested with bilinear      +36.78 [+35.51, +38.06] seeds [+32.62, +40.93]
+   tested with antialias     +33.75 [+32.51, +35.00] seeds [+30.10, +37.40]
+   tested with area          +34.00 [+32.75, +35.28] seeds [+29.97, +38.03]
+   tested with reference     +33.19 [+31.95, +34.46] seeds [+29.57, +36.81]
+ ds_bilinear (trained with bilinear)
+   tested with nearest       +38.70 [+37.46, +39.97] seeds [+35.00, +42.41]
+   tested with bilinear      +36.84 [+35.60, +38.09] seeds [+32.97, +40.72]  <- its training tool
+   tested with antialias     +36.47 [+35.19, +37.74] seeds [+34.27, +38.66]
+   tested with area          +35.67 [+34.42, +36.91] seeds [+32.70, +38.63]
+   tested with reference     +35.21 [+33.95, +36.47] seeds [+32.56, +37.86]
+ ds_reference (trained with reference)
+   tested with nearest       +26.40 [+25.29, +27.54] seeds [+21.38, +31.43]
+   tested with bilinear      +31.48 [+30.29, +32.70] seeds [+27.10, +35.85]
+   tested with antialias     +44.15 [+42.89, +45.42] seeds [+40.45, +47.86]
+   tested with area          +39.18 [+37.94, +40.44] seeds [+35.46, +42.90]
+   tested with reference     +40.85 [+39.59, +42.12] seeds [+37.55, +44.16]  <- its training tool
+
+Part of the gain specific to the training tool (gain with it minus gain with reference)
+   ds_nearest     +6.24 [+5.11, +7.40] seeds [+5.40, +7.08]  -> specific to the tool; with reference: more robust
+   ds_bilinear    +1.63 [+0.71, +2.58] seeds [+0.10, +3.17]  -> specific to the tool; with reference: more robust
+
+Choice of model, by accuracy under the change (yardstick: reference)
+   tested with nearest      ds_nearest > ds_bilinear > ds_reference > none   picks ds_nearest, which is worse with reference by +7.66 [+6.85, +8.50] seeds [+6.76, +8.57]
+   tested with bilinear     ds_bilinear > ds_nearest > ds_reference > none   picks ds_bilinear, which is worse with reference by +5.64 [+4.90, +6.39] seeds [+4.56, +6.72]
+   tested with antialias    ds_reference > ds_bilinear > ds_nearest > none
+   tested with area         ds_reference > ds_bilinear > ds_nearest > none
+   tested with reference    ds_reference > ds_bilinear > ds_nearest > none
+   each with its own tool   ds_reference > ds_bilinear > ds_nearest > none

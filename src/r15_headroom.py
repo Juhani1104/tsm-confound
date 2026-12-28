@@ -68,6 +68,10 @@ each at one-sided 2.5% (95% intervals, over images and over seeds), together at 
 Decision, fixed before measuring: C, and separately A, becomes a primary test of experiment 30
 if, on val, its two picks differ and its value is at least 1 point under both truths. A test
 that misses this is registered as secondary only. If both miss, experiment 30 is not run.
+
+Step 1 (2026-12-29, 2 seeds): C +3.26 under the reference and +2.56 under orig_box; A the same
+(nearest and bicubic_noaa both picked ds_nearest, antialias picked ds_reference). So C and A are
+both primary. The two seeds gave C = 5.11 and 1.41, so the registered run uses 8 seeds.
 """
 
 import io

@@ -127,3 +127,27 @@ before adding adapters. Estimates exclude policy checks and individual lookups.
 |ECCV|ECVA list plus Springer volume manifests|1 plus number of parts, variable|Check reuse terms, chapter DOI, workshop parts and year drift|
 
 These are planning assumptions. Revalidate availability and permission before automation.
+
+## Phase 4.2 HTML preflight
+
+Keep these partial listings separate from the v1.1 publication schema. Verify the
+external ledger against the report before replay. Use a fresh external folder.
+
+~~~powershell
+$env:P5_INDEX_RAW = "$env:LOCALAPPDATA/P5-20261228-phase42"
+python visible_indexes.py $env:P5_INDEX_RAW "$env:TEMP/index-$(New-Guid)"
+~~~
+
+The directory and ten listings are pinned by URL and ledger order. In the capture,
+n2025 is Creative AI and creativecheck is the separately linked Main Conference
+volume. Use the volume field and sources.jsonl, never infer track from filenames.
+NeurIPS rows preserve author display strings, badges, track codes and hash URLs.
+ICLR noscript links are program IDs only. The poster route cannot determine
+presentation type or acceptance. Do not join these IDs directly to forum IDs.
+No OpenReview JSON or NeurIPS 2026 adapter is verified. A missing status invalidates
+the build. The manifest binds listing hashes and the source ledger.
+
+For separately approved refreshes after policy and budget checks, acquire_indexes.capture
+takes a new external Path and a TLS opener's open method configured with
+acquire_official.NoRedirect. No retries. Stop on errors and review format changes.
+The live refresh is independent of offline replay.

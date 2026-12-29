@@ -2,6 +2,35 @@
 
 Draft methods and data preparation tools. No official sample or findings. Read [protocol](PROTOCOL.md), [manual](CODEBOOK.md), [analysis plan](ANALYSIS_PLAN.md) and [source log](SOURCES.md) before use. Keep [exploratory work](related_work.md) separate.
 
+## Revised inventory status · 2026-12-30
+
+Phases 2–3 reconciled 34,289 source records across 16 editions, including
+11,819 from 2022 and 22,470 from 2025. These counts precede eligibility
+screening. The updated CVPR 2025 capture replaced the truncated copy.
+The two ICASSP tables of contents supplied 5,166 entries. Earlier viewer
+fragments contributed no additional rows.
+
+The ledger uses the ICLR 2022 program and ICLR 2025 proceedings. All 3,703
+proceedings titles matched the 2025 program after normalization. The 124
+program-only entries remain separate. The ISMIR 2025 listing contained
+99 papers. NeurIPS counts cover the main track only.
+
+Phase 4 produced provisional ICASSP labels from titles and, where available
+for ambiguous cases, public abstract excerpts. Session headings were absent
+in 2025 and were not used for either year.
+
+| Year | Speech | Music | Other | Unresolved | Total |
+|---|---:|---:|---:|---:|---:|
+| 2022 | 551 | 56 | 1,203 | 55 | 1,865 |
+| 2025 | 570 | 82 | 2,592 | 57 | 3,301 |
+| Total | 1,121 | 138 | 3,795 | 112 | 5,166 |
+
+Human review is pending for all music labels and unresolved cases.
+Many other labels rely on titles alone. The 200-record audit draw awaits
+seed and registration approval. No population freeze or pilot draw has
+occurred. Source captures, per-paper records and review queues remain
+outside version control.
+
 ## Runbook
 
 For offline official metadata staging and partial probe reconciliation, see [OFFICIAL.md](OFFICIAL.md). Keep this separate from the CSV sampling workflow.

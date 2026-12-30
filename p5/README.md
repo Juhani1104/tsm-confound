@@ -25,7 +25,17 @@ in 2025 and were not used for either year.
 | 2025 | 570 | 82 | 2,592 | 57 | 3,301 |
 | Total | 1,121 | 138 | 3,795 | 112 | 5,166 |
 
-Human review is pending for all music labels and unresolved cases.
+### Human review progress
+
+| Queue | Completed | Remaining |
+|---|---:|---:|
+| A · Music | 50/138 | 88 |
+| B · Unresolved | 0/112 | 112 |
+| **Overall** | **50/250 (20%)** | **200** |
+
+The reviewer confirmed Music for all 50 completed records in Queue A.
+The table above this section retains the original AI classifications.
+
 Many other labels rely on titles alone. The 200-record audit draw awaits
 seed and registration approval. No population freeze or pilot draw has
 occurred. Source captures, per-paper records and review queues remain

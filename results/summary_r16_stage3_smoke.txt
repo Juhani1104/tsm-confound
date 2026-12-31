@@ -1,0 +1,72 @@
+1 datasets x 2 networks x 2 changes = 4 cells; 2 seeds; test images {'smoke': 200}
+PRIMARY (points; pooled over cells with equal weight; passes if both intervals lie above 0 under both truths)
+  H1 inflation of the nearest arm under nearest, truth reference  +0.72  images [-0.31, +1.78]  seeds [-6.03, +7.47]
+  H1 inflation of the nearest arm under nearest, truth orig_box   -0.81  images [-1.94, +0.28]  seeds [-16.70, +15.07]
+  H1: FAIL
+  H2 truth accuracy: held-out's pick minus nearest's pick, truth reference  -0.25  images [-1.19, +0.62]  seeds [-5.01, +4.51]
+  H2 truth accuracy: held-out's pick minus nearest's pick, truth orig_box   +0.19  images [-0.50, +0.88]  seeds [-6.96, +7.33]
+  H2: FAIL
+
+PER CELL at the primary strength (reference | orig_box)
+  smoke      resnet50 rotate  H1  +1.62 |  +0.25   H2  +0.00 |  +0.00  (held-out picks bilinear, nearest picks bilinear)
+  smoke      resnet50 lowres  H1  +0.25 |  -2.25   H2  +0.00 |  +0.00  (held-out picks reference, nearest picks reference)
+  smoke      dinov2   rotate  H1  +1.00 |  +0.75   H2  +0.00 |  -0.25  (held-out picks bilinear, nearest picks nearest)
+  smoke      dinov2   lowres  H1  +0.00 |  -2.00   H2  -1.00 |  +1.00  (held-out picks nearest, nearest picks reference)
+
+SPLIT of the inflation, truth reference: excess damage to none minus excess damage left in the arm
+  smoke      resnet50 rotate     5 nearest  inflation  -0.38 =  +0.75 -  +1.12
+  smoke      resnet50 rotate     5 bilinear inflation  +0.25 =  +1.25 -  +1.00
+  smoke      resnet50 rotate    15 nearest  inflation  +1.62 =  +1.75 -  +0.12
+  smoke      resnet50 rotate    15 bilinear inflation  -1.50 =  +0.25 -  +1.75
+  smoke      resnet50 rotate    30 nearest  inflation  +1.00 =  +1.50 -  +0.50
+  smoke      resnet50 rotate    30 bilinear inflation  +0.75 =  +0.62 -  -0.12
+  smoke      resnet50 lowres   0.5 nearest  inflation  -1.75 =  -0.75 -  +1.00
+  smoke      resnet50 lowres   0.5 bilinear inflation  -1.00 =  -0.50 -  +0.50
+  smoke      resnet50 lowres 0.375 nearest  inflation  +0.50 =  +0.00 -  -0.50
+  smoke      resnet50 lowres 0.375 bilinear inflation  -2.25 =  -0.50 -  +1.75
+  smoke      resnet50 lowres  0.25 nearest  inflation  +0.25 =  +0.00 -  -0.25
+  smoke      resnet50 lowres  0.25 bilinear inflation  +1.75 =  +0.75 -  -1.00
+  smoke      dinov2   rotate     5 nearest  inflation  +0.25 =  +0.12 -  -0.12
+  smoke      dinov2   rotate     5 bilinear inflation  +0.38 =  +0.25 -  -0.12
+  smoke      dinov2   rotate    15 nearest  inflation  +1.00 =  -0.38 -  -1.38
+  smoke      dinov2   rotate    15 bilinear inflation  -0.12 =  +0.00 -  +0.12
+  smoke      dinov2   rotate    30 nearest  inflation  +1.50 =  +0.50 -  -1.00
+  smoke      dinov2   rotate    30 bilinear inflation  +1.12 =  +0.75 -  -0.38
+  smoke      dinov2   lowres   0.5 nearest  inflation  +0.25 =  +0.00 -  -0.25
+  smoke      dinov2   lowres   0.5 bilinear inflation  -0.25 =  +0.00 -  +0.25
+  smoke      dinov2   lowres 0.375 nearest  inflation  -0.50 =  -0.25 -  +0.25
+  smoke      dinov2   lowres 0.375 bilinear inflation  -0.50 =  -0.25 -  +0.25
+  smoke      dinov2   lowres  0.25 nearest  inflation  +0.00 =  -0.50 -  -0.50
+  smoke      dinov2   lowres  0.25 bilinear inflation  +1.25 =  -0.25 -  -1.50
+
+BOTH DIRECTIONS: loss nearest->bilinear = G(n,n) - G(n,b); loss bilinear->nearest = G(b,b) - G(b,n)
+  smoke      resnet50 rotate     5   -1.88   +1.25  sum  -0.62
+  smoke      resnet50 rotate    15   -0.38   +0.75  sum  +0.38
+  smoke      resnet50 rotate    30   -0.75   +0.62  sum  -0.12
+  smoke      resnet50 lowres   0.5   -0.50   +1.25  sum  +0.75
+  smoke      resnet50 lowres 0.375   +0.50   -2.00  sum  -1.50
+  smoke      resnet50 lowres  0.25   -2.25   +1.00  sum  -1.25
+  smoke      dinov2   rotate     5   +0.50   -1.50  sum  -1.00
+  smoke      dinov2   rotate    15   +0.75   -0.12  sum  +0.62
+  smoke      dinov2   rotate    30   +0.12   -0.12  sum  +0.00
+  smoke      dinov2   lowres   0.5   +0.25   +0.00  sum  +0.25
+  smoke      dinov2   lowres 0.375   -0.50   -0.25  sum  -0.75
+  smoke      dinov2   lowres  0.25   -2.00   +1.50  sum  -0.50
+
+ALWAYS BILINEAR: truth accuracy of the held-out pick minus the bilinear pick (no direction predicted)
+  truth reference  +1.06  images [+0.31, +1.81]  seeds [-4.50, +6.62]
+  truth orig_box   +0.75  images [+0.06, +1.44]  seeds [-0.84, +2.34]
+
+NOT ANTIALIASED HELD-OUT (lower resolution): antialias's pick minus bicubic_noaa's pick
+  truth reference  +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  picks: ['reference', 'nearest']
+  truth orig_box   +0.00  images [+0.00, +0.00]  seeds [+0.00, +0.00]  picks: ['reference', 'nearest']
+
+DIFFICULTY-MATCHED PAIRS, listed in stage 2 before testing: interaction on the test images
+  smoke      resnet50 lowres  0.25 nearest/bilinear:  -1.25
+  smoke      dinov2   lowres  0.25 nearest/bilinear:  -0.50
+
+CLEAN ACCURACY per arm (mean of seeds)
+  smoke      resnet50 rotate none 12.00  nearest 10.00  bilinear 9.50  reference 10.00
+  smoke      resnet50 lowres none 12.00  nearest 10.25  bilinear 12.00  reference 11.25
+  smoke      dinov2   rotate none 6.75  nearest 8.25  bilinear 9.75  reference 9.25
+  smoke      dinov2   lowres none 6.75  nearest 8.00  bilinear 8.50  reference 6.75

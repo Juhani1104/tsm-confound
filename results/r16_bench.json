@@ -1,0 +1,38 @@
+[
+ {
+  "gpu": "NVIDIA A10",
+  "net": "resnet50",
+  "seconds_per_step": {
+   "none": 0.046536493301391604,
+   "rot_reference": 0.04869325955708822,
+   "ds_nearest": 0.04857924779256185
+  }
+ },
+ {
+  "gpu": "NVIDIA A10",
+  "net": "dinov2",
+  "seconds_per_step": {
+   "none": 0.05975171724955241,
+   "rot_reference": 0.06274503072102865,
+   "ds_nearest": 0.06275347073872885
+  }
+ },
+ {
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "net": "resnet50",
+  "seconds_per_step": {
+   "none": 0.03519761562347412,
+   "rot_reference": 0.03429543177286784,
+   "ds_nearest": 0.03624850908915202
+  }
+ },
+ {
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "net": "dinov2",
+  "seconds_per_step": {
+   "none": 0.03745169639587402,
+   "rot_reference": 0.03796962102254232,
+   "ds_nearest": 0.040129780769348145
+  }
+ }
+]

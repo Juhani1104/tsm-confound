@@ -148,3 +148,18 @@ python -I src/r15_headroom.py train
 python -I src/r15_headroom.py measure > results/summary_r15_headroom.txt
 run/30_r15_antialias.sh
 ```
+
+## Amendment, 2026-12-31: a re-execution, because the first run's files cannot be reached
+
+**What happened.** The registered run was started on the machine that ran experiments 22–30 (RTX 3060 Ti), after this file was merged on 2026-12-29. Its files are on that machine, which we cannot reach before about 2027-01-20. These are the checkpoints, `results/r15_test.npz` and `results/summary_r15_test.txt`. No one has the numbers. One author recalls, without the files, that it may not have passed. This is unverified.
+
+**What is done now.** The run is executed once more on Modal (`src/r15_modal.py`). The rules, code, seeds (10–17) and data checksums are those above. The rule and code files must match the public `main` at 139483d; the runner checks their hashes inside the machine. The GPU type is recorded. Nothing is tuned. The networks are new ones, so the numbers will not be bit-identical to the first run.
+
+**Deviations, disclosed in the paper:**
+- The test images are decoded and scored a second time, although the design says once. The first run's scores were never seen.
+- A different GPU and software build are used.
+
+**Commitments, fixed before this run starts:**
+1. It is run once. Whatever it gives is reported, pass or fail.
+2. When the first run's files are recovered, both are reported side by side. If they disagree on pass or fail for C or A, the first run is the registered result. This one is then reported as a replication on other hardware.
+3. If the first run's files are never recovered, this run is reported as the registered result, with this amendment.

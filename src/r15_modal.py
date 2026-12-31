@@ -23,9 +23,15 @@ URL = "https://thor.robots.ox.ac.uk/pets/"
 
 image = (
     modal.Image.debian_slim(python_version="3.12")
-    .pip_install("torch==2.8.0", "torchvision==0.23.0", index_url="https://download.pytorch.org/whl/cu128")  # fmt: skip
+    .pip_install(
+        "torch==2.8.0",
+        "torchvision==0.23.0",
+        index_url="https://download.pytorch.org/whl/cu128",
+    )  # fmt: skip
     .pip_install("numpy==2.2.6", "pillow==13.0.0", "scipy==1.18.1")
-    .run_commands("python -c \"import torch; torch.hub.load_state_dict_from_url('https://download.pytorch.org/models/resnet50-0676ba61.pth', check_hash=True)\"")  # fmt: skip
+    .run_commands(
+        "python -c \"import torch; torch.hub.load_state_dict_from_url('https://download.pytorch.org/models/resnet50-0676ba61.pth', check_hash=True)\""
+    )  # fmt: skip
     .env({"OMP_NUM_THREADS": "1", "TSM_DATA": "/vol/data"})
     .add_local_dir(ROOT / "src", "/root/src")
 )
@@ -57,8 +63,8 @@ def setup(manifest, smoke):
 
 def call(manifest, module, step, smoke):
     import contextlib
-    import io
     import importlib
+    import io
     import traceback
 
     setup(manifest, smoke)
@@ -100,7 +106,9 @@ def prepare(manifest, smoke):
 def gpu_step(manifest, step, smoke):
     import torch
 
-    return f"GPU {torch.cuda.get_device_name()}\n" + call(manifest, "r15_train", step, smoke)
+    return f"GPU {torch.cuda.get_device_name()}\n" + call(
+        manifest, "r15_train", step, smoke
+    )
 
 
 @app.function(volumes={"/vol": vol}, cpu=2, memory=8192, timeout=1800, retries=0)
@@ -115,7 +123,9 @@ def main(smoke: bool = False):
     manifest = {}
     for f in RULES:
         pub = subprocess.run(["git", "show", f"{MAIN}:{f}"], cwd=ROOT, capture_output=True, check=True).stdout  # fmt: skip
-        if f != "experiments/30-r15-antialias.md":  # the amendment adds to this file only
+        if (
+            f != "experiments/30-r15-antialias.md"
+        ):  # the amendment adds to this file only
             assert (ROOT / f).read_bytes() == pub, f"{f} differs from {MAIN}"
         if f in CODE:
             manifest[f] = sha(pub)
@@ -126,6 +136,8 @@ def main(smoke: bool = False):
     for step in ("train", "test"):
         print(gpu_step.remote(manifest, step, smoke))
     text = report.remote(manifest, smoke)
-    name = "summary_r15_smoke_modal.txt" if smoke else "summary_r15_test_reexecution.txt"
+    name = (
+        "summary_r15_smoke_modal.txt" if smoke else "summary_r15_test_reexecution.txt"
+    )
     (ROOT / "results" / name).write_text(text)
     print(text)

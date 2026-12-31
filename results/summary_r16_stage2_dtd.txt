@@ -1,0 +1,41 @@
+dtd: {'name': 'dtd', 'classes': 47, 'train_official': 3760, 'test_official': 1880, 'train': 3760, 'test': 1880, 'fit': 3008, 'cal': 752, 'fit_short_side_median': 426.0, 'fit_short_below_448': 1738, 'cal_short_side_median': 426.0, 'cal_short_below_448': 434}
+resnet50_none_s0 epoch 1/30 loss 2.909  5 s
+resnet50_none_s0 epoch 5/30 loss 1.551  24 s
+resnet50_none_s0 epoch 30/30 loss 0.745  144 s
+resnet50_rot_nearest_s0 epoch 1/30 loss 2.907  5 s
+resnet50_rot_nearest_s0 epoch 5/30 loss 1.607  24 s
+resnet50_rot_nearest_s0 epoch 30/30 loss 0.753  146 s
+resnet50_ds_nearest_s0 epoch 1/30 loss 3.041  5 s
+resnet50_ds_nearest_s0 epoch 5/30 loss 1.688  25 s
+resnet50_ds_nearest_s0 epoch 30/30 loss 0.765  149 s
+resnet50_none_s0 epoch 1/30 loss 2.909  5 s
+resnet50_none_s0 epoch 5/30 loss 1.551  24 s
+resnet50_none_s0 epoch 30/30 loss 0.745  144 s
+scored dtd resnet50 rotate 5
+scored dtd resnet50 rotate 15
+scored dtd resnet50 rotate 30
+scored dtd resnet50 lowres 0.5
+scored dtd resnet50 lowres 0.375
+scored dtd resnet50 lowres 0.25
+scored dtd resnet50 rotate 5
+scored dtd resnet50 rotate 15
+scored dtd resnet50 rotate 30
+scored dtd resnet50 lowres 0.5
+scored dtd resnet50 lowres 0.375
+scored dtd resnet50 lowres 0.25
+dtd: 752 calibration images; clean accuracy of none 65.96 -> ELIGIBLE (rule 4: 50 to 97)
+damage to none (points; clean minus changed), and excess damage (minus the reference)
+  rotate 5: reference -0.66 | nearest +1.60 (+2.26)  bilinear +0.00 (+0.66)  bicubic -0.86 (-0.20)  orig_box +1.86 (+2.53)
+    rot_nearest: gain with nearest +0.66, with the reference -0.07; inflation +0.73 (reference), -0.07 (orig_box)
+  rotate 15: reference -0.47 | nearest +5.19 (+5.65)  bilinear +1.13 (+1.60)  bicubic -0.47 (+0.00)  orig_box +1.66 (+2.13)
+    rot_nearest: gain with nearest +4.19, with the reference -0.73; inflation +4.92 (reference), +3.59 (orig_box)
+  rotate 30: reference +3.06 | nearest +7.11 (+4.06)  bilinear +4.26 (+1.20)  bicubic +2.73 (-0.33)  orig_box +5.25 (+2.19)
+    rot_nearest: gain with nearest +5.05, with the reference +1.33; inflation +3.72 (reference), +3.32 (orig_box)
+  lowres 0.5: reference +9.31 | nearest +7.18 (-2.13)  bilinear +9.04 (-0.27)  antialias +15.82 (+6.52)  bicubic_noaa +6.25 (-3.06)  orig_box +8.38 (-0.93)
+    ds_nearest: gain with nearest +5.19, with the reference +5.32; inflation -0.13 (reference), +1.20 (orig_box)
+  lowres 0.375: reference +17.15 | nearest +15.29 (-1.86)  bilinear +14.63 (-2.53)  antialias +22.34 (+5.19)  bicubic_noaa +13.30 (-3.86)  orig_box +15.82 (-1.33)
+    ds_nearest: gain with nearest +9.84, with the reference +10.11; inflation -0.27 (reference), -0.00 (orig_box)
+  lowres 0.25: reference +30.98 | nearest +30.98 (+0.00)  bilinear +28.86 (-2.13)  antialias +34.57 (+3.59)  bicubic_noaa +29.79 (-1.20)  orig_box +30.72 (-0.27)
+    ds_nearest: gain with nearest +20.35, with the reference +15.43; inflation +4.92 (reference), +1.73 (orig_box)
+difficulty-matched pairs (|damage difference| < 1 among nearest, bilinear, reference): [('rotate', 5, 'bilinear', 'reference'), ('lowres', 0.5, 'bilinear', 'reference'), ('lowres', 0.375, 'nearest', 'bilinear'), ('lowres', 0.25, 'nearest', 'reference')]
+repeat of none, seed 0: clean 65.96 and 65.96; predictions agree on 100.0% of images (GPU training is not bit-reproducible)

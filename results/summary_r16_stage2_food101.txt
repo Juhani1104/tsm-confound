@@ -1,0 +1,32 @@
+food101: {'name': 'food101', 'classes': 101, 'train_official': 75750, 'test_official': 25250, 'train': 19998, 'test': 9999, 'fit': 16059, 'cal': 3939, 'fit_short_side_median': 512.0, 'fit_short_below_448': 5937, 'cal_short_side_median': 512.0, 'cal_short_below_448': 1414}
+resnet50_none_s0 epoch 1/30 loss 3.363  26 s
+resnet50_none_s0 epoch 5/30 loss 2.039  128 s
+resnet50_none_s0 epoch 30/30 loss 0.886  768 s
+scored food101 resnet50 rotate 5
+scored food101 resnet50 rotate 15
+scored food101 resnet50 rotate 30
+scored food101 resnet50 lowres 0.5
+scored food101 resnet50 lowres 0.375
+scored food101 resnet50 lowres 0.25
+scored food101 resnet50 rotate 5
+scored food101 resnet50 rotate 15
+scored food101 resnet50 rotate 30
+scored food101 resnet50 lowres 0.5
+scored food101 resnet50 lowres 0.375
+scored food101 resnet50 lowres 0.25
+food101: 3939 calibration images; clean accuracy of none 68.49 -> ELIGIBLE (rule 4: 50 to 97)
+damage to none (points; clean minus changed), and excess damage (minus the reference)
+  rotate 5: reference +0.28 | nearest +3.25 (+2.97)  bilinear +1.46 (+1.18)  bicubic +0.39 (+0.11)  orig_box +1.40 (+1.12)
+    rot_nearest: gain with nearest +2.46, with the reference -0.17; inflation +2.63 (reference), +2.18 (orig_box)
+  rotate 15: reference +0.79 | nearest +10.74 (+9.95)  bilinear +1.82 (+1.03)  bicubic +0.98 (+0.19)  orig_box +1.68 (+0.89)
+    rot_nearest: gain with nearest +9.61, with the reference -0.01; inflation +9.62 (reference), +9.41 (orig_box)
+  rotate 30: reference +1.94 | nearest +6.64 (+4.70)  bilinear +3.27 (+1.33)  bicubic +2.04 (+0.10)  orig_box +3.08 (+1.14)
+    rot_nearest: gain with nearest +4.30, with the reference +0.22; inflation +4.09 (reference), +3.73 (orig_box)
+  lowres 0.5: reference +8.35 | nearest +7.62 (-0.74)  bilinear +9.14 (+0.79)  antialias +12.72 (+4.37)  bicubic_noaa +6.73 (-1.62)  orig_box +8.35 (+0.00)
+    ds_nearest: gain with nearest +3.83, with the reference +3.76; inflation +0.08 (reference), -0.10 (orig_box)
+  lowres 0.375: reference +14.06 | nearest +13.99 (-0.08)  bilinear +12.80 (-1.27)  antialias +18.35 (+4.29)  bicubic_noaa +12.24 (-1.83)  orig_box +13.63 (-0.43)
+    ds_nearest: gain with nearest +8.83, with the reference +7.62; inflation +1.22 (reference), +1.32 (orig_box)
+  lowres 0.25: reference +29.45 | nearest +26.28 (-3.17)  bilinear +25.54 (-3.91)  antialias +35.59 (+6.14)  bicubic_noaa +26.07 (-3.38)  orig_box +28.43 (-1.02)
+    ds_nearest: gain with nearest +16.78, with the reference +15.44; inflation +1.35 (reference), +1.09 (orig_box)
+difficulty-matched pairs (|damage difference| < 1 among nearest, bilinear, reference): [('lowres', 0.5, 'nearest', 'reference'), ('lowres', 0.5, 'bilinear', 'reference'), ('lowres', 0.375, 'nearest', 'reference'), ('lowres', 0.25, 'nearest', 'bilinear')]
+repeat of none, seed 0: clean 68.49 and 68.49; predictions agree on 100.0% of images (GPU training is not bit-reproducible)

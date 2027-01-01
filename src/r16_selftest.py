@@ -19,7 +19,9 @@ DS, NETS = ("d1", "d2", "d3"), ("resnet50", "dinov2")
 def synth(rng, p, n_seeds=5, n=2000, datasets=DS, nets=NETS):
     """Scores where P(correct | arm, implementation) = p(change, arm, tool, strength).
 
-    A shared per-image difficulty makes the implementations correlated, as on real images."""
+    A shared per-image difficulty makes the implementations correlated, as on real images. Each
+    implementation (and strength, direction) adds its own noise, so under the null the scores of
+    two implementations are close but not identical: the null check below is not degenerate."""
     scores = {}
     for d in datasets:
         for net in nets:
@@ -28,9 +30,9 @@ def synth(rng, p, n_seeds=5, n=2000, datasets=DS, nets=NETS):
                 u = rng.random(
                     (n_seeds, 1, n)
                 )  # one draw per seed and image, shared by arms and tools
-                noise = rng.random((n_seeds, len(arms), n)) * 0.02
 
-                def draw(t, v, c=c, arms=arms, u=u, noise=noise):
+                def draw(t, v, c=c, arms=arms, u=u):
+                    noise = rng.random((n_seeds, len(arms), n)) * 0.02
                     prob = np.array([p(c, a, t, v) for a in arms])[None, :, None]
                     return (u + noise - 0.01) < prob
 
@@ -148,6 +150,16 @@ def check_joint(rng):
     print("PASS joint: weighted means equal explicit resampling of seeds and images")
 
 
+def check_refuse():
+    """passes() refuses a result without the registered joint interval instead of passing it."""
+    try:
+        A.passes({"img": (1.0, 2.0), "seed": (1.0, 2.0)})
+        raise AssertionError("a result without the joint interval was passed")
+    except KeyError:
+        pass
+    print("PASS refuse: a result without the joint interval is refused")
+
+
 def check_null(rng, sims=60):
     """No inflation planted: H1 must rarely pass (one-sided 2.5% per interval), under the registered
     joint interval and under the first version's two intervals."""
@@ -156,6 +168,9 @@ def check_null(rng, sims=60):
         s = synth(rng, null, n=600)
         cs = A.cells(s, DS, NETS)
         h1 = [c.inflation("nearest", "nearest", "reference") for c in cs]
+        assert any(np.any(x != 0) for x in h1), (
+            "degenerate null: implementations identical"
+        )
         lo = A.ci(A.joint(cs, draws=2000, seed=int(rng.integers(1 << 31)))["H1", "reference"])[0]  # fmt: skip
         hits += lo > 0
         hits_sep += A.passes_separate(A.intervals(h1, draws=2000))
@@ -183,6 +198,7 @@ if __name__ == "__main__":
     check_validate(rng)
     check_planted(rng)
     check_joint(rng)
+    check_refuse()
     check_null(rng)
     check_report(rng)
     print("ALL STAGE 0 CHECKS PASSED")

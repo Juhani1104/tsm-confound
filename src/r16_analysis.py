@@ -178,9 +178,12 @@ def joint(cs, draws=20000, seed=20270103, chunk=500):
         out["H1", t] = np.zeros(draws)
         cells_in["H1", t] = len(cs)
         for b in bases:
+            k = sum(b in p["pick"] for p in prep)
+            if not k:  # e.g. bicubic_noaa among rotation cells only
+                continue
             for r in (True, False):
                 out["choice", b, t, r] = np.zeros(draws)
-                cells_in["choice", b, t, r] = sum(b in p["pick"] for p in prep)
+                cells_in["choice", b, t, r] = k
     for s0 in range(0, draws, chunk):
         k = min(chunk, draws - s0)
         sl, rows = slice(s0, s0 + k), np.arange(k)
@@ -241,8 +244,12 @@ def intervals(per_cell, draws=20000, seed=20270103):
 
 def passes(st):
     """The registered rule: the joint 95% interval lies above 0. For H2 this must hold with the
-    picks redone in each draw and with the picks held fixed."""
-    return all(st[k][0] > 0 for k in ("joint", "joint_fixed") if k in st)
+    picks redone in each draw and with the picks held fixed. A result without the joint interval
+    is refused rather than passed."""
+    keys = [k for k in ("joint", "joint_fixed") if k in st]
+    if not keys:
+        raise KeyError("no joint interval: passes() needs primary()'s output")
+    return all(st[k][0] > 0 for k in keys)
 
 
 def passes_separate(st):

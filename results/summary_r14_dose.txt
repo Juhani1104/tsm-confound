@@ -1,0 +1,155 @@
+3333 test images, 5 seeds; points of accuracy
+Exploratory, after the registered result. Pick on even positions, judge on odd.
+Test: Gaussian blur, sigma = s x (1/f - 1)/2, then nearest down, bilinear up.
+
+lowres 0.75
+ gap to the reference, grey levels: s=0 4.12  s=0.25 4.12  s=0.5 4.12  s=0.75 4.12  s=1 4.12  s=1.5 4.12  s=2 4.11
+ truth reference: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +0.68 [-0.05, +1.43]   error of ds_nearest's gain  +2.38
+   s=0.25 picks ds_nearest   regret +0.68 [-0.05, +1.43]   error of ds_nearest's gain  +2.38
+   s=0.5  picks ds_nearest   regret +0.68 [-0.05, +1.43]   error of ds_nearest's gain  +2.38
+   s=0.75 picks ds_nearest   regret +0.68 [-0.05, +1.43]   error of ds_nearest's gain  +2.38
+   s=1    picks ds_nearest   regret +0.68 [-0.05, +1.43]   error of ds_nearest's gain  +2.38
+   s=1.5  picks ds_nearest   regret +0.68 [-0.05, +1.43]   error of ds_nearest's gain  +2.38
+   s=2    picks ds_nearest   regret +0.68 [-0.05, +1.43]   error of ds_nearest's gain  +2.45
+ truth orig_box: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +0.50 [-0.24, +1.26]   error of ds_nearest's gain  +2.34
+   s=0.25 picks ds_nearest   regret +0.50 [-0.24, +1.26]   error of ds_nearest's gain  +2.34
+   s=0.5  picks ds_nearest   regret +0.50 [-0.24, +1.26]   error of ds_nearest's gain  +2.34
+   s=0.75 picks ds_nearest   regret +0.50 [-0.24, +1.26]   error of ds_nearest's gain  +2.34
+   s=1    picks ds_nearest   regret +0.50 [-0.24, +1.26]   error of ds_nearest's gain  +2.34
+   s=1.5  picks ds_nearest   regret +0.50 [-0.24, +1.26]   error of ds_nearest's gain  +2.34
+   s=2    picks ds_nearest   regret +0.50 [-0.24, +1.26]   error of ds_nearest's gain  +2.42
+ truth orig_lanczos: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +0.82 [+0.08, +1.55]   error of ds_nearest's gain  +2.89
+   s=0.25 picks ds_nearest   regret +0.82 [+0.08, +1.55]   error of ds_nearest's gain  +2.89
+   s=0.5  picks ds_nearest   regret +0.82 [+0.08, +1.55]   error of ds_nearest's gain  +2.89
+   s=0.75 picks ds_nearest   regret +0.82 [+0.08, +1.55]   error of ds_nearest's gain  +2.89
+   s=1    picks ds_nearest   regret +0.82 [+0.08, +1.55]   error of ds_nearest's gain  +2.89
+   s=1.5  picks ds_nearest   regret +0.82 [+0.08, +1.55]   error of ds_nearest's gain  +2.89
+   s=2    picks ds_nearest   regret +0.82 [+0.08, +1.55]   error of ds_nearest's gain  +2.96
+ truth orig_jpeg: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +0.52 [-0.22, +1.26]   error of ds_nearest's gain  +2.14
+   s=0.25 picks ds_nearest   regret +0.52 [-0.22, +1.26]   error of ds_nearest's gain  +2.14
+   s=0.5  picks ds_nearest   regret +0.52 [-0.22, +1.26]   error of ds_nearest's gain  +2.14
+   s=0.75 picks ds_nearest   regret +0.52 [-0.22, +1.26]   error of ds_nearest's gain  +2.14
+   s=1    picks ds_nearest   regret +0.52 [-0.22, +1.26]   error of ds_nearest's gain  +2.14
+   s=1.5  picks ds_nearest   regret +0.52 [-0.22, +1.26]   error of ds_nearest's gain  +2.14
+   s=2    picks ds_nearest   regret +0.52 [-0.22, +1.26]   error of ds_nearest's gain  +2.22
+
+lowres 0.5
+ gap to the reference, grey levels: s=0 3.52  s=0.25 3.52  s=0.5 3.52  s=0.75 3.44  s=1 3.22  s=1.5 3.10  s=2 3.29
+ truth reference: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +1.82 [+1.02, +2.65]   error of ds_nearest's gain  +0.49
+   s=0.25 picks ds_nearest   regret +1.82 [+1.02, +2.65]   error of ds_nearest's gain  +0.49
+   s=0.5  picks ds_nearest   regret +1.82 [+1.02, +2.65]   error of ds_nearest's gain  +0.49
+   s=0.75 picks ds_bilinear  regret +1.40 [+0.67, +2.14]   error of ds_nearest's gain  +0.46
+   s=1    picks ds_bilinear  regret +1.40 [+0.67, +2.14]   error of ds_nearest's gain  +0.74
+   s=1.5  picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +3.59
+   s=2    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +8.60
+ truth orig_box: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +1.50 [+0.67, +2.36]   error of ds_nearest's gain  +0.47
+   s=0.25 picks ds_nearest   regret +1.50 [+0.67, +2.36]   error of ds_nearest's gain  +0.47
+   s=0.5  picks ds_nearest   regret +1.50 [+0.67, +2.36]   error of ds_nearest's gain  +0.47
+   s=0.75 picks ds_bilinear  regret +1.07 [+0.32, +1.81]   error of ds_nearest's gain  +0.45
+   s=1    picks ds_bilinear  regret +1.07 [+0.32, +1.81]   error of ds_nearest's gain  +0.73
+   s=1.5  picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +3.58
+   s=2    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +8.59
+ truth orig_lanczos: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +1.79 [+0.97, +2.62]   error of ds_nearest's gain  +1.54
+   s=0.25 picks ds_nearest   regret +1.79 [+0.97, +2.62]   error of ds_nearest's gain  +1.54
+   s=0.5  picks ds_nearest   regret +1.79 [+0.97, +2.62]   error of ds_nearest's gain  +1.54
+   s=0.75 picks ds_bilinear  regret +1.27 [+0.55, +2.00]   error of ds_nearest's gain  +1.52
+   s=1    picks ds_bilinear  regret +1.27 [+0.55, +2.00]   error of ds_nearest's gain  +1.80
+   s=1.5  picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +4.65
+   s=2    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +9.66
+ truth orig_jpeg: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +0.34 [-0.55, +1.24]   error of ds_nearest's gain  -1.04
+   s=0.25 picks ds_nearest   regret +0.34 [-0.55, +1.24]   error of ds_nearest's gain  -1.04
+   s=0.5  picks ds_nearest   regret +0.34 [-0.55, +1.24]   error of ds_nearest's gain  -1.04
+   s=0.75 picks ds_bilinear  regret +0.29 [-0.52, +1.08]   error of ds_nearest's gain  -1.07
+   s=1    picks ds_bilinear  regret +0.29 [-0.52, +1.08]   error of ds_nearest's gain  -0.79
+   s=1.5  picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +2.06
+   s=2    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +7.07
+
+lowres 0.375
+ gap to the reference, grey levels: s=0 6.85  s=0.25 6.85  s=0.5 6.65  s=0.75 6.20  s=1 5.97  s=1.5 5.78  s=2 5.91
+ truth reference: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +3.35 [+2.42, +4.29]   error of ds_nearest's gain  +4.95
+   s=0.25 picks ds_nearest   regret +3.35 [+2.42, +4.29]   error of ds_nearest's gain  +4.95
+   s=0.5  picks ds_nearest   regret +3.35 [+2.42, +4.29]   error of ds_nearest's gain  +4.37
+   s=0.75 picks ds_bilinear  regret +2.21 [+1.39, +3.05]   error of ds_nearest's gain  +2.80
+   s=1    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +3.23
+   s=1.5  picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +8.20
+   s=2    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain +13.54
+ truth orig_box: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +1.39 [+0.44, +2.38]   error of ds_nearest's gain  +4.82
+   s=0.25 picks ds_nearest   regret +1.39 [+0.44, +2.38]   error of ds_nearest's gain  +4.82
+   s=0.5  picks ds_nearest   regret +1.39 [+0.44, +2.38]   error of ds_nearest's gain  +4.25
+   s=0.75 picks ds_bilinear  regret +0.94 [+0.08, +1.80]   error of ds_nearest's gain  +2.68
+   s=1    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +3.11
+   s=1.5  picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +8.08
+   s=2    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain +13.42
+ truth orig_lanczos: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +2.94 [+2.06, +3.83]   error of ds_nearest's gain  +6.45
+   s=0.25 picks ds_nearest   regret +2.94 [+2.06, +3.83]   error of ds_nearest's gain  +6.45
+   s=0.5  picks ds_nearest   regret +2.94 [+2.06, +3.83]   error of ds_nearest's gain  +5.87
+   s=0.75 picks ds_bilinear  regret +1.84 [+1.03, +2.64]   error of ds_nearest's gain  +4.30
+   s=1    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +4.73
+   s=1.5  picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +9.70
+   s=2    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain +15.04
+ truth orig_jpeg: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +0.44 [-0.48, +1.39]   error of ds_nearest's gain  +3.41
+   s=0.25 picks ds_nearest   regret +0.44 [-0.48, +1.39]   error of ds_nearest's gain  +3.41
+   s=0.5  picks ds_nearest   regret +0.44 [-0.48, +1.39]   error of ds_nearest's gain  +2.83
+   s=0.75 picks ds_bilinear  regret +0.44 [-0.43, +1.33]   error of ds_nearest's gain  +1.26
+   s=1    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +1.69
+   s=1.5  picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +6.66
+   s=2    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain +12.00
+
+lowres 0.25
+ gap to the reference, grey levels: s=0 7.64  s=0.25 7.51  s=0.5 6.59  s=0.75 6.14  s=1 5.90  s=1.5 5.95  s=2 6.52
+ truth reference: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +7.83 [+6.65, +9.00]   error of ds_nearest's gain  +6.24
+   s=0.25 picks ds_nearest   regret +7.83 [+6.65, +9.00]   error of ds_nearest's gain  +5.89
+   s=0.5  picks ds_bilinear  regret +5.91 [+4.83, +7.01]   error of ds_nearest's gain  +2.73
+   s=0.75 picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +1.01
+   s=1    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +1.35
+   s=1.5  picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  -0.25
+   s=2    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  -6.60
+ truth orig_box: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +4.11 [+2.94, +5.26]   error of ds_nearest's gain  +5.46
+   s=0.25 picks ds_nearest   regret +4.11 [+2.94, +5.26]   error of ds_nearest's gain  +5.11
+   s=0.5  picks ds_bilinear  regret +2.62 [+1.56, +3.67]   error of ds_nearest's gain  +1.95
+   s=0.75 picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +0.23
+   s=1    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +0.57
+   s=1.5  picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  -1.03
+   s=2    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  -7.38
+ truth orig_lanczos: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +7.02 [+5.86, +8.19]   error of ds_nearest's gain  +7.01
+   s=0.25 picks ds_nearest   regret +7.02 [+5.86, +8.19]   error of ds_nearest's gain  +6.66
+   s=0.5  picks ds_bilinear  regret +6.13 [+5.04, +7.25]   error of ds_nearest's gain  +3.50
+   s=0.75 picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +1.78
+   s=1    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +2.12
+   s=1.5  picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  +0.52
+   s=2    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  -5.83
+ truth orig_jpeg: best on the judging half ds_reference
+   s=0    picks ds_nearest   regret +3.71 [+2.50, +4.93]   error of ds_nearest's gain  +4.47
+   s=0.25 picks ds_nearest   regret +3.71 [+2.50, +4.93]   error of ds_nearest's gain  +4.12
+   s=0.5  picks ds_bilinear  regret +2.28 [+1.15, +3.41]   error of ds_nearest's gain  +0.96
+   s=0.75 picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  -0.76
+   s=1    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  -0.42
+   s=1.5  picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  -2.02
+   s=2    picks ds_reference regret +0.00 [+0.00, +0.00]   error of ds_nearest's gain  -8.37
+
+MEAN OVER 0.5, 0.375 AND 0.25: regret | absolute error of ds_nearest's gain
+ truth reference    s=0 4.33 | 3.89  s=0.25 4.33 | 3.77  s=0.5 3.69 | 2.53  s=0.75 1.20 | 1.42  s=1 0.47 | 1.78  s=1.5 0.00 | 4.02  s=2 0.00 | 9.58
+ truth orig_box     s=0 2.33 | 3.59  s=0.25 2.33 | 3.47  s=0.5 1.84 | 2.22  s=0.75 0.67 | 1.12  s=1 0.36 | 1.47  s=1.5 0.00 | 4.23  s=2 0.00 | 9.80
+ truth orig_lanczos s=0 3.92 | 5.00  s=0.25 3.92 | 4.88  s=0.5 3.62 | 3.64  s=0.75 1.04 | 2.53  s=1 0.42 | 2.89  s=1.5 0.00 | 4.96  s=2 0.00 | 10.18
+ truth orig_jpeg    s=0 1.50 | 2.97  s=0.25 1.50 | 2.86  s=0.5 1.02 | 1.61  s=0.75 0.24 | 1.03  s=1 0.10 | 0.97  s=1.5 0.00 | 3.58  s=2 0.00 | 9.15
+
+MEAN OVER ALL FOUR FACTORS: regret | absolute error of ds_nearest's gain
+ truth reference    s=0 3.42 | 3.51  s=0.25 3.42 | 3.42  s=0.5 2.94 | 2.49  s=0.75 1.07 | 1.66  s=1 0.52 | 1.93  s=1.5 0.17 | 3.61  s=2 0.17 | 7.80
+ truth orig_box     s=0 1.88 | 3.27  s=0.25 1.88 | 3.19  s=0.5 1.50 | 2.25  s=0.75 0.63 | 1.42  s=1 0.39 | 1.69  s=1.5 0.13 | 3.76  s=2 0.13 | 7.95
+ truth orig_lanczos s=0 3.14 | 4.47  s=0.25 3.14 | 4.38  s=0.5 2.92 | 3.45  s=0.75 0.98 | 2.62  s=1 0.52 | 2.89  s=1.5 0.20 | 4.44  s=2 0.20 | 8.37
+ truth orig_jpeg    s=0 1.25 | 2.77  s=0.25 1.25 | 2.68  s=0.5 0.89 | 1.74  s=0.75 0.31 | 1.31  s=1 0.20 | 1.26  s=1.5 0.13 | 3.22  s=2 0.13 | 7.42

@@ -1,0 +1,29 @@
+smoke: {'classes': 37}
+scored smoke resnet50 rotate 5
+scored smoke resnet50 rotate 15
+scored smoke resnet50 rotate 30
+scored smoke resnet50 lowres 0.5
+scored smoke resnet50 lowres 0.375
+scored smoke resnet50 lowres 0.25
+scored smoke resnet50 rotate 5
+scored smoke resnet50 rotate 15
+scored smoke resnet50 rotate 30
+scored smoke resnet50 lowres 0.5
+scored smoke resnet50 lowres 0.375
+scored smoke resnet50 lowres 0.25
+smoke: 200 calibration images; clean accuracy of none 15.00 -> NOT ELIGIBLE (rule 4: 50 to 97)
+damage to none (points; clean minus changed), and excess damage (minus the reference)
+  rotate 5: reference +1.00 | nearest +3.75 (+2.75)  bilinear +1.50 (+0.50)  bicubic +1.00 (+0.00)  orig_box -0.00 (-1.00)
+    rot_nearest: gain with nearest +0.00, with the reference -1.50; inflation +1.50 (reference), +4.00 (orig_box)
+  rotate 15: reference +2.25 | nearest +5.25 (+3.00)  bilinear +3.25 (+1.00)  bicubic +2.00 (-0.25)  orig_box +3.50 (+1.25)
+    rot_nearest: gain with nearest +1.50, with the reference -2.50; inflation +4.00 (reference), +3.50 (orig_box)
+  rotate 30: reference +2.75 | nearest +5.25 (+2.50)  bilinear +2.00 (-0.75)  bicubic +3.25 (+0.50)  orig_box +5.50 (+2.75)
+    rot_nearest: gain with nearest -0.75, with the reference -5.25; inflation +4.50 (reference), +2.00 (orig_box)
+  lowres 0.5: reference +5.00 | nearest +5.00 (+0.00)  bilinear +5.00 (+0.00)  antialias +6.00 (+1.00)  bicubic_noaa +2.00 (-3.00)  orig_box +2.50 (-2.50)
+    ds_nearest: gain with nearest -1.00, with the reference -0.50; inflation -0.50 (reference), +1.00 (orig_box)
+  lowres 0.375: reference +5.50 | nearest +5.00 (-0.50)  bilinear +4.50 (-1.00)  antialias +6.50 (+1.00)  bicubic_noaa +4.50 (-1.00)  orig_box +4.00 (-1.50)
+    ds_nearest: gain with nearest -0.50, with the reference +2.50; inflation -3.00 (reference), +1.00 (orig_box)
+  lowres 0.25: reference +6.50 | nearest +6.00 (-0.50)  bilinear +5.50 (-1.00)  antialias +6.50 (+0.00)  bicubic_noaa +5.50 (-1.00)  orig_box +5.50 (-1.00)
+    ds_nearest: gain with nearest +4.00, with the reference +3.00; inflation +1.00 (reference), +1.00 (orig_box)
+difficulty-matched pairs (|damage difference| < 1 among nearest, bilinear, reference): [('rotate', 5, 'bilinear', 'reference'), ('rotate', 30, 'bilinear', 'reference'), ('lowres', 0.5, 'nearest', 'bilinear'), ('lowres', 0.5, 'nearest', 'reference'), ('lowres', 0.5, 'bilinear', 'reference'), ('lowres', 0.375, 'nearest', 'bilinear'), ('lowres', 0.375, 'nearest', 'reference'), ('lowres', 0.25, 'nearest', 'bilinear'), ('lowres', 0.25, 'nearest', 'reference')]
+repeat of none, seed 0: clean 15.00 and 15.00; predictions agree on 100.0% of images (GPU training is not bit-reproducible)

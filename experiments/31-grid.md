@@ -159,3 +159,48 @@ modal run src/r16_modal.py --step train3 [--net resnet50]  # stage 3: 30 jobs of
 modal run src/r16_modal.py --step test3                    # decode each test list once, score
 python -I src/r16_report.py > results/summary_r16_test.txt
 ```
+
+## Result (registered run, finished 2027-01-01)
+
+Everything above this section is the registration as merged (PR #24) before any test image was decoded. This section was added afterwards.
+
+All 210 networks passed the stage 3 gate. Clean accuracy on calibration: ResNet-50 63.96–80.37, DINOv2 77.13–91.83. Each test list was decoded once and scored once: Food-101 9,999 images, DTD 1,880, Caltech-256 10,002. Scores: `results/r16_test_{food101,dtd,caltech256}_{resnet50,dinov2}.npz`. Report: `results/summary_r16_test.txt`, from `python -I src/r16_report.py`.
+
+| Test | Truth | Pooled (points) | Registered 95% interval | Verdict |
+|---|---|---|---|---|
+| H1, inflation | reference | +3.93 | [+3.65, +4.22] | **pass** |
+| | orig_box | +3.42 | [+3.16, +3.68] | |
+| H2, choice | reference | +1.96 | picks redone [+1.38, +2.14]; picks fixed [+1.68, +2.25] | **pass** |
+| | orig_box | +1.05 | picks redone [+0.49, +1.31]; picks fixed [+0.74, +1.37] | |
+
+Both primary tests pass, so the first row of the outcome table applies, narrowed by the secondary results below.
+
+- **H1 per cell:** above 0 in all 12 cells under both truths, from +1.35 to +8.18. Pooled over the 6 cells of each change (registered interval): rotation +4.65 [+4.38, +4.92] (reference), +4.47 [+4.19, +4.75] (`orig_box`); lower resolution +3.21 [+2.73, +3.70], +2.36 [+1.93, +2.80].
+- **H2 comes from lower resolution.** Pooled over the 6 lower-resolution cells: +3.54 [+2.46, +3.84] (reference), +2.21 [+1.11, +2.56] (`orig_box`), picks redone. Over the 6 rotation cells: +0.38 [+0.06, +0.68] and −0.10 [−0.43, +0.33]: not above 0 under both truths. In every lower-resolution cell, `antialias` picks the reference arm and `nearest` picks the nearest arm (per cell +0.68 to +4.83). In rotation, per-cell H2 is +0.05 to +0.79 under the reference and −0.83 to +0.82 under `orig_box`, with 3 cells below 0. By the outcome table's "Per change" row, the claim about choices is limited to lower resolution.
+- **Split of the inflation:** in the report, for every arm, implementation, strength and truth.
+- **Always `bilinear`:** the held-out pick beats the `bilinear` pick by +1.18 (reference) and +0.43 (`orig_box`). Both intervals lie above 0. So the rule must name a held-out, antialiased implementation; "any other smooth implementation" is not enough.
+- **`bicubic_noaa`** picks the nearest arm in all 6 lower-resolution cells. `antialias`'s pick beats it by +3.54 and +2.21. Experiment 30's rule holds on new data: being held out is not enough; the test must antialias.
+- **Difficulty-matched pairs:** the interaction is mostly 0 to +0.8. The exception is factor 0.25, nearest/reference. DTD gives +10.19 (ResNet-50) and +8.29 (DINOv2); Caltech-256 gives +7.41 and +3.36. For DTD and Caltech-256 ResNet-50, `none`'s damage under the two implementations also stays within 0.5 point on the test images. There, networks learn the implementation beyond its difficulty.
+- **Clean accuracy** of every arm is within about 1 point of `none`.
+
+### Differences from the registration
+
+An independent re-analysis of the score files, done after the result and before this section, found the following. None changes a verdict.
+
+1. **Interval.** The registration specifies one bootstrap that resamples seeds and images jointly within each cell. The merged code (`src/r16_analysis.py` in PR #24) instead gave two separate intervals: images, with the seed means fixed; and t over seeds. Both were above 0. The analysis now computes the registered interval (`joint`), and the verdicts above use it. The two earlier intervals are printed beside it, and they give the same verdicts.
+   - The registration does not say whether H2's pick is redone in each draw. Both versions are reported, and both must pass.
+   - The result was known when this was corrected. The correction only replaces the computed interval with the registered one. It changes no verdict.
+2. **The rotation reference's reduction.** The registration says the reference reduces the rotated 448 px image with antialiased bicubic. The code as merged reduces it with antialiased bilinear. That is `shrink` from `src/r8_headroom.py`, the same reduction that makes every 224 px input, in training and in testing. The lower-resolution reference is antialiased bicubic, as written. The scores are those of the merged code.
+3. **What each network is tested on.** "Every network is tested … under every implementation" holds within its change only. Each change is tested on its own arms plus `none`; rotation arms are not tested under lower resolution, or the reverse. Nothing registered needs that pairing.
+4. **The stage 2 repeat.** The check compared correct/wrong on each calibration image, not the predicted class. "Identical predictions" above means identical correctness.
+5. **Test list sizes.** The cap of 10,000 keeps class proportions with per-class rounding. This gives 9,999 images for Food-101 and 10,002 for Caltech-256.
+6. **Ties in picking** were not specified; the code takes the first candidate in the order nearest, bilinear, reference. No tie occurred. The smallest margin between the top two arms was 0.048 points.
+7. **Difficulty-matched pairs** were listed from one network: ResNet-50, seed 0, on calibration. The same list was used for both networks, as stated in stage 2.
+   - On the test images, `none`'s damage stayed within 1 point in 25 of the 32 pair–network cases.
+   - The pairs show where an interaction remains at similar difficulty. They do not control difficulty for DINOv2 or for the whole test population.
+8. **The first report was incomplete.** It left out several registered secondary tables: the full matrix S, the inflation of every arm under every implementation and truth, per-cell regret, the spread across cells, the cells with no matched pair, and `none`'s damage on the test images for each matched pair. They are now in the report.
+
+### Limits that this result adds
+
+- `reference` and `orig_box` are both implementations. They agree here on the direction of every pooled result, but neither is a measured truth.
+- Pooled intervals describe these 12 cells. The registered bootstrap resamples each cell on its own, although cells of one dataset share test images and the two changes share each seed's `none`.

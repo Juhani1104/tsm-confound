@@ -134,18 +134,36 @@ def check_planted(rng):
     print(f"PASS planted: H1 {out['H1', 'reference']['mean']:.2f} (planted 9), H2 {out['H2', 'reference']['mean']:.2f} (planted 3), both pass")  # fmt: skip
 
 
+def check_joint(rng):
+    """The joint bootstrap's weighted means equal explicit resampling of seeds and images."""
+    x = rng.random((3, 2, 5, 7))  # (extra, extra, seed, image)
+    for _ in range(50):
+        si, ii = rng.integers(0, 5, 5), rng.integers(0, 7, 7)
+        w = np.bincount(si, minlength=5)[None].astype(float)
+        cnt = np.bincount(ii, minlength=7)[None].astype(float)
+        want = x[..., si, :][..., ii].mean((-1, -2))
+        assert np.allclose(A._wmean(x, w, cnt)[..., 0], want)
+    c = A._counts(rng, 4, 9)
+    assert c.shape == (4, 9) and (c.sum(1) == 9).all()
+    print("PASS joint: weighted means equal explicit resampling of seeds and images")
+
+
 def check_null(rng, sims=60):
-    """No inflation planted: H1 must rarely pass (one-sided 2.5% per interval)."""
-    hits = 0
+    """No inflation planted: H1 must rarely pass (one-sided 2.5% per interval), under the registered
+    joint interval and under the first version's two intervals."""
+    hits = hits_sep = 0
     for _ in range(sims):
         s = synth(rng, null, n=600)
         cs = A.cells(s, DS, NETS)
-        st = A.intervals(
-            [c.inflation("nearest", "nearest", "reference") for c in cs], draws=2000
-        )
-        hits += A.passes(st)
-    assert hits <= max(3, 0.1 * sims), hits
-    print(f"PASS null: H1 passed in {hits} of {sims} synthetic runs without inflation")
+        h1 = [c.inflation("nearest", "nearest", "reference") for c in cs]
+        lo = A.ci(A.joint(cs, draws=2000, seed=int(rng.integers(1 << 31)))["H1", "reference"])[0]  # fmt: skip
+        hits += lo > 0
+        hits_sep += A.passes_separate(A.intervals(h1, draws=2000))
+    assert hits <= max(3, 0.1 * sims) and hits_sep <= max(3, 0.1 * sims), (
+        hits,
+        hits_sep,
+    )
+    print(f"PASS null: H1's joint interval above 0 in {hits} of {sims} synthetic runs without inflation (first version's rule: {hits_sep})")  # fmt: skip
 
 
 def check_report(rng):
@@ -164,6 +182,7 @@ if __name__ == "__main__":
     check_exact()
     check_validate(rng)
     check_planted(rng)
+    check_joint(rng)
     check_null(rng)
     check_report(rng)
     print("ALL STAGE 0 CHECKS PASSED")

@@ -200,7 +200,12 @@ def main():
         p(
             f"  2b {x['src']}: cost {x['cost']:+.2f} -> {'holds' if x['cost'] >= 1 else 'fails'}"
         )
-    p(f"  2b: {'HOLDS' if low and all(x['cost'] >= 1 for x in low) else 'FAILS'} ({len(low)} experiments)")  # fmt: skip
+    if {x["exp"] for x in low} != {27, 29, 30}:
+        p(
+            f"  2b: INCOMPLETE ({len(low)} experiments; 27, 29 and 30 are needed, give --r15)"
+        )
+    else:
+        p(f"  2b: {'HOLDS' if all(x['cost'] >= 1 for x in low) else 'FAILS'} ({len(low)} experiments)")  # fmt: skip
 
     p(f"\nPART 3. predictors of cost from none only; points with >= {MIN_CASES} cases")
     use = [x for x in pts if x["cases"] >= MIN_CASES]

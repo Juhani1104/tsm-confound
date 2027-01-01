@@ -85,24 +85,25 @@ Read with these limits:
   - **Overall: it does not predict,** by the rule fixed before computing (Spearman's ρ at least 0.8 and leave-one-dataset-out error at most 1 point, under both truths). ρ is +0.59 (reference) and +0.67 (`orig_box`); the errors are 0.87 and 0.74 points.
   - **Rotation: close under the reference, looser under `orig_box`.** ρ is +0.95 and +0.71, the errors 0.31 and 0.64 points, with slopes 0.85–0.90 and 0.96–1.01. Under `orig_box` it misses the rule's 0.8. The augmented arm mostly repairs the tool's extra damage: the excess damage left is +0.18 of the baseline's (reference) and −0.27 (`orig_box`).
   - **Lower resolution: it does not (ρ +0.28 and +0.54).** At factor 0.25, the nearest arm's inflation is +1.55 to +7.11 under the reference. Yet `none`'s excess damage there is only −3.33 to +2.87, and the arm does better under nearest than under the truth by 0.67 to 4.88 points. Here the inflation comes from the arm fitting its own implementation, which a network without augmentation cannot show.
-  - The stage 2 predictor (ResNet-50 seed 0, calibration split) is weaker: ρ +0.51 and +0.47. The planned ratio "share not repaired" is undefined for lower resolution, whose mean excess damage to `none` is near 0.
-- **31, when does inflation make a choice wrong?** (exploratory: planned after the registered result and committed before computing; `src/r16_mechanism.py`, `summary_r16_mechanism.txt`; experiment 30's scores read from its re-execution). Notation:
+  - The stage 2 predictor (ResNet-50 seed 0, calibration split) is weaker: ρ +0.51 and +0.47.
+  - The planned ratio "share not repaired" cannot be read as a share for lower resolution. Its numerator and denominator are both negative means: excess damage left −1.31 over excess damage to `none` −0.47 (reference), and −0.65 over −0.12 (`orig_box`).
+- **31, when does inflation make a choice wrong?** (exploratory: planned after the registered result and committed before computing; `src/r16_mechanism.py`, `summary_r16_mechanism.txt`). Experiment 30's scores are read from its re-execution; that file is added to the repository with experiment 30's results. Notation:
   - a is the arm trained with the implementation t; r is the reference arm.
   - cost = S(r, truth) − S(a, truth): what training with t costs under the truth.
   - D = inflation(a) − inflation(r): the differential inflation.
-  - **Identity (checked on every point):** S(a, t) − S(r, t) = D − cost. `none` cancels, so an inflation shared by every arm cannot change a choice. t prefers its own arm exactly when D > cost, and then choosing with t loses exactly the cost.
+  - **Identity (checked on every point):** S(a, t) − S(r, t) = D − cost. `none` cancels, so an inflation shared by every arm cannot change a choice. t prefers its own arm exactly when D > cost. Choosing between the two with t then loses max(cost, 0): the cost when it is positive, and nothing when the arm t prefers is in fact better under the truth. In experiment 31, t prefers its own arm in 122 points, and cost is negative in 32 of them.
   - **Experiment 31:**
-    - Rotation: t prefers its own arm in 35 of 36 points, but the loss is small: 0.24 (reference) and 0.10 (`orig_box`).
-    - Lower resolution: 27 of 36 points, with losses of 1.20 and 0.63.
+    - Rotation: t prefers its own arm in 35 of 36 points, but the mean loss of the two-arm choice is small: 0.24 (reference) and 0.10 (`orig_box`). The signed mean cost is +0.23 and −0.26.
+    - Lower resolution: 27 of 36 points, with mean losses of 1.20 and 0.63 (signed cost +1.33 and +0.69).
   - **Experiments 23–30 (predictions stated before computing; both hold):**
-    - Rotation: cost is below 1 point in 45 of 46 points. The exception is experiment 29 at 30°: +2.05.
+    - Rotation: the signed cost is below 1 point in 45 of 46 points; negative values count as below. The exception is experiment 29 at 30°: +2.05.
     - Lower resolution, factor 0.25, nearest arm: cost is +2.73 (experiment 27), +7.66 (29) and +4.39 (30).
     - Mean loss of choosing with t: rotation 0.18, lower resolution 1.41.
   - **Predictors from the network without augmentation: neither qualifies.**
     - Excess damage: Spearman −0.36 and −0.06 with cost on experiment 31, −0.00 on 23–30.
     - The share of the truth's failures that t does not reproduce: +0.26, −0.32 and −0.28.
     - Example: on FGVC-Aircraft at 0.25, nearest damages `none` 2.67 points more than the reference, yet training with it costs 7.66.
-    - So cost is a property of what augmented training learns. We have no measure on the unaugmented network that predicts it.
+    - So neither measure on the unaugmented network that was tested predicts cost. Others were not tested. The points share images, networks and datasets, so they are not independent.
 - **R14, rotation choice:** at 15° the arms differ little under the reference (nearest's pick `ta_nearest` costs +0.61, bicubic's pick `ta_bilinear` +0.02, spline's pick none). At 30° nearest's pick costs +1.97 [1.31, 2.64], and both held-out implementations pick the best arm.
 - **R14, scope:** one pretrained network, one dataset, one recipe, a disc mask and 5 seeds; C judges on 1,666 images. The held-out implementations, the split of rotation for E and lower resolution for C, and the decision to keep C only were chosen after R7-R13 and step 1 (train and val images only). Clean accuracy is 82.6 to 83.9 in every arm.
 - **R13, data and hardware:** ImageNet-100 (the 100 classes of CMC), with 126,689 training images and the 5,000 official validation images of these classes as test images. No script had decoded those before the registered test. The pretrained weights saw the training images (all 1,000 classes) during pretraining. Images were stored as JPEG quality 95 at 448 px. Training ran on rented A100 GPUs (Modal), with batch 128, 3 epochs and learning rate 0.01, chosen in step 1. Clean accuracy is 89.8 to 90.4 in every arm, lower than on the validation images held out from the training set (92.8 to 93.6).

@@ -44,6 +44,12 @@ H3 is registered without a predictor.
 
 Experiments 23-30 were seen before (exploratory); these quantities were not computed on them.
 Experiment 30's score file is not in the repository yet; without --r15 it is skipped.
+
+Correction (2027-01-01, after computing; the plan above is kept as it was committed). Between two
+candidates, choosing with t loses max(cost, 0) when t prefers a and max(-cost, 0) when it prefers
+r: zero when t's ranking agrees with the truth's, and the accuracy gap between the two arms when it
+does not. "Loses exactly cost" above holds only when cost >= 0. The computed loss (column loss)
+has always used this rule.
 """
 
 import argparse
@@ -174,7 +180,7 @@ def main():
     p("EXPLORATORY (planned after the registered result; src/r16_mechanism.py was committed before computing).")  # fmt: skip
     p(f"Experiment 30 included: {'yes' if args.r15 else 'no (no --r15)'}. Points of accuracy. a = arm trained with t; r = reference arm.")  # fmt: skip
 
-    p("\nPART 1. margin = D - cost on every point (checked). Where t prefers its own arm, the loss is cost.")  # fmt: skip
+    p("\nPART 1. margin = D - cost on every point (checked). Between two candidates, choosing with t loses nothing when its ranking agrees with the truth's, and the accuracy gap |cost| when it does not.")  # fmt: skip
     for grp, sel in (
         ("31", lambda q: q["exp"] == 31),
         ("23-30", lambda q: q["exp"] != 31),

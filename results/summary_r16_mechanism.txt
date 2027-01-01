@@ -1,7 +1,7 @@
 EXPLORATORY (planned after the registered result; src/r16_mechanism.py was committed before computing).
 Experiment 30 included: yes. Points of accuracy. a = arm trained with t; r = reference arm.
 
-PART 1. margin = D - cost on every point (checked). Where t prefers its own arm, the loss is cost.
+PART 1. margin = D - cost on every point (checked). Between two candidates, choosing with t loses nothing when its ranking agrees with the truth's, and the accuracy gap |cost| when it does not.
   31    rotate truth reference n  36  mean infl(a) +1.68  D +1.68  cost +0.23  t prefers a in 35/36  mean loss 0.24
   31    rotate truth orig_box  n  36  mean infl(a) +1.55  D +1.18  cost -0.26  t prefers a in 35/36  mean loss 0.10
   31    lowres truth reference n  36  mean infl(a) +0.78  D +2.43  cost +1.33  t prefers a in 27/36  mean loss 1.20

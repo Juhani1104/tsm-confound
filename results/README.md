@@ -91,7 +91,7 @@ Read with these limits:
   - a is the arm trained with the implementation t; r is the reference arm.
   - cost = S(r, truth) − S(a, truth): what training with t costs under the truth.
   - D = inflation(a) − inflation(r): the differential inflation.
-  - **Identity (checked on every point):** S(a, t) − S(r, t) = D − cost. `none` cancels, so an inflation shared by every arm cannot change a choice. t prefers its own arm exactly when D > cost. Choosing between the two with t then loses max(cost, 0): the cost when it is positive, and nothing when the arm t prefers is in fact better under the truth. In experiment 31, t prefers its own arm in 122 points, and cost is negative in 32 of them.
+  - **Identity (checked on every point):** S(a, t) − S(r, t) = D − cost. `none` cancels, so an inflation shared by every arm cannot change a choice; what matters is how much more one arm's gain is inflated than the other's (D). Between two candidates, t prefers its own arm when D exceeds the reference arm's accuracy advantage under the truth (cost). When t's ranking agrees with the truth's, the choice costs nothing; when they disagree, it costs the accuracy gap between the two arms. In experiment 31, t prefers its own arm in 122 points, and in 32 of them that arm is in fact the better one (cost < 0).
   - **Experiment 31:**
     - Rotation: t prefers its own arm in 35 of 36 points, but the mean loss of the two-arm choice is small: 0.24 (reference) and 0.10 (`orig_box`). The signed mean cost is +0.23 and −0.26.
     - Lower resolution: 27 of 36 points, with mean losses of 1.20 and 0.63 (signed cost +1.33 and +0.69).

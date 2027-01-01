@@ -29,11 +29,12 @@ in 2025 and were not used for either year.
 
 | Queue | Completed | Remaining |
 |---|---:|---:|
-| A · Music | 50/138 | 88 |
+| A · Music | 138/138 (100%) | 0 |
 | B · Unresolved | 0/112 | 112 |
-| **Overall** | **50/250 (20%)** | **200** |
+| **Overall** | **138/250 (55.2%)** | **112** |
 
-The reviewer confirmed Music for all 50 completed records in Queue A.
+Queue A is complete. The reviewer confirmed Music for all 138 candidates.
+Queue B remains unstarted.
 The table above this section retains the original AI classifications.
 
 Many other labels rely on titles alone. The 200-record audit draw awaits

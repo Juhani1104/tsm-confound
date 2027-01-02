@@ -11,5 +11,6 @@ review/
 *.csv
 !templates/*.csv
 *.json
+!/PREREGISTRATION.json
 !schema.json
 !manifest.schema.json

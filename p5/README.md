@@ -1,6 +1,8 @@
 # P5 · Perturbation implementation and reporting audit
 
-Draft methods and data preparation tools. No official sample or findings. Read [protocol](PROTOCOL.md), [manual](CODEBOOK.md), [analysis plan](ANALYSIS_PLAN.md) and [source log](SOURCES.md) before use. Keep [exploratory work](related_work.md) separate.
+The [protocol](PROTOCOL.md) and [randomization registration](PREREGISTRATION.json)
+govern the revised design. The older beacon-based instructions and tools below
+do not implement this registration. Keep [exploratory work](related_work.md) separate.
 
 ## Revised inventory status · 2026-12-30
 
@@ -30,19 +32,27 @@ in 2025 and were not used for either year.
 | Queue | Completed | Remaining |
 |---|---:|---:|
 | A · Music | 138/138 (100%) | 0 |
-| B · Unresolved | 60/112 | 52 |
-| **Overall** | **198/250 (79.2%)** | **52** |
+| B · Unresolved | 112/112 (100%) | 0 |
+| **Overall** | **250/250 (100%)** | **0** |
 
 Queue A is complete. The reviewer confirmed Music for all 138 candidates.
-For Queue B records 1–60, the reviewer approved 38 Speech, 2 Music, and
-20 Other decisions. Records 61–112 remain pending.
-Across both queues, the approved totals are 140 Music, 38 Speech, and 20 Other.
+Queue B is complete. The reviewer approved 7 Music, 69 Speech, and 36 Other decisions.
+Across both queues, the approved totals are 145 Music, 69 Speech, and 36 Other.
 The table above this section retains the original AI classifications.
 
-Many other labels rely on titles alone. The 200-record audit draw awaits
-seed and registration approval. No population freeze or pilot draw has
-occurred. Source captures, per-paper records and review queues remain
-outside version control.
+### ICASSP Other audit preregistration · 2027-01-02
+
+The post-review inventory contains 145 Music, 1,190 Speech and 3,831 Other
+records. The frozen Other population combines 3,795 original Other records
+with 36 from Queue B. The registration commits to its exact JSONL bytes.
+Source captures, per-paper records and review queues remain private.
+
+After the registration merges into main, select 200 records without
+replacement using the first 200 indices of the registered permutation
+with stream (1, 0, 0). Read the master seed as an exact integer. The UTC
+timestamp records seed generation. The PR merge establishes preregistration.
+The protocol digest uses LF line endings. This audit is separate from
+the pilot and formal samples.
 
 ## Runbook
 

@@ -1,0 +1,39 @@
+{
+  "master_seed": 294639212067944563639197830616554996245,
+  "generation": "Python secrets.randbits(128), one draw",
+  "utc": "2027-01-02T11:41:38.530538+00:00",
+  "numpy": "2.3.5",
+  "configuration": "Generator(PCG64(SeedSequence(master_seed, spawn_key=(stage, group, year))))",
+  "ordering": "Stable record IDs ascending by UTF-8 bytes",
+  "audit_key": [
+    1,
+    0,
+    0
+  ],
+  "selection": "Generator.permutation(3831)[:200] after preregistration only",
+  "population_sha256": "18d86c80a6673ed563c706a99d96fbb2b1cba380b3a47f540c6b8a2f741f2beb",
+  "population_size": 3831,
+  "protocol": "PROTOCOL.md",
+  "protocol_lf_sha256": "76287f153c650d8463a5fc976bdf57bbb19dd1e3bd54933e2b9bcd9316213955",
+  "streams": {
+    "1": "ICASSP Other audit",
+    "2": "Pilot",
+    "3": "Tier 1",
+    "4": "Tier 2",
+    "5": "Tier 2 negative audit",
+    "6": "Independent review"
+  },
+  "group_ids": {
+    "0": "pooled or inapplicable",
+    "1": "vision",
+    "2": "speech",
+    "3": "music",
+    "4": "general ML"
+  },
+  "year_ids": [
+    0,
+    2022,
+    2025
+  ],
+  "seed_record_sha256": "64de084a7658b97bc656955e050cf9cee42c44fde5a893e96d920471aa74dd58"
+}

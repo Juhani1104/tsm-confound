@@ -1,5 +1,10 @@
 # P5 · Perturbation implementation and reporting audit
 
+The [stages 2–6 amendment](PREREGISTRATION_AMENDMENT.md) specifies the
+specialist-only Tier 2 inventories and the quicknet round fixed by the
+amendment merge time. Record and verify that round before downstream
+draws. The completed ICASSP Other audit retains its original registration.
+
 The [protocol](PROTOCOL.md) and [randomization registration](PREREGISTRATION.json)
 govern the revised design. The older beacon-based instructions and tools below
 do not implement this registration. Keep [exploratory work](related_work.md) separate.
@@ -42,17 +47,32 @@ The table above this section retains the original AI classifications.
 
 ### ICASSP Other audit preregistration · 2027-01-02
 
-The post-review inventory contains 145 Music, 1,190 Speech and 3,831 Other
+The pre-audit inventory contained 145 Music, 1,190 Speech and 3,831 Other
 records. The frozen Other population combines 3,795 original Other records
 with 36 from Queue B. The registration commits to its exact JSONL bytes.
 Source captures, per-paper records and review queues remain private.
 
-After the registration merges into main, select 200 records without
-replacement using the first 200 indices of the registered permutation
-with stream (1, 0, 0). Read the master seed as an exact integer. The UTC
-timestamp records seed generation. The PR merge establishes preregistration.
-The protocol digest uses LF line endings. This audit is separate from
-the pilot and formal samples.
+After PR #26 merged into main, the first 200 indices of the registered
+permutation with stream (1, 0, 0) selected 200 unique records without
+replacement. This audit is separate from the pilot and formal samples.
+
+### Completed ICASSP Other audit · 2027-01-02
+
+The human reviewer approved all 200 decisions. Four records changed from
+Other to Speech (4/200, 2%), including one tentative decision. The remaining
+196 stayed Other (98%). The observed missed-Music proportion was 0/200 (0%).
+This does not rule out missed Music papers in the unaudited population.
+
+Review relied primarily on titles and available abstracts. The packet
+contained 176 abstracts and flagged 24 gaps. No full-text verification
+is claimed.
+
+| Classification | Before audit | After audit |
+|---|---:|---:|
+| Music | 145 | 145 |
+| Speech | 1,190 | 1,194 |
+| Other | 3,831 | 3,827 |
+| **Total** | **5,166** | **5,166** |
 
 ## Runbook
 

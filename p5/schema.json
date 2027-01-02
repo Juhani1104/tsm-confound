@@ -1,0 +1,292 @@
+{
+  "tables": {
+    "inventory": {
+      "fields": [
+        "record_id",
+        "venue",
+        "year",
+        "track",
+        "title",
+        "authors",
+        "doi",
+        "url",
+        "pdf_url",
+        "source_url",
+        "retrieved"
+      ],
+      "optional": [
+        "doi",
+        "pdf_url"
+      ],
+      "key": [
+        "record_id"
+      ]
+    },
+    "screening": {
+      "fields": [
+        "record_id",
+        "decision",
+        "reason",
+        "domain",
+        "reviewer",
+        "locator"
+      ],
+      "optional": [
+        "domain"
+      ],
+      "key": [
+        "record_id"
+      ]
+    },
+    "dedup": {
+      "fields": [
+        "record_id",
+        "canonical_id",
+        "method",
+        "rationale",
+        "reviewer"
+      ],
+      "optional": [],
+      "key": [
+        "record_id"
+      ]
+    },
+    "frame": {
+      "fields": [
+        "paper_id",
+        "domain",
+        "venue",
+        "year",
+        "url"
+      ],
+      "optional": [],
+      "key": [
+        "paper_id"
+      ]
+    },
+    "independent": {
+      "fields": [
+        "annotation_id",
+        "paper_id",
+        "annotator_id",
+        "actor",
+        "round",
+        "codebook",
+        "submitted"
+      ],
+      "optional": [],
+      "key": [
+        "annotation_id"
+      ]
+    },
+    "papers": {
+      "fields": [
+        "annotation_id",
+        "code_url",
+        "availability",
+        "revision",
+        "linkage",
+        "notes"
+      ],
+      "optional": [
+        "code_url",
+        "revision",
+        "notes"
+      ],
+      "key": [
+        "annotation_id"
+      ]
+    },
+    "operations": {
+      "fields": [
+        "operation_id",
+        "annotation_id",
+        "experiment",
+        "stage",
+        "family",
+        "transformation",
+        "strength",
+        "tool",
+        "backend",
+        "version",
+        "parameters",
+        "completeness",
+        "paired_id",
+        "match",
+        "control",
+        "notes"
+      ],
+      "optional": [
+        "strength",
+        "tool",
+        "backend",
+        "version",
+        "parameters",
+        "paired_id",
+        "notes"
+      ],
+      "key": [
+        "operation_id"
+      ]
+    },
+    "evidence": {
+      "fields": [
+        "evidence_id",
+        "annotation_id",
+        "operation_id",
+        "field",
+        "channel",
+        "status",
+        "citation",
+        "locator",
+        "scope",
+        "accessed",
+        "notes"
+      ],
+      "optional": [
+        "operation_id",
+        "citation",
+        "notes"
+      ],
+      "key": [
+        "evidence_id"
+      ]
+    },
+    "adjudication": {
+      "fields": [
+        "case_id",
+        "first_id",
+        "second_id",
+        "field",
+        "resolution",
+        "rationale",
+        "adjudicator",
+        "evidence_id"
+      ],
+      "optional": [],
+      "key": [
+        "case_id"
+      ]
+    },
+    "candidates": {
+      "fields": [
+        "left_id",
+        "right_id",
+        "method"
+      ],
+      "optional": [],
+      "key": [
+        "left_id",
+        "right_id"
+      ]
+    }
+  },
+  "enums": {
+    "venue": [
+      "ICML",
+      "ICLR",
+      "NeurIPS",
+      "ISMIR",
+      "ICASSP",
+      "Interspeech",
+      "CVPR",
+      "ICCV",
+      "ECCV"
+    ],
+    "year": [
+      "2022",
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "domain": [
+      "music",
+      "speech",
+      "vision"
+    ],
+    "track": [
+      "main",
+      "other",
+      "unresolved"
+    ],
+    "decision": [
+      "eligible",
+      "excluded",
+      "unresolved"
+    ],
+    "actor": [
+      "human",
+      "ai_assisted",
+      "ai_generated"
+    ],
+    "availability": [
+      "available",
+      "absent",
+      "restricted",
+      "broken",
+      "unclear"
+    ],
+    "linkage": [
+      "exact",
+      "plausible",
+      "unknown",
+      "conflict",
+      "na"
+    ],
+    "stage": [
+      "train",
+      "validation",
+      "test",
+      "analysis"
+    ],
+    "completeness": [
+      "complete",
+      "partial",
+      "none",
+      "unclear",
+      "na"
+    ],
+    "match": [
+      "matched",
+      "different",
+      "mixed",
+      "unclear",
+      "na"
+    ],
+    "control": [
+      "yes",
+      "no",
+      "unclear",
+      "na"
+    ],
+    "channel": [
+      "paper",
+      "code"
+    ],
+    "status": [
+      "ER",
+      "VC",
+      "NR",
+      "NA",
+      "UV"
+    ]
+  },
+  "refs": {
+    "screening.record_id": "inventory",
+    "dedup.record_id": "inventory",
+    "dedup.canonical_id": "inventory",
+    "frame.paper_id": "inventory",
+    "independent.paper_id": "frame",
+    "papers.annotation_id": "independent",
+    "operations.annotation_id": "independent",
+    "operations.paired_id": "operations",
+    "evidence.annotation_id": "independent",
+    "evidence.operation_id": "operations",
+    "adjudication.first_id": "independent",
+    "adjudication.second_id": "independent",
+    "adjudication.evidence_id": "evidence",
+    "candidates.left_id": "inventory",
+    "candidates.right_id": "inventory"
+  }
+}

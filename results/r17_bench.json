@@ -1,0 +1,22 @@
+[
+ {
+  "gpu": "NVIDIA A10",
+  "net": "resnet50",
+  "seconds_per_step": {
+   "none": 0.04876363277435303,
+   "nearest": 0.05604685147603353,
+   "lowpass": 0.057397079467773435,
+   "reference": 0.04966123104095459
+  }
+ },
+ {
+  "gpu": "NVIDIA A10",
+  "net": "dinov2",
+  "seconds_per_step": {
+   "none": 0.06255719661712647,
+   "nearest": 0.06885979175567628,
+   "lowpass": 0.07049212455749512,
+   "reference": 0.06307241916656495
+  }
+ }
+]

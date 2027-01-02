@@ -1,0 +1,35 @@
+Experiment 32, design check (before registration): what would B's primary tests give if zoom
+
+STAND-INS from experiment 31 (points; pooled over 6 cells; bootstrap SE)
+                     reference                                orig_box
+  cost_out   0.25    +3.48 (SE 0.196, 95% [+3.10, +3.85])   +2.10 (SE 0.177, 95% [+1.75, +2.44])
+  diff       0.25    +3.08 (SE 0.210, 95% [+2.67, +3.50])   +2.26 (SE 0.201, 95% [+1.86, +2.65])
+  alias_out  0.25    +1.48 (SE 0.165, 95% [+1.16, +1.81])   +1.22 (SE 0.168, 95% [+0.89, +1.55])
+  choice_out 0.25    +3.33 (SE 0.190, 95% [+2.96, +3.69])   +1.98 (SE 0.178, 95% [+1.62, +2.32])
+  cost_out   0.375   +1.19 (SE 0.194, 95% [+0.80, +1.57])   +0.67 (SE 0.162, 95% [+0.35, +0.98])
+  diff       0.375   +0.79 (SE 0.228, 95% [+0.35, +1.23])   +0.82 (SE 0.184, 95% [+0.46, +1.18])
+  alias_out  0.375   +0.82 (SE 0.167, 95% [+0.49, +1.15])   +0.65 (SE 0.139, 95% [+0.38, +0.93])
+  choice_out 0.375   +0.99 (SE 0.192, 95% [+0.62, +1.36])   +0.53 (SE 0.163, 95% [+0.21, +0.84])
+  infl_in    1.5     +4.65 (SE 0.142, 95% [+4.37, +4.93])   +4.47 (SE 0.143, 95% [+4.19, +4.75])
+  cost_in    1.5     +0.40 (SE 0.114, 95% [+0.18, +0.62])   -0.15 (SE 0.114, 95% [-0.38, +0.07])
+  gap_in     1.5     +0.39 (SE 0.107, 95% [+0.18, +0.61])   +0.39 (SE 0.071, 95% [+0.25, +0.53])
+  (alias_out: bilinear minus nearest arm; only its spread is used below)
+
+CHOICES WITH PICKS REDONE IN EVERY DRAW (95% intervals; both versions must pass)
+  choice_out 0.25   reference [+2.49, +3.55]  mean shift -0.30, SD 0.271
+  choice_out 0.25   orig_box  [+1.26, +2.17]  mean shift -0.24, SD 0.229
+  gap_in     1.5    reference [+0.14, +0.62]  mean shift -0.03, SD 0.121
+  gap_in     1.5    orig_box  [+0.07, +0.50]  mean shift -0.09, SD 0.112
+  choice_out 0.375  reference [+0.33, +1.20]  mean shift -0.22, SD 0.223
+  choice_out 0.375  orig_box  [-0.02, +0.72]  mean shift -0.18, SD 0.191
+
+POWER: share of simulated runs in which each family is confirmed
+  step 1: Holm over the three families at 0.25; step 2: Holm at 0.375 if all pass step 1
+  scenario                                       | step 1 (0.25)        | step 2 (0.375)       | 0.375 alone, Holm
+                                                 |   cost  alias choice |   cost  alias choice |   cost  alias choice
+  stand-ins; filter removes all of the cost      |  99.9% 100.0% 100.0%  |  87.7%  99.3%  45.1%  |  87.7%  99.4%  45.1% 
+  stand-ins; filter removes half                 | 100.0% 100.0% 100.0%  |  85.1%  57.5%  40.3%  |  85.2%  57.5%  40.3% 
+  stand-ins; filter removes a quarter            |  99.9%  87.7% 100.0%  |  75.2%  14.6%  31.3%  |  84.1%  14.8%  34.0% 
+  zoom out 40% as strong; filter removes half    |  98.2%  65.5%  66.0%  |   1.6%   4.4%   0.5%  |   1.8%   5.0%   0.6% 
+  zoom out 30% as strong; filter removes half    |  72.2%  35.6%  23.4%  |   0.2%   1.4%   0.1%  |   0.4%   2.6%   0.1% 
+  no effect anywhere (in-costs 0)                |   0.0%   0.2%   0.0%  |   0.0%   0.0%   0.0%  |   0.0%   0.2%   0.0% 

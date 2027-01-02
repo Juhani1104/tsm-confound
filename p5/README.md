@@ -1,5 +1,10 @@
 # P5 · Perturbation implementation and reporting audit
 
+The [stages 2–6 amendment](PREREGISTRATION_AMENDMENT.md) specifies the
+specialist-only Tier 2 inventories and the quicknet round fixed by the
+amendment merge time. Record and verify that round before downstream
+draws. The completed ICASSP Other audit retains its original registration.
+
 The [protocol](PROTOCOL.md) and [randomization registration](PREREGISTRATION.json)
 govern the revised design. The older beacon-based instructions and tools below
 do not implement this registration. Keep [exploratory work](related_work.md) separate.

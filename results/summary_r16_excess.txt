@@ -1,0 +1,134 @@
+EXPLORATORY (planned after the registered result; src/r16_excess.py was committed before computing).
+Does the excess damage of the network without augmentation predict the inflation of the arm trained
+with the implementation it is tested with? Points: 3 datasets x 2 networks x 2 changes x 3 strengths
+x {nearest, bilinear}. P1: excess_none on even test images, inflation on odd ones. P2: stage 2 (ResNet-50
+seed 0, calibration split of the training data). Points of accuracy.
+
+truth reference
+  predictor P1, all points
+      n 72  Spearman +0.59  rule infl=excess: MAE 0.98, within 1 point 78%  LODO b 0.74 0.76 0.69, MAE 0.87  share not repaired -0.57
+    change lowres
+      n 36  Spearman +0.28  rule infl=excess: MAE 1.54, within 1 point 58%  LODO b 0.00 -0.01 -0.04, MAE 1.14  share not repaired +2.80
+    change rotate
+      n 36  Spearman +0.95  rule infl=excess: MAE 0.42, within 1 point 97%  LODO b 0.86 0.90 0.85, MAE 0.31  share not repaired +0.18
+    network dinov2
+      n 36  Spearman +0.57  rule infl=excess: MAE 0.81, within 1 point 83%  LODO b 0.82 0.85 0.81, MAE 0.73  share not repaired -0.47
+    network resnet50
+      n 36  Spearman +0.61  rule infl=excess: MAE 1.14, within 1 point 72%  LODO b 0.69 0.72 0.62, MAE 1.00  share not repaired -0.68
+  predictor P2, all points
+      n 72  Spearman +0.51  rule infl=excess: MAE 1.51, within 1 point 54%  LODO b 0.48 0.57 0.45, MAE 1.01  share not repaired -0.57
+    change lowres
+      n 36  Spearman +0.17  rule infl=excess: MAE 1.91, within 1 point 53%  LODO b -0.29 -0.18 -0.34, MAE 1.17  share not repaired +2.80
+    change rotate
+      n 36  Spearman +0.87  rule infl=excess: MAE 1.12, within 1 point 56%  LODO b 0.63 0.69 0.64, MAE 0.53  share not repaired +0.18
+    network dinov2
+      n 36  Spearman +0.38  rule infl=excess: MAE 1.81, within 1 point 50%  LODO b 0.36 0.42 0.34, MAE 0.99  share not repaired -0.47
+    network resnet50
+      n 36  Spearman +0.63  rule infl=excess: MAE 1.22, within 1 point 58%  LODO b 0.60 0.72 0.55, MAE 1.01  share not repaired -0.68
+
+truth orig_box
+  predictor P1, all points
+      n 72  Spearman +0.67  rule infl=excess: MAE 0.74, within 1 point 74%  LODO b 0.99 0.90 0.94, MAE 0.74  share not repaired -0.82
+    change lowres
+      n 36  Spearman +0.54  rule infl=excess: MAE 0.85, within 1 point 72%  LODO b 1.15 0.22 0.51, MAE 0.93  share not repaired +5.28
+    change rotate
+      n 36  Spearman +0.71  rule infl=excess: MAE 0.63, within 1 point 75%  LODO b 0.96 1.00 1.01, MAE 0.64  share not repaired -0.27
+    network dinov2
+      n 36  Spearman +0.66  rule infl=excess: MAE 0.56, within 1 point 81%  LODO b 1.05 0.89 0.97, MAE 0.58  share not repaired -0.33
+    network resnet50
+      n 36  Spearman +0.67  rule infl=excess: MAE 0.91, within 1 point 67%  LODO b 0.93 0.91 0.92, MAE 0.92  share not repaired -1.79
+  predictor P2, all points
+      n 72  Spearman +0.47  rule infl=excess: MAE 1.10, within 1 point 64%  LODO b 0.57 0.66 0.62, MAE 0.96  share not repaired -0.82
+    change lowres
+      n 36  Spearman +0.20  rule infl=excess: MAE 1.20, within 1 point 67%  LODO b 0.25 0.04 -0.13, MAE 0.95  share not repaired +5.28
+    change rotate
+      n 36  Spearman +0.66  rule infl=excess: MAE 1.01, within 1 point 61%  LODO b 0.66 0.77 0.76, MAE 0.89  share not repaired -0.27
+    network dinov2
+      n 36  Spearman +0.39  rule infl=excess: MAE 1.23, within 1 point 56%  LODO b 0.50 0.54 0.52, MAE 0.92  share not repaired -0.33
+    network resnet50
+      n 36  Spearman +0.54  rule infl=excess: MAE 0.98, within 1 point 72%  LODO b 0.65 0.79 0.72, MAE 0.97  share not repaired -1.79
+
+READING (fixed before computing; P1, both truths, Spearman >= 0.8 and LODO MAE <= 1): DOES NOT PREDICT by this rule
+
+EVERY POINT (truth reference | orig_box): P1, P2, inflation, excess_none - excess_left (odd images)
+  food101    resnet50 rotate     5 nearest    +2.35  +2.97  +1.89 =  +2.45 -  +0.56  |   +1.24  +1.85  +1.88 =  +1.13 -  -0.75
+  food101    resnet50 rotate     5 bilinear   +1.23  +1.18  +0.69 =  +1.13 -  +0.44  |   +0.11  +0.06  -0.23 =  -0.19 -  +0.04
+  food101    resnet50 rotate    15 nearest    +8.83  +9.95  +8.13 =  +8.86 -  +0.73  |   +7.53  +9.06  +8.16 =  +7.62 -  -0.54
+  food101    resnet50 rotate    15 bilinear   +1.44  +1.03  +0.94 =  +1.30 -  +0.35  |   +0.15  +0.14  +0.18 =  +0.06 -  -0.12
+  food101    resnet50 rotate    30 nearest    +4.32  +4.70  +3.53 =  +4.03 -  +0.50  |   +3.03  +3.56  +3.59 =  +2.78 -  -0.81
+  food101    resnet50 rotate    30 bilinear   +1.30  +1.33  +0.90 =  +1.23 -  +0.33  |   +0.01  +0.19  +0.02 =  -0.02 -  -0.04
+  food101    resnet50 lowres   0.5 nearest    -1.86  -0.73  -0.75 =  -1.48 -  -0.73  |   -1.26  -0.73  -0.76 =  -1.22 -  -0.46
+  food101    resnet50 lowres   0.5 bilinear   +0.55  +0.79  +0.26 =  +0.61 -  +0.35  |   +1.15  +0.79  +0.60 =  +0.87 -  +0.28
+  food101    resnet50 lowres 0.375 nearest    -0.90  -0.07  +0.70 =  -0.83 -  -1.54  |   -0.14  +0.36  +1.08 =  -0.04 -  -1.12
+  food101    resnet50 lowres 0.375 bilinear   -1.92  -1.26  -1.30 =  -1.89 -  -0.60  |   -1.16  -0.83  -0.78 =  -1.10 -  -0.32
+  food101    resnet50 lowres  0.25 nearest    -3.44  -3.17  +1.55 =  -3.33 -  -4.88  |   -2.09  -2.15  +1.46 =  -2.18 -  -3.64
+  food101    resnet50 lowres  0.25 bilinear   -3.72  -3.91  -0.40 =  -3.78 -  -3.38  |   -2.37  -2.89  -0.12 =  -2.63 -  -2.51
+  food101    dinov2   rotate     5 nearest    +1.54  +2.97  +1.27 =  +1.68 -  +0.41  |   +1.42  +1.85  +1.29 =  +1.58 -  +0.29
+  food101    dinov2   rotate     5 bilinear   +0.46  +1.18  +0.21 =  +0.35 -  +0.13  |   +0.34  +0.06  +0.19 =  +0.24 -  +0.05
+  food101    dinov2   rotate    15 nearest    +6.51  +9.95  +5.98 =  +6.83 -  +0.85  |   +6.29  +9.06  +6.05 =  +6.73 -  +0.68
+  food101    dinov2   rotate    15 bilinear   +0.53  +1.03  +0.09 =  +0.35 -  +0.26  |   +0.30  +0.14  +0.11 =  +0.25 -  +0.14
+  food101    dinov2   rotate    30 nearest    +3.52  +4.70  +2.67 =  +3.69 -  +1.02  |   +3.34  +3.56  +2.37 =  +3.33 -  +0.96
+  food101    dinov2   rotate    30 bilinear   +0.65  +1.33  +0.31 =  +0.54 -  +0.23  |   +0.47  +0.19  +0.14 =  +0.19 -  +0.05
+  food101    dinov2   lowres   0.5 nearest    -0.55  -0.73  -0.12 =  -0.42 -  -0.30  |   -0.56  -0.73  -0.34 =  -0.46 -  -0.12
+  food101    dinov2   lowres   0.5 bilinear   +0.28  +0.79  +0.35 =  +0.34 -  -0.00  |   +0.28  +0.79  +0.27 =  +0.30 -  +0.03
+  food101    dinov2   lowres 0.375 nearest    +0.13  -0.07  +0.46 =  +0.03 -  -0.44  |   +0.21  +0.36  +0.26 =  +0.16 -  -0.10
+  food101    dinov2   lowres 0.375 bilinear   -0.75  -1.26  -0.57 =  -0.83 -  -0.26  |   -0.67  -0.83  -0.59 =  -0.70 -  -0.10
+  food101    dinov2   lowres  0.25 nearest    -0.02  -3.17  +3.03 =  -0.28 -  -3.30  |   +0.16  -2.15  +1.94 =  -0.04 -  -1.99
+  food101    dinov2   lowres  0.25 bilinear   -1.02  -3.91  +1.41 =  -1.19 -  -2.60  |   -0.84  -2.89  +0.56 =  -0.96 -  -1.52
+  dtd        resnet50 rotate     5 nearest    +1.73  +2.26  +1.51 =  +2.18 -  +0.67  |   +0.26  -0.26  +1.39 =  +1.05 -  -0.34
+  dtd        resnet50 rotate     5 bilinear   +0.85  +0.66  +0.60 =  +0.64 -  +0.04  |   -0.63  -1.86  +0.31 =  -0.49 -  -0.80
+  dtd        resnet50 rotate    15 nearest    +3.49  +5.66  +3.40 =  +4.39 -  +0.99  |   +2.04  +3.53  +3.17 =  +3.53 -  +0.36
+  dtd        resnet50 rotate    15 bilinear   +0.86  +1.60  +0.36 =  +0.53 -  +0.17  |   -0.59  -0.53  +1.01 =  -0.33 -  -1.34
+  dtd        resnet50 rotate    30 nearest    +2.65  +4.05  +2.38 =  +3.35 -  +0.97  |   +1.72  +1.86  +1.37 =  +1.83 -  +0.46
+  dtd        resnet50 rotate    30 bilinear   +0.95  +1.20  +0.60 =  +1.02 -  +0.43  |   +0.02  -0.99  +0.46 =  -0.50 -  -0.96
+  dtd        resnet50 lowres   0.5 nearest    -1.34  -2.13  -1.00 =  -1.91 -  -0.91  |   -1.06  -1.20  -0.96 =  -1.34 -  -0.38
+  dtd        resnet50 lowres   0.5 bilinear   +0.94  -0.27  +0.00 =  +0.40 -  +0.40  |   +1.21  +0.66  +0.38 =  +0.98 -  +0.60
+  dtd        resnet50 lowres 0.375 nearest    -0.47  -1.86  +2.36 =  +0.83 -  -1.53  |   +0.51  -0.53  +1.45 =  +0.83 -  -0.62
+  dtd        resnet50 lowres 0.375 bilinear   -1.62  -2.52  +0.21 =  -0.87 -  -1.09  |   -0.64  -1.19  -0.70 =  -0.87 -  -0.17
+  dtd        resnet50 lowres  0.25 nearest    -0.72  +0.00  +4.28 =  -0.21 -  -4.49  |   +0.49  +0.26  +3.68 =  +0.64 -  -3.04
+  dtd        resnet50 lowres  0.25 bilinear   -2.13  -2.12  +2.11 =  -1.30 -  -3.40  |   -0.91  -1.86  +1.09 =  -0.45 -  -1.53
+  dtd        dinov2   rotate     5 nearest    +1.54  +2.26  +0.59 =  +0.64 -  +0.05  |   +1.18  -0.26  +1.21 =  +0.68 -  -0.53
+  dtd        dinov2   rotate     5 bilinear   +0.19  +0.66  +0.48 =  +0.44 -  -0.04  |   -0.17  -1.86  +0.89 =  +0.48 -  -0.41
+  dtd        dinov2   rotate    15 nearest    +3.40  +5.66  +2.71 =  +3.12 -  +0.40  |   +2.84  +3.53  +3.28 =  +3.13 -  -0.15
+  dtd        dinov2   rotate    15 bilinear   +0.41  +1.60  +0.56 =  +0.79 -  +0.22  |   -0.15  -0.53  +1.07 =  +0.80 -  -0.28
+  dtd        dinov2   rotate    30 nearest    +4.04  +4.05  +2.33 =  +3.05 -  +0.72  |   +3.44  +1.86  +2.90 =  +2.91 -  +0.01
+  dtd        dinov2   rotate    30 bilinear   +0.78  +1.20  +0.89 =  +0.93 -  +0.03  |   +0.17  -0.99  +1.11 =  +0.79 -  -0.32
+  dtd        dinov2   lowres   0.5 nearest    -0.32  -2.13  -0.28 =  -0.77 -  -0.49  |   -0.23  -1.20  -0.81 =  -1.06 -  -0.26
+  dtd        dinov2   lowres   0.5 bilinear   +0.43  -0.27  +0.68 =  +0.68 -  +0.00  |   +0.51  +0.66  +0.55 =  +0.38 -  -0.17
+  dtd        dinov2   lowres 0.375 nearest    -0.02  -1.86  +1.36 =  -0.11 -  -1.47  |   +0.13  -0.53  +0.83 =  +0.34 -  -0.49
+  dtd        dinov2   lowres 0.375 bilinear   -0.89  -2.52  -0.17 =  -1.30 -  -1.13  |   -0.74  -1.19  -0.47 =  -0.85 -  -0.38
+  dtd        dinov2   lowres  0.25 nearest    +1.36  +0.00  +7.11 =  +2.87 -  -4.23  |   +1.79  +0.26  +4.94 =  +2.87 -  -2.06
+  dtd        dinov2   lowres  0.25 bilinear   -0.94  -2.12  +3.66 =  +0.26 -  -3.40  |   -0.51  -1.86  +1.89 =  +0.26 -  -1.64
+  caltech256 resnet50 rotate     5 nearest    +2.79  +2.27  +2.01 =  +2.72 -  +0.71  |   +1.26  +1.32  +1.14 =  +0.99 -  -0.14
+  caltech256 resnet50 rotate     5 bilinear   +0.71  +0.66  +0.24 =  +0.64 -  +0.40  |   -0.82  -0.29  +0.30 =  -1.09 -  -1.39
+  caltech256 resnet50 rotate    15 nearest    +5.64  +6.23  +5.59 =  +5.81 -  +0.22  |   +4.34  +5.40  +4.74 =  +4.35 -  -0.38
+  caltech256 resnet50 rotate    15 bilinear   +0.63  +1.04  +0.44 =  +0.81 -  +0.37  |   -0.67  +0.21  +1.03 =  -0.65 -  -1.68
+  caltech256 resnet50 rotate    30 nearest    +3.59  +3.33  +3.77 =  +3.29 -  -0.48  |   +1.92  +1.48  +2.06 =  +1.70 -  -0.36
+  caltech256 resnet50 rotate    30 bilinear   +1.22  +0.86  +0.80 =  +1.19 -  +0.38  |   -0.45  -0.99  +2.38 =  -0.40 -  -2.78
+  caltech256 resnet50 lowres   0.5 nearest    -0.89  -0.36  -0.16 =  -0.52 -  -0.36  |   -0.56  +0.29  -0.38 =  -0.49 -  -0.11
+  caltech256 resnet50 lowres   0.5 bilinear   +0.34  +0.46  +0.37 =  +0.38 -  +0.01  |   +0.67  +1.11  +0.34 =  +0.40 -  +0.06
+  caltech256 resnet50 lowres 0.375 nearest    +0.06  +1.11  +0.91 =  +0.29 -  -0.62  |   +0.34  +1.63  +0.77 =  +0.76 -  -0.01
+  caltech256 resnet50 lowres 0.375 bilinear   -0.78  -0.39  -0.36 =  -0.81 -  -0.45  |   -0.50  +0.13  -0.30 =  -0.34 -  -0.04
+  caltech256 resnet50 lowres  0.25 nearest    -0.32  +0.69  +2.28 =  -0.18 -  -2.46  |   +0.57  +1.76  +1.72 =  +0.58 -  -1.13
+  caltech256 resnet50 lowres  0.25 bilinear   -2.13  -0.97  +0.18 =  -1.77 -  -1.95  |   -1.24  +0.10  -0.28 =  -1.01 -  -0.73
+  caltech256 dinov2   rotate     5 nearest    +1.01  +2.27  +0.73 =  +1.20 -  +0.48  |   +0.72  +1.32  +0.51 =  +0.79 -  +0.28
+  caltech256 dinov2   rotate     5 bilinear   +0.27  +0.66  +0.07 =  +0.24 -  +0.17  |   -0.02  -0.29  +0.21 =  -0.18 -  -0.39
+  caltech256 dinov2   rotate    15 nearest    +3.43  +6.23  +3.00 =  +3.45 -  +0.44  |   +3.07  +5.40  +3.01 =  +3.21 -  +0.20
+  caltech256 dinov2   rotate    15 bilinear   +0.27  +1.04  +0.12 =  +0.35 -  +0.22  |   -0.09  +0.21  +0.57 =  +0.11 -  -0.46
+  caltech256 dinov2   rotate    30 nearest    +2.61  +3.33  +2.46 =  +2.38 -  -0.08  |   +2.36  +1.48  +2.22 =  +2.03 -  -0.19
+  caltech256 dinov2   rotate    30 bilinear   -0.06  +0.86  +0.07 =  +0.11 -  +0.04  |   -0.31  -0.99  +0.89 =  -0.24 -  -1.13
+  caltech256 dinov2   lowres   0.5 nearest    -0.21  -0.36  +0.03 =  -0.17 -  -0.20  |   -0.21  +0.29  -0.14 =  -0.25 -  -0.11
+  caltech256 dinov2   lowres   0.5 bilinear   +0.08  +0.46  +0.15 =  +0.17 -  +0.02  |   +0.08  +1.11  -0.05 =  +0.09 -  +0.14
+  caltech256 dinov2   lowres 0.375 nearest    +0.43  +1.11  +0.28 =  +0.32 -  +0.04  |   +0.68  +1.63  +0.32 =  +0.51 -  +0.18
+  caltech256 dinov2   lowres 0.375 bilinear   -0.34  -0.39  -0.31 =  -0.40 -  -0.09  |   -0.10  +0.13  -0.12 =  -0.21 -  -0.09
+  caltech256 dinov2   lowres  0.25 nearest    +0.92  +0.69  +1.61 =  +0.94 -  -0.67  |   +1.56  +1.76  +1.38 =  +1.67 -  +0.30
+  caltech256 dinov2   lowres  0.25 bilinear   -0.60  -0.97  +0.32 =  -0.61 -  -0.92  |   +0.04  +0.10  +0.17 =  +0.12 -  -0.05
+
+SECONDARY: share not repaired (mean excess_left / mean excess_none), every arm under every implementation,
+mean over cells and strengths, truth reference | orig_box
+  rotate arm nearest   nearest +0.17 | +0.03;  bilinear +1.00 | -1.91;  bicubic +0.65 | +0.65
+  rotate arm bilinear  nearest +0.92 | +0.89;  bilinear +0.37 | +5.88;  bicubic +0.98 | +1.06
+  rotate arm reference nearest +1.02 | +0.89;  bilinear +0.89 | +5.60;  bicubic +0.98 | +1.58
+  lowres arm nearest   nearest +4.39 | -17.71;  bilinear +2.13 | +2.34;  antialias +0.68 | +0.80;  bicubic_noaa +1.69 | +1.52
+  lowres arm bilinear  nearest +1.66 | +0.09;  bilinear +1.44 | +1.38;  antialias +0.56 | +0.65;  bicubic_noaa +0.91 | +0.56
+  lowres arm reference nearest -4.77 | +40.01;  bilinear -0.68 | -1.73;  antialias +0.34 | +0.32;  bicubic_noaa -1.07 | -1.81

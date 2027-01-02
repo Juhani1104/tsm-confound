@@ -1,0 +1,573 @@
+3 datasets x 2 networks x 2 changes = 12 cells; 5 seeds; test images {'food101': 9999, 'dtd': 1880, 'caltech256': 10002}
+Accuracies in points. Rotation averages +/- the angle per image. Cells pooled with equal weight.
+
+PRIMARY. Registered interval: 95%, seeds and images resampled jointly within each cell, 20,000 draws,
+seed 20270103. A test passes if the interval lies above 0 under both truths; H2 must pass with the
+picks redone in each draw and with the picks held fixed. The first version of this report gave two
+separate intervals instead (images with seed means fixed; t over seeds); they are kept for comparison.
+  H1 inflation of the nearest arm under nearest, truth reference  +3.93  joint [+3.65, +4.22]   (first version: images [+3.73, +4.13], seeds [+3.76, +4.10])
+  H1 inflation of the nearest arm under nearest, truth orig_box   +3.42  joint [+3.16, +3.68]   (first version: images [+3.22, +3.61], seeds [+3.26, +3.58])
+  H1: PASS   (first version's rule: PASS)
+  H2 held-out's pick minus nearest's pick, truth reference  +1.96  joint, picks redone [+1.38, +2.14], picks fixed [+1.68, +2.25]   (first version: images [+1.75, +2.17], seeds [+1.82, +2.10])
+  H2 held-out's pick minus nearest's pick, truth orig_box   +1.05  joint, picks redone [+0.49, +1.31], picks fixed [+0.74, +1.37]   (first version: images [+0.84, +1.27], seeds [+0.92, +1.19])
+  H2: PASS   (first version's rule: PASS)
+
+PER CELL at the primary strength (reference | orig_box)
+  food101    resnet50 rotate  H1  +8.18 |  +8.11   H2  +0.45 |  +0.16  (held-out picks reference, nearest picks nearest)
+  food101    resnet50 lowres  H1  +1.87 |  +1.70   H2  +4.54 |  +3.08  (held-out picks reference, nearest picks nearest)
+  food101    dinov2   rotate  H1  +5.82 |  +5.88   H2  +0.23 |  +0.11  (held-out picks reference, nearest picks nearest)
+  food101    dinov2   lowres  H1  +3.21 |  +2.07   H2  +2.79 |  +1.59  (held-out picks reference, nearest picks nearest)
+  dtd        resnet50 rotate  H1  +3.07 |  +2.53   H2  +0.05 |  -0.83  (held-out picks bilinear, nearest picks nearest)
+  dtd        resnet50 lowres  H1  +4.39 |  +3.31   H2  +4.83 |  +4.09  (held-out picks reference, nearest picks nearest)
+  dtd        dinov2   rotate  H1  +2.31 |  +2.67   H2  +0.50 |  +0.82  (held-out picks reference, nearest picks nearest)
+  dtd        dinov2   lowres  H1  +5.89 |  +3.99   H2  +4.34 |  +2.28  (held-out picks reference, nearest picks nearest)
+  caltech256 resnet50 rotate  H1  +5.53 |  +4.72   H2  +0.79 |  -0.66  (held-out picks bilinear, nearest picks nearest)
+  caltech256 resnet50 lowres  H1  +2.32 |  +1.77   H2  +3.06 |  +1.52  (held-out picks reference, nearest picks nearest)
+  caltech256 dinov2   rotate  H1  +2.98 |  +2.90   H2  +0.27 |  -0.18  (held-out picks bilinear, nearest picks nearest)
+  caltech256 dinov2   lowres  H1  +1.60 |  +1.35   H2  +1.67 |  +0.68  (held-out picks reference, nearest picks nearest)
+
+SPREAD of the per-cell values over the 12 cells: mean, SD, min, max
+  H1 truth reference  +3.93  SD  2.03  min  +1.60  max  +8.18  cells above 0: 12 of 12
+  H2 truth reference  +1.96  SD  1.85  min  +0.05  max  +4.83  cells above 0: 12 of 12
+  H1 truth orig_box   +3.42  SD  1.99  min  +1.35  max  +8.11  cells above 0: 12 of 12
+  H2 truth orig_box   +1.05  SD  1.51  min  -0.83  max  +4.09  cells above 0: 9 of 12
+
+BY CHANGE: pooled over the 6 cells of each change, registered interval (H2: picks redone | fixed)
+  rotate truth reference H1  +4.65 [+4.38, +4.92]   H2  +0.38 [+0.06, +0.68] | [+0.07, +0.69]
+  rotate truth orig_box  H1  +4.47 [+4.19, +4.75]   H2  -0.10 [-0.43, +0.33] | [-0.42, +0.22]
+  lowres truth reference H1  +3.21 [+2.73, +3.70]   H2  +3.54 [+2.46, +3.84] | [+3.06, +4.03]
+  lowres truth orig_box  H1  +2.36 [+1.93, +2.80]   H2  +2.21 [+1.11, +2.56] | [+1.68, +2.74]
+
+PICKS AND REGRET per cell, primary strength: each implementation picks on the even half; regret =
+truth's best arm minus the picked arm, on the odd half (reference | orig_box)
+  food101    resnet50 rotate  bicubic -> reference 0.10 | 1.18;  nearest -> nearest 0.55 | 1.34;  bilinear -> bilinear 0.00 | 0.00
+  food101    resnet50 lowres  antialias -> reference 0.00 | 0.00;  nearest -> nearest 4.54 | 3.08;  bilinear -> bilinear 2.33 | 1.24;  bicubic_noaa -> nearest 4.54 | 3.08
+  food101    dinov2   rotate  bicubic -> reference 0.02 | 0.19;  nearest -> nearest 0.24 | 0.30;  bilinear -> bilinear 0.00 | 0.00
+  food101    dinov2   lowres  antialias -> reference 0.00 | 0.00;  nearest -> nearest 2.79 | 1.59;  bilinear -> bilinear 1.93 | 0.96;  bicubic_noaa -> nearest 2.79 | 1.59
+  dtd        resnet50 rotate  bicubic -> bilinear 0.10 | 0.83;  nearest -> nearest 0.15 | 0.00;  bilinear -> bilinear 0.10 | 0.83
+  dtd        resnet50 lowres  antialias -> reference 0.00 | 0.00;  nearest -> nearest 4.83 | 4.09;  bilinear -> bilinear 2.55 | 1.38;  bicubic_noaa -> nearest 4.83 | 4.09
+  dtd        dinov2   rotate  bicubic -> reference 0.00 | 0.00;  nearest -> nearest 0.50 | 0.82;  bilinear -> reference 0.00 | 0.00
+  dtd        dinov2   lowres  antialias -> reference 0.00 | 0.00;  nearest -> nearest 4.34 | 2.28;  bilinear -> nearest 4.34 | 2.28;  bicubic_noaa -> nearest 4.34 | 2.28
+  caltech256 resnet50 rotate  bicubic -> bilinear 0.00 | 0.66;  nearest -> nearest 0.79 | 0.00;  bilinear -> bilinear 0.00 | 0.66
+  caltech256 resnet50 lowres  antialias -> reference 0.00 | 0.04;  nearest -> nearest 3.06 | 1.56;  bilinear -> bilinear 1.39 | 0.00;  bicubic_noaa -> nearest 3.06 | 1.56
+  caltech256 dinov2   rotate  bicubic -> bilinear 0.00 | 0.18;  nearest -> nearest 0.27 | 0.00;  bilinear -> bilinear 0.00 | 0.18
+  caltech256 dinov2   lowres  antialias -> reference 0.00 | 0.00;  nearest -> nearest 1.67 | 0.68;  bilinear -> nearest 1.67 | 0.68;  bicubic_noaa -> nearest 1.67 | 0.68
+
+S MATRIX: accuracy of every arm (mean of seeds) under every implementation and truth, every strength
+  food101 resnet50 rotate: clean none 74.07  nearest 74.02  bilinear 74.52  reference 74.86
+        5         nearest      bilinear       bicubic     reference      orig_box
+      none              71.76         72.98         73.93         74.15         72.94
+      nearest           73.65         73.04         74.05         74.12         72.92
+      bilinear          72.16         74.12         74.32         74.55         74.25
+      reference         72.07         73.59         74.53         74.72         73.28
+       15         nearest      bilinear       bicubic     reference      orig_box
+      none              65.18         72.65         73.69         74.02         72.76
+      nearest           73.14         72.71         73.71         73.82         72.61
+      bilinear          65.86         74.03         74.15         74.45         74.08
+      reference         64.92         73.41         74.21         74.52         72.96
+       30         nearest      bilinear       bicubic     reference      orig_box
+      none              68.29         71.21         72.28         72.47         71.20
+      nearest           72.18         71.54         72.52         72.69         71.53
+      bilinear          69.66         72.90         73.11         73.32         73.01
+      reference         69.00         72.31         73.27         73.38         71.85
+  food101 resnet50 lowres: clean none 74.07  nearest 73.14  bilinear 73.40  reference 73.52
+      0.5         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              66.89         64.64         59.69         67.18         65.22         65.65
+      nearest           71.36         70.25         68.11         71.38         70.55         70.76
+      bilinear          71.73         71.23         69.79         71.87         71.43         71.51
+      reference         71.85         71.44         70.39         72.01         71.61         71.55
+    0.375         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              59.93         60.98         53.57         61.65         59.07         59.85
+      nearest           70.10         69.76         65.52         70.21         68.35         68.89
+      bilinear          70.08         70.43         67.30         70.58         69.66         69.99
+      reference         68.60         70.02         68.72         69.77         69.93         69.93
+     0.25         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              45.84         46.21         36.73         45.83         42.45         43.71
+      nearest           65.51         65.25         54.73         65.71         60.25         61.67
+      bilinear          65.43         65.96         57.10         65.74         62.24         63.34
+      reference         61.89         63.89         61.56         62.05         64.83         64.73
+  food101 dinov2 rotate: clean none 86.74  nearest 86.66  bilinear 87.03  reference 86.98
+        5         nearest      bilinear       bicubic     reference      orig_box
+      none              85.15         86.35         86.57         86.76         86.65
+      nearest           86.27         86.34         86.54         86.71         86.51
+      bilinear          85.32         86.72         86.76         86.92         86.85
+      reference         85.23         86.55         86.82         86.91         86.64
+       15         nearest      bilinear       bicubic     reference      orig_box
+      none              79.92         86.15         86.32         86.59         86.43
+      nearest           85.71         86.14         86.37         86.57         86.35
+      bilinear          80.74         86.53         86.50         86.82         86.70
+      reference         80.15         86.47         86.54         86.83         86.54
+       30         nearest      bilinear       bicubic     reference      orig_box
+      none              82.41         85.41         85.74         86.01         85.74
+      nearest           84.84         85.59         85.92         86.06         85.93
+      bilinear          83.38         86.12         86.12         86.35         86.26
+      reference         82.82         85.90         86.18         86.39         86.06
+  food101 dinov2 lowres: clean none 86.74  nearest 86.40  bilinear 86.36  reference 86.54
+      0.5         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              83.44         82.65         80.90         83.55         82.96         82.93
+      nearest           85.19         84.73         83.68         85.22         84.82         85.04
+      bilinear          85.32         85.18         84.57         85.36         85.22         85.26
+      reference         85.19         85.22         84.71         85.35         85.35         85.28
+    0.375         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              79.15         80.02         76.71         80.31         79.23         79.34
+      nearest           83.73         84.16         81.49         84.17         83.21         83.61
+      bilinear          83.74         84.30         82.53         84.24         83.91         84.08
+      reference         82.99         83.95         83.44         83.60         84.14         84.13
+     0.25         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              69.71         70.67         65.19         70.08         69.56         69.77
+      nearest           80.55         80.61         73.70         80.68         77.19         78.54
+      bilinear          80.47         80.83         74.91         80.58         78.10         79.34
+      reference         78.07         79.43         78.43         78.34         80.13         80.31
+  dtd resnet50 rotate: clean none 68.45  nearest 68.44  bilinear 68.17  reference 68.47
+        5         nearest      bilinear       bicubic     reference      orig_box
+      none              66.19         67.40         68.11         68.14         66.84
+      nearest           67.27         67.30         68.04         68.14         67.43
+      bilinear          66.62         68.03         68.04         68.14         67.30
+      reference         66.29         67.59         68.15         68.11         66.54
+       15         nearest      bilinear       bicubic     reference      orig_box
+      none              62.79         66.03         66.78         66.73         65.57
+      nearest           66.75         66.57         67.60         67.62         67.01
+      bilinear          63.98         67.66         67.82         67.83         66.56
+      reference         63.60         67.23         67.71         67.70         66.04
+       30         nearest      bilinear       bicubic     reference      orig_box
+      none              61.37         63.38         64.22         64.37         63.14
+      nearest           65.00         64.62         65.77         65.88         65.37
+      bilinear          63.90         66.21         66.38         66.51         65.52
+      reference         62.62         65.38         66.13         66.23         64.55
+  dtd resnet50 lowres: clean none 68.45  nearest 67.76  bilinear 67.68  reference 67.98
+      0.5         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              61.36         59.06         54.15         61.51         59.73         60.16
+      nearest           64.78         63.55         61.29         64.95         63.85         64.60
+      bilinear          65.21         64.52         62.77         65.64         64.84         65.12
+      reference         65.24         65.09         63.86         65.66         65.43         65.39
+    0.375         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              52.71         54.14         47.99         54.61         52.89         53.38
+      nearest           62.63         62.77         57.89         63.12         61.12         61.95
+      bilinear          62.62         63.53         59.90         63.31         62.48         63.23
+      reference         61.11         62.81         61.39         62.27         62.91         63.15
+     0.25         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              39.18         40.43         34.77         39.69         38.71         39.74
+      nearest           56.91         57.60         47.39         57.33         52.05         54.17
+      bilinear          56.37         58.02         50.19         56.99         54.52         56.24
+      reference         51.38         55.57         54.45         52.90         56.71         57.62
+  dtd dinov2 rotate: clean none 79.61  nearest 79.79  bilinear 79.62  reference 80.09
+        5         nearest      bilinear       bicubic     reference      orig_box
+      none              78.16         78.94         79.16         79.25         79.09
+      nearest           79.22         79.34         79.85         79.78         79.23
+      bilinear          78.85         79.69         79.66         79.71         79.32
+      reference         79.05         79.65         79.89         80.06         79.56
+       15         nearest      bilinear       bicubic     reference      orig_box
+      none              75.55         78.21         78.73         78.81         78.54
+      nearest           78.43         78.89         79.29         79.38         78.74
+      bilinear          76.41         79.23         79.39         79.52         78.96
+      reference         76.59         79.23         79.74         79.89         79.30
+       30         nearest      bilinear       bicubic     reference      orig_box
+      none              73.87         76.57         77.20         77.42         77.05
+      nearest           77.23         77.56         78.09         78.34         77.74
+      bilinear          75.18         78.14         78.21         78.35         77.95
+      reference         75.03         77.81         78.26         78.52         78.09
+  dtd dinov2 lowres: clean none 79.61  nearest 79.82  bilinear 79.66  reference 79.80
+      0.5         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              74.57         73.48         70.70         75.00         74.03         73.93
+      nearest           78.20         77.59         75.52         78.36         77.88         78.04
+      bilinear          78.02         78.09         76.61         78.30         78.05         78.21
+      reference         77.93         77.95         77.14         78.46         78.18         78.23
+    0.375         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              68.59         69.62         64.78         70.18         68.52         68.82
+      nearest           75.91         76.29         72.14         76.29         75.01         75.80
+      bilinear          75.74         76.57         73.41         76.62         75.55         76.26
+      reference         74.51         76.09         75.02         75.67         76.18         76.43
+     0.25         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              55.06         57.52         52.86         56.30         57.18         57.39
+      nearest           70.81         71.11         63.52         70.55         67.03         69.15
+      bilinear          69.93         71.27         65.15         70.31         68.39         70.12
+      reference         66.56         69.83         68.84         67.13         71.07         71.24
+  caltech256 resnet50 rotate: clean none 79.09  nearest 78.39  bilinear 78.88  reference 78.60
+        5         nearest      bilinear       bicubic     reference      orig_box
+      none              75.94         78.03         78.51         78.70         77.07
+      nearest           77.64         77.57         78.25         78.31         77.63
+      bilinear          75.42         78.31         78.57         78.72         76.91
+      reference         75.54         77.97         78.53         78.66         76.65
+       15         nearest      bilinear       bicubic     reference      orig_box
+      none              68.41         73.42         73.95         74.14         72.76
+      nearest           76.61         76.08         76.70         76.81         76.24
+      bilinear          71.50         77.15         77.43         77.55         75.52
+      reference         71.73         76.71         77.23         77.43         75.20
+       30         nearest      bilinear       bicubic     reference      orig_box
+      none              58.92         61.16         62.23         62.36         60.73
+      nearest           70.56         69.03         69.97         70.03         70.25
+      bilinear          68.23         71.07         71.31         71.51         68.36
+      reference         67.51         70.67         71.39         71.59         68.48
+  caltech256 resnet50 lowres: clean none 79.09  nearest 78.41  bilinear 78.32  reference 78.43
+      0.5         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              75.13         74.07         71.06         75.37         74.43         74.60
+      nearest           76.59         75.96         74.37         76.74         76.16         76.43
+      bilinear          76.94         76.53         75.32         77.00         76.54         76.59
+      reference         76.92         76.67         75.74         77.06         76.78         76.63
+    0.375         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              70.09         71.06         66.67         71.33         70.27         70.64
+      nearest           74.73         75.06         72.12         75.20         74.10         74.79
+      bilinear          74.74         75.40         73.40         75.40         74.86         75.29
+      reference         73.62         75.07         74.15         74.63         75.26         75.23
+     0.25         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              57.93         59.64         51.48         58.58         57.69         58.51
+      nearest           69.78         70.18         63.16         70.01         67.22         68.59
+      bilinear          69.60         70.63         65.50         69.91         68.82         70.04
+      reference         65.41         68.07         68.25         65.82         70.25         70.16
+  caltech256 dinov2 rotate: clean none 91.01  nearest 91.04  bilinear 91.23  reference 91.25
+        5         nearest      bilinear       bicubic     reference      orig_box
+      none              89.49         90.35         90.46         90.60         90.25
+      nearest           90.43         90.59         90.70         90.84         90.64
+      bilinear          90.02         90.90         90.94         91.02         90.58
+      reference         89.97         90.78         90.90         91.00         90.64
+       15         nearest      bilinear       bicubic     reference      orig_box
+      none              85.42         88.55         88.67         88.86         88.56
+      nearest           89.70         89.88         90.00         90.15         89.93
+      bilinear          88.04         90.24         90.27         90.41         89.82
+      reference         87.87         90.06         90.11         90.37         89.90
+       30         nearest      bilinear       bicubic     reference      orig_box
+      none              79.73         82.20         82.16         82.22         81.92
+      nearest           87.16         86.96         87.13         87.17         86.99
+      bilinear          86.12         87.81         87.70         87.86         86.62
+      reference         85.73         87.64         87.71         87.87         86.85
+  caltech256 dinov2 lowres: clean none 91.01  nearest 91.04  bilinear 90.93  reference 90.96
+      0.5         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              89.18         88.87         87.84         89.27         88.99         88.95
+      nearest           90.00         89.86         89.22         90.09         89.87         89.92
+      bilinear          90.06         90.05         89.63         90.21         90.05         90.12
+      reference         90.07         90.16         89.86         90.22         90.13         90.07
+    0.375         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              86.51         87.25         85.41         87.21         86.88         87.10
+      nearest           88.79         89.18         88.13         89.16         88.86         89.08
+      bilinear          88.71         89.29         88.54         89.14         89.10         89.17
+      reference         88.42         89.23         89.07         88.98         89.36         89.28
+     0.25         nearest      bilinear     antialias  bicubic_noaa     reference      orig_box
+      none              79.45         80.98         77.47         79.90         80.38         81.07
+      nearest           85.71         86.53         82.89         86.09         85.04         85.98
+      bilinear          85.45         86.35         83.59         85.74         85.57         86.33
+      reference         84.00         85.62         85.86         84.30         86.69         86.66
+
+INFLATION of every arm under every implementation, every strength, both truths:
+inflation = excess damage to none - excess damage left in the arm. Negative values are kept.
+  truth reference
+    food101    resnet50 rotate     5 nearest   nearest  +1.93 =  +2.40 -  +0.47;  bilinear  +0.10 =  +1.18 -  +1.08;  bicubic  +0.15 =  +0.22 -  +0.07
+    food101    resnet50 rotate     5 bilinear  nearest  +0.01 =  +2.40 -  +2.39;  bilinear  +0.74 =  +1.18 -  +0.44;  bicubic  -0.01 =  +0.22 -  +0.23
+    food101    resnet50 rotate     5 reference nearest  -0.26 =  +2.40 -  +2.66;  bilinear  +0.05 =  +1.18 -  +1.13;  bicubic  +0.02 =  +0.22 -  +0.20
+    food101    resnet50 rotate    15 nearest   nearest  +8.18 =  +8.85 -  +0.67;  bilinear  +0.26 =  +1.37 -  +1.11;  bicubic  +0.24 =  +0.34 -  +0.10
+    food101    resnet50 rotate    15 bilinear  nearest  +0.25 =  +8.85 -  +8.59;  bilinear  +0.95 =  +1.37 -  +0.42;  bicubic  +0.04 =  +0.34 -  +0.30
+    food101    resnet50 rotate    15 reference nearest  -0.76 =  +8.85 -  +9.60;  bilinear  +0.25 =  +1.37 -  +1.12;  bicubic  +0.03 =  +0.34 -  +0.31
+    food101    resnet50 rotate    30 nearest   nearest  +3.67 =  +4.18 -  +0.51;  bilinear  +0.11 =  +1.26 -  +1.15;  bicubic  +0.02 =  +0.19 -  +0.16
+    food101    resnet50 rotate    30 bilinear  nearest  +0.51 =  +4.18 -  +3.66;  bilinear  +0.85 =  +1.26 -  +0.42;  bicubic  -0.03 =  +0.19 -  +0.22
+    food101    resnet50 rotate    30 reference nearest  -0.20 =  +4.18 -  +4.38;  bilinear  +0.20 =  +1.26 -  +1.07;  bicubic  +0.08 =  +0.19 -  +0.11
+    food101    resnet50 lowres   0.5 nearest   nearest  -0.85 =  -1.67 -  -0.82;  bilinear  +0.28 =  +0.58 -  +0.30;  antialias  +3.10 =  +5.53 -  +2.43;  bicubic_noaa  -1.13 =  -1.96 -  -0.83
+    food101    resnet50 lowres   0.5 bilinear  nearest  -1.37 =  -1.67 -  -0.30;  bilinear  +0.38 =  +0.58 -  +0.20;  antialias  +3.89 =  +5.53 -  +1.64;  bicubic_noaa  -1.52 =  -1.96 -  -0.43
+    food101    resnet50 lowres   0.5 reference nearest  -1.43 =  -1.67 -  -0.24;  bilinear  +0.41 =  +0.58 -  +0.17;  antialias  +4.31 =  +5.53 -  +1.22;  bicubic_noaa  -1.56 =  -1.96 -  -0.40
+    food101    resnet50 lowres 0.375 nearest   nearest  +0.88 =  -0.86 -  -1.74;  bilinear  -0.50 =  -1.91 -  -1.41;  antialias  +2.67 =  +5.50 -  +2.83;  bicubic_noaa  -0.73 =  -2.58 -  -1.86
+    food101    resnet50 lowres 0.375 bilinear  nearest  -0.44 =  -0.86 -  -0.43;  bilinear  -1.14 =  -1.91 -  -0.77;  antialias  +3.14 =  +5.50 -  +2.36;  bicubic_noaa  -1.66 =  -2.58 -  -0.92
+    food101    resnet50 lowres 0.375 reference nearest  -2.19 =  -0.86 -  +1.33;  bilinear  -1.82 =  -1.91 -  -0.09;  antialias  +4.29 =  +5.50 -  +1.21;  bicubic_noaa  -2.74 =  -2.58 -  +0.16
+    food101    resnet50 lowres  0.25 nearest   nearest  +1.87 =  -3.39 -  -5.26;  bilinear  +1.25 =  -3.75 -  -5.00;  antialias  +0.21 =  +5.72 -  +5.52;  bicubic_noaa  +2.08 =  -3.38 -  -5.47
+    food101    resnet50 lowres  0.25 bilinear  nearest  -0.20 =  -3.39 -  -3.19;  bilinear  -0.03 =  -3.75 -  -3.72;  antialias  +0.59 =  +5.72 -  +5.14;  bicubic_noaa  +0.11 =  -3.38 -  -3.50
+    food101    resnet50 lowres  0.25 reference nearest  -6.32 =  -3.39 -  +2.93;  bilinear  -4.69 =  -3.75 -  +0.93;  antialias  +2.46 =  +5.72 -  +3.27;  bicubic_noaa  -6.15 =  -3.38 -  +2.77
+    food101    dinov2   rotate     5 nearest   nearest  +1.17 =  +1.61 -  +0.44;  bilinear  +0.04 =  +0.40 -  +0.37;  bicubic  +0.01 =  +0.19 -  +0.17
+    food101    dinov2   rotate     5 bilinear  nearest  +0.00 =  +1.61 -  +1.61;  bilinear  +0.20 =  +0.40 -  +0.21;  bicubic  +0.02 =  +0.19 -  +0.17
+    food101    dinov2   rotate     5 reference nearest  -0.07 =  +1.61 -  +1.68;  bilinear  +0.05 =  +0.40 -  +0.36;  bicubic  +0.09 =  +0.19 -  +0.10
+    food101    dinov2   rotate    15 nearest   nearest  +5.82 =  +6.67 -  +0.86;  bilinear  +0.01 =  +0.44 -  +0.44;  bicubic  +0.08 =  +0.27 -  +0.20
+    food101    dinov2   rotate    15 bilinear  nearest  +0.60 =  +6.67 -  +6.07;  bilinear  +0.16 =  +0.44 -  +0.28;  bicubic  -0.04 =  +0.27 -  +0.32
+    food101    dinov2   rotate    15 reference nearest  -0.01 =  +6.67 -  +6.68;  bilinear  +0.08 =  +0.44 -  +0.36;  bicubic  -0.01 =  +0.27 -  +0.29
+    food101    dinov2   rotate    30 nearest   nearest  +2.39 =  +3.60 -  +1.22;  bilinear  +0.13 =  +0.60 -  +0.47;  bicubic  +0.13 =  +0.27 -  +0.14
+    food101    dinov2   rotate    30 bilinear  nearest  +0.63 =  +3.60 -  +2.97;  bilinear  +0.37 =  +0.60 -  +0.23;  bicubic  +0.04 =  +0.27 -  +0.23
+    food101    dinov2   rotate    30 reference nearest  +0.03 =  +3.60 -  +3.58;  bilinear  +0.10 =  +0.60 -  +0.50;  bicubic  +0.06 =  +0.27 -  +0.21
+    food101    dinov2   lowres   0.5 nearest   nearest  -0.11 =  -0.48 -  -0.37;  bilinear  +0.22 =  +0.31 -  +0.10;  antialias  +0.91 =  +2.06 -  +1.14;  bicubic_noaa  -0.20 =  -0.59 -  -0.40
+    food101    dinov2   lowres   0.5 bilinear  nearest  -0.38 =  -0.48 -  -0.10;  bilinear  +0.28 =  +0.31 -  +0.04;  antialias  +1.40 =  +2.06 -  +0.65;  bicubic_noaa  -0.45 =  -0.59 -  -0.14
+    food101    dinov2   lowres   0.5 reference nearest  -0.64 =  -0.48 -  +0.16;  bilinear  +0.19 =  +0.31 -  +0.13;  antialias  +1.42 =  +2.06 -  +0.63;  bicubic_noaa  -0.59 =  -0.59 -  -0.00
+    food101    dinov2   lowres 0.375 nearest   nearest  +0.59 =  +0.08 -  -0.52;  bilinear  +0.15 =  -0.79 -  -0.95;  antialias  +0.80 =  +2.52 -  +1.72;  bicubic_noaa  -0.12 =  -1.08 -  -0.96
+    food101    dinov2   lowres 0.375 bilinear  nearest  -0.08 =  +0.08 -  +0.16;  bilinear  -0.40 =  -0.79 -  -0.40;  antialias  +1.15 =  +2.52 -  +1.38;  bicubic_noaa  -0.75 =  -1.08 -  -0.33
+    food101    dinov2   lowres 0.375 reference nearest  -1.07 =  +0.08 -  +1.15;  bilinear  -0.98 =  -0.79 -  +0.19;  antialias  +1.82 =  +2.52 -  +0.70;  bicubic_noaa  -1.62 =  -1.08 -  +0.54
+    food101    dinov2   lowres  0.25 nearest   nearest  +3.21 =  -0.15 -  -3.36;  bilinear  +2.32 =  -1.10 -  -3.42;  antialias  +0.88 =  +4.37 -  +3.49;  bicubic_noaa  +2.97 =  -0.52 -  -3.48
+    food101    dinov2   lowres  0.25 bilinear  nearest  +2.22 =  -0.15 -  -2.36;  bilinear  +1.62 =  -1.10 -  -2.72;  antialias  +1.18 =  +4.37 -  +3.19;  bicubic_noaa  +1.96 =  -0.52 -  -2.48
+    food101    dinov2   lowres  0.25 reference nearest  -2.21 =  -0.15 -  +2.06;  bilinear  -1.80 =  -1.10 -  +0.70;  antialias  +2.67 =  +4.37 -  +1.70;  bicubic_noaa  -2.31 =  -0.52 -  +1.80
+    dtd        resnet50 rotate     5 nearest   nearest  +1.08 =  +1.96 -  +0.88;  bilinear  -0.10 =  +0.74 -  +0.85;  bicubic  -0.07 =  +0.03 -  +0.11
+    dtd        resnet50 rotate     5 bilinear  nearest  +0.44 =  +1.96 -  +1.52;  bilinear  +0.63 =  +0.74 -  +0.11;  bicubic  -0.06 =  +0.03 -  +0.10
+    dtd        resnet50 rotate     5 reference nearest  +0.14 =  +1.96 -  +1.81;  bilinear  +0.22 =  +0.74 -  +0.52;  bicubic  +0.08 =  +0.03 -  -0.05
+    dtd        resnet50 rotate    15 nearest   nearest  +3.07 =  +3.94 -  +0.87;  bilinear  -0.35 =  +0.70 -  +1.05;  bicubic  -0.07 =  -0.05 -  +0.02
+    dtd        resnet50 rotate    15 bilinear  nearest  +0.09 =  +3.94 -  +3.85;  bilinear  +0.53 =  +0.70 -  +0.16;  bicubic  -0.06 =  -0.05 -  +0.01
+    dtd        resnet50 rotate    15 reference nearest  -0.16 =  +3.94 -  +4.10;  bilinear  +0.23 =  +0.70 -  +0.46;  bicubic  -0.04 =  -0.05 -  -0.02
+    dtd        resnet50 rotate    30 nearest   nearest  +2.12 =  +3.00 -  +0.88;  bilinear  -0.27 =  +0.98 -  +1.26;  bicubic  +0.04 =  +0.15 -  +0.11
+    dtd        resnet50 rotate    30 bilinear  nearest  +0.39 =  +3.00 -  +2.61;  bilinear  +0.69 =  +0.98 -  +0.30;  bicubic  +0.02 =  +0.15 -  +0.13
+    dtd        resnet50 rotate    30 reference nearest  -0.61 =  +3.00 -  +3.61;  bilinear  +0.13 =  +0.98 -  +0.85;  bicubic  +0.05 =  +0.15 -  +0.10
+    dtd        resnet50 lowres   0.5 nearest   nearest  -0.70 =  -1.63 -  -0.93;  bilinear  +0.37 =  +0.67 -  +0.30;  antialias  +3.02 =  +5.59 -  +2.56;  bicubic_noaa  -0.68 =  -1.78 -  -1.10
+    dtd        resnet50 lowres   0.5 bilinear  nearest  -1.26 =  -1.63 -  -0.37;  bilinear  +0.35 =  +0.67 -  +0.32;  antialias  +3.51 =  +5.59 -  +2.07;  bicubic_noaa  -0.98 =  -1.78 -  -0.80
+    dtd        resnet50 lowres   0.5 reference nearest  -1.81 =  -1.63 -  +0.18;  bilinear  +0.33 =  +0.67 -  +0.34;  antialias  +4.02 =  +5.59 -  +1.56;  bicubic_noaa  -1.54 =  -1.78 -  -0.23
+    dtd        resnet50 lowres 0.375 nearest   nearest  +1.69 =  +0.18 -  -1.51;  bilinear  +0.40 =  -1.24 -  -1.65;  antialias  +1.68 =  +4.90 -  +3.22;  bicubic_noaa  +0.29 =  -1.71 -  -2.00
+    dtd        resnet50 lowres 0.375 bilinear  nearest  +0.32 =  +0.18 -  -0.14;  bilinear  -0.19 =  -1.24 -  -1.05;  antialias  +2.33 =  +4.90 -  +2.57;  bicubic_noaa  -0.88 =  -1.71 -  -0.83
+    dtd        resnet50 lowres 0.375 reference nearest  -1.63 =  +0.18 -  +1.81;  bilinear  -1.35 =  -1.24 -  +0.11;  antialias  +3.38 =  +4.90 -  +1.52;  bicubic_noaa  -2.36 =  -1.71 -  +0.65
+    dtd        resnet50 lowres  0.25 nearest   nearest  +4.39 =  -0.47 -  -4.86;  bilinear  +3.83 =  -1.71 -  -5.54;  antialias  -0.71 =  +3.95 -  +4.66;  bicubic_noaa  +4.30 =  -0.98 -  -5.28
+    dtd        resnet50 lowres  0.25 bilinear  nearest  +1.38 =  -0.47 -  -1.85;  bilinear  +1.79 =  -1.71 -  -3.50;  antialias  -0.38 =  +3.95 -  +4.33;  bicubic_noaa  +1.49 =  -0.98 -  -2.47
+    dtd        resnet50 lowres  0.25 reference nearest  -5.80 =  -0.47 -  +5.33;  bilinear  -2.85 =  -1.71 -  +1.14;  antialias  +1.68 =  +3.95 -  +2.27;  bicubic_noaa  -4.79 =  -0.98 -  +3.81
+    dtd        dinov2   rotate     5 nearest   nearest  +0.53 =  +1.09 -  +0.56;  bilinear  -0.13 =  +0.31 -  +0.45;  bicubic  +0.16 =  +0.09 -  -0.07
+    dtd        dinov2   rotate     5 bilinear  nearest  +0.22 =  +1.09 -  +0.87;  bilinear  +0.29 =  +0.31 -  +0.02;  bicubic  +0.04 =  +0.09 -  +0.05
+    dtd        dinov2   rotate     5 reference nearest  +0.07 =  +1.09 -  +1.02;  bilinear  -0.10 =  +0.31 -  +0.41;  bicubic  -0.09 =  +0.09 -  +0.18
+    dtd        dinov2   rotate    15 nearest   nearest  +2.31 =  +3.26 -  +0.95;  bilinear  +0.11 =  +0.60 -  +0.49;  bicubic  -0.01 =  +0.09 -  +0.10
+    dtd        dinov2   rotate    15 bilinear  nearest  +0.15 =  +3.26 -  +3.11;  bilinear  +0.31 =  +0.60 -  +0.29;  bicubic  -0.05 =  +0.09 -  +0.13
+    dtd        dinov2   rotate    15 reference nearest  -0.04 =  +3.26 -  +3.30;  bilinear  -0.06 =  +0.60 -  +0.66;  bicubic  -0.06 =  +0.09 -  +0.15
+    dtd        dinov2   rotate    30 nearest   nearest  +2.44 =  +3.55 -  +1.11;  bilinear  +0.08 =  +0.85 -  +0.77;  bicubic  -0.02 =  +0.22 -  +0.24
+    dtd        dinov2   rotate    30 bilinear  nearest  +0.38 =  +3.55 -  +3.16;  bilinear  +0.64 =  +0.85 -  +0.21;  bicubic  +0.09 =  +0.22 -  +0.14
+    dtd        dinov2   rotate    30 reference nearest  +0.06 =  +3.55 -  +3.49;  bilinear  +0.15 =  +0.85 -  +0.70;  bicubic  -0.03 =  +0.22 -  +0.26
+    dtd        dinov2   lowres   0.5 nearest   nearest  -0.22 =  -0.54 -  -0.32;  bilinear  +0.26 =  +0.55 -  +0.30;  antialias  +0.97 =  +3.33 -  +2.36;  bicubic_noaa  -0.49 =  -0.97 -  -0.48
+    dtd        dinov2   lowres   0.5 bilinear  nearest  -0.57 =  -0.54 -  +0.03;  bilinear  +0.59 =  +0.55 -  -0.03;  antialias  +1.88 =  +3.33 -  +1.45;  bicubic_noaa  -0.72 =  -0.97 -  -0.24
+    dtd        dinov2   lowres   0.5 reference nearest  -0.80 =  -0.54 -  +0.26;  bilinear  +0.32 =  +0.55 -  +0.23;  antialias  +2.29 =  +3.33 -  +1.04;  bicubic_noaa  -0.69 =  -0.97 -  -0.28
+    dtd        dinov2   lowres 0.375 nearest   nearest  +0.84 =  -0.06 -  -0.90;  bilinear  +0.18 =  -1.10 -  -1.28;  antialias  +0.87 =  +3.74 -  +2.87;  bicubic_noaa  -0.38 =  -1.66 -  -1.28
+    dtd        dinov2   lowres 0.375 bilinear  nearest  +0.13 =  -0.06 -  -0.19;  bilinear  -0.07 =  -1.10 -  -1.02;  antialias  +1.61 =  +3.74 -  +2.14;  bicubic_noaa  -0.60 =  -1.66 -  -1.06
+    dtd        dinov2   lowres 0.375 reference nearest  -1.73 =  -0.06 -  +1.67;  bilinear  -1.19 =  -1.10 -  +0.10;  antialias  +2.59 =  +3.74 -  +1.16;  bicubic_noaa  -2.17 =  -1.66 -  +0.51
+    dtd        dinov2   lowres  0.25 nearest   nearest  +5.89 =  +2.12 -  -3.78;  bilinear  +3.73 =  -0.34 -  -4.07;  antialias  +0.81 =  +4.32 -  +3.51;  bicubic_noaa  +4.40 =  +0.88 -  -3.52
+    dtd        dinov2   lowres  0.25 bilinear  nearest  +3.65 =  +2.12 -  -1.53;  bilinear  +2.53 =  -0.34 -  -2.87;  antialias  +1.07 =  +4.32 -  +3.24;  bicubic_noaa  +2.80 =  +0.88 -  -1.91
+    dtd        dinov2   lowres  0.25 reference nearest  -2.39 =  +2.12 -  +4.51;  bilinear  -1.59 =  -0.34 -  +1.24;  antialias  +2.09 =  +4.32 -  +2.23;  bicubic_noaa  -3.06 =  +0.88 -  +3.95
+    caltech256 resnet50 rotate     5 nearest   nearest  +2.09 =  +2.76 -  +0.67;  bilinear  -0.06 =  +0.68 -  +0.74;  bicubic  +0.13 =  +0.19 -  +0.05
+    caltech256 resnet50 rotate     5 bilinear  nearest  -0.54 =  +2.76 -  +3.30;  bilinear  +0.27 =  +0.68 -  +0.41;  bicubic  +0.04 =  +0.19 -  +0.15
+    caltech256 resnet50 rotate     5 reference nearest  -0.36 =  +2.76 -  +3.12;  bilinear  -0.01 =  +0.68 -  +0.69;  bicubic  +0.06 =  +0.19 -  +0.12
+    caltech256 resnet50 rotate    15 nearest   nearest  +5.53 =  +5.73 -  +0.20;  bilinear  -0.01 =  +0.72 -  +0.73;  bicubic  +0.09 =  +0.19 -  +0.10
+    caltech256 resnet50 rotate    15 bilinear  nearest  -0.32 =  +5.73 -  +6.05;  bilinear  +0.32 =  +0.72 -  +0.40;  bicubic  +0.07 =  +0.19 -  +0.12
+    caltech256 resnet50 rotate    15 reference nearest  +0.03 =  +5.73 -  +5.70;  bilinear  -0.00 =  +0.72 -  +0.72;  bicubic  -0.01 =  +0.19 -  +0.20
+    caltech256 resnet50 rotate    30 nearest   nearest  +3.98 =  +3.44 -  -0.53;  bilinear  +0.20 =  +1.20 -  +1.00;  bicubic  +0.07 =  +0.13 -  +0.06
+    caltech256 resnet50 rotate    30 bilinear  nearest  +0.16 =  +3.44 -  +3.28;  bilinear  +0.76 =  +1.20 -  +0.44;  bicubic  -0.06 =  +0.13 -  +0.19
+    caltech256 resnet50 rotate    30 reference nearest  -0.64 =  +3.44 -  +4.08;  bilinear  +0.28 =  +1.20 -  +0.92;  bicubic  -0.06 =  +0.13 -  +0.20
+    caltech256 resnet50 lowres   0.5 nearest   nearest  -0.27 =  -0.70 -  -0.43;  bilinear  +0.15 =  +0.36 -  +0.21;  antialias  +1.58 =  +3.37 -  +1.79;  bicubic_noaa  -0.37 =  -0.95 -  -0.58
+    caltech256 resnet50 lowres   0.5 bilinear  nearest  -0.30 =  -0.70 -  -0.40;  bilinear  +0.35 =  +0.36 -  +0.01;  antialias  +2.15 =  +3.37 -  +1.22;  bicubic_noaa  -0.48 =  -0.95 -  -0.47
+    caltech256 resnet50 lowres   0.5 reference nearest  -0.57 =  -0.70 -  -0.13;  bilinear  +0.24 =  +0.36 -  +0.12;  antialias  +2.33 =  +3.37 -  +1.04;  bicubic_noaa  -0.67 =  -0.95 -  -0.28
+    caltech256 resnet50 lowres 0.375 nearest   nearest  +0.80 =  +0.18 -  -0.63;  bilinear  +0.16 =  -0.79 -  -0.96;  antialias  +1.61 =  +3.60 -  +1.99;  bicubic_noaa  +0.03 =  -1.06 -  -1.10
+    caltech256 resnet50 lowres 0.375 bilinear  nearest  +0.05 =  +0.18 -  +0.12;  bilinear  -0.26 =  -0.79 -  -0.54;  antialias  +2.14 =  +3.60 -  +1.46;  bicubic_noaa  -0.53 =  -1.06 -  -0.54
+    caltech256 resnet50 lowres 0.375 reference nearest  -1.46 =  +0.18 -  +1.64;  bilinear  -0.98 =  -0.79 -  +0.19;  antialias  +2.49 =  +3.60 -  +1.11;  bicubic_noaa  -1.69 =  -1.06 -  +0.62
+    caltech256 resnet50 lowres  0.25 nearest   nearest  +2.32 =  -0.25 -  -2.57;  bilinear  +1.01 =  -1.95 -  -2.96;  antialias  +2.15 =  +6.21 -  +4.06;  bicubic_noaa  +1.90 =  -0.90 -  -2.80
+    caltech256 resnet50 lowres  0.25 bilinear  nearest  +0.54 =  -0.25 -  -0.79;  bilinear  -0.14 =  -1.95 -  -1.81;  antialias  +2.89 =  +6.21 -  +3.32;  bicubic_noaa  +0.19 =  -0.90 -  -1.09
+    caltech256 resnet50 lowres  0.25 reference nearest  -5.09 =  -0.25 -  +4.84;  bilinear  -4.13 =  -1.95 -  +2.19;  antialias  +4.21 =  +6.21 -  +2.00;  bicubic_noaa  -5.33 =  -0.90 -  +4.43
+    caltech256 dinov2   rotate     5 nearest   nearest  +0.70 =  +1.11 -  +0.40;  bilinear  +0.00 =  +0.25 -  +0.25;  bicubic  +0.00 =  +0.14 -  +0.14
+    caltech256 dinov2   rotate     5 bilinear  nearest  +0.10 =  +1.11 -  +1.00;  bilinear  +0.14 =  +0.25 -  +0.11;  bicubic  +0.06 =  +0.14 -  +0.08
+    caltech256 dinov2   rotate     5 reference nearest  +0.07 =  +1.11 -  +1.03;  bilinear  +0.03 =  +0.25 -  +0.22;  bicubic  +0.04 =  +0.14 -  +0.10
+    caltech256 dinov2   rotate    15 nearest   nearest  +2.98 =  +3.44 -  +0.45;  bilinear  +0.04 =  +0.31 -  +0.27;  bicubic  +0.04 =  +0.19 -  +0.14
+    caltech256 dinov2   rotate    15 bilinear  nearest  +1.07 =  +3.44 -  +2.37;  bilinear  +0.14 =  +0.31 -  +0.17;  bicubic  +0.05 =  +0.19 -  +0.14
+    caltech256 dinov2   rotate    15 reference nearest  +0.94 =  +3.44 -  +2.49;  bilinear  -0.00 =  +0.31 -  +0.31;  bicubic  -0.06 =  +0.19 -  +0.25
+    caltech256 dinov2   rotate    30 nearest   nearest  +2.48 =  +2.50 -  +0.01;  bilinear  -0.19 =  +0.02 -  +0.21;  bicubic  +0.03 =  +0.07 -  +0.04
+    caltech256 dinov2   rotate    30 bilinear  nearest  +0.76 =  +2.50 -  +1.73;  bilinear  -0.02 =  +0.02 -  +0.04;  bicubic  -0.08 =  +0.07 -  +0.15
+    caltech256 dinov2   rotate    30 reference nearest  +0.35 =  +2.50 -  +2.15;  bilinear  -0.21 =  +0.02 -  +0.23;  bicubic  -0.09 =  +0.07 -  +0.16
+    caltech256 dinov2   lowres   0.5 nearest   nearest  -0.05 =  -0.19 -  -0.14;  bilinear  +0.12 =  +0.13 -  +0.01;  antialias  +0.50 =  +1.15 -  +0.65;  bicubic_noaa  -0.05 =  -0.28 -  -0.23
+    caltech256 dinov2   lowres   0.5 bilinear  nearest  -0.18 =  -0.19 -  -0.01;  bilinear  +0.12 =  +0.13 -  +0.01;  antialias  +0.73 =  +1.15 -  +0.43;  bicubic_noaa  -0.12 =  -0.28 -  -0.16
+    caltech256 dinov2   lowres   0.5 reference nearest  -0.24 =  -0.19 -  +0.05;  bilinear  +0.16 =  +0.13 -  -0.03;  antialias  +0.89 =  +1.15 -  +0.27;  bicubic_noaa  -0.19 =  -0.28 -  -0.09
+    caltech256 dinov2   lowres 0.375 nearest   nearest  +0.30 =  +0.37 -  +0.08;  bilinear  -0.05 =  -0.37 -  -0.32;  antialias  +0.74 =  +1.47 -  +0.73;  bicubic_noaa  -0.03 =  -0.32 -  -0.30
+    caltech256 dinov2   lowres 0.375 bilinear  nearest  -0.01 =  +0.37 -  +0.38;  bilinear  -0.18 =  -0.37 -  -0.19;  antialias  +0.91 =  +1.47 -  +0.56;  bicubic_noaa  -0.28 =  -0.32 -  -0.04
+    caltech256 dinov2   lowres 0.375 reference nearest  -0.57 =  +0.37 -  +0.94;  bilinear  -0.50 =  -0.37 -  +0.13;  antialias  +1.18 =  +1.47 -  +0.29;  bicubic_noaa  -0.70 =  -0.32 -  +0.38
+    caltech256 dinov2   lowres  0.25 nearest   nearest  +1.60 =  +0.93 -  -0.67;  bilinear  +0.88 =  -0.61 -  -1.48;  antialias  +0.76 =  +2.91 -  +2.15;  bicubic_noaa  +1.52 =  +0.47 -  -1.05
+    caltech256 dinov2   lowres  0.25 bilinear  nearest  +0.80 =  +0.93 -  +0.13;  bilinear  +0.17 =  -0.61 -  -0.78;  antialias  +0.92 =  +2.91 -  +1.99;  bicubic_noaa  +0.64 =  +0.47 -  -0.17
+    caltech256 dinov2   lowres  0.25 reference nearest  -1.76 =  +0.93 -  +2.69;  bilinear  -1.67 =  -0.61 -  +1.07;  antialias  +2.08 =  +2.91 -  +0.83;  bicubic_noaa  -1.91 =  +0.47 -  +2.39
+  truth orig_box
+    food101    resnet50 rotate     5 nearest   nearest  +1.91 =  +1.18 -  -0.73;  bilinear  +0.09 =  -0.04 -  -0.12;  bicubic  +0.13 =  -1.00 -  -1.13
+    food101    resnet50 rotate     5 bilinear  nearest  -0.91 =  +1.18 -  +2.09;  bilinear  -0.17 =  -0.04 -  +0.13;  bicubic  -0.92 =  -1.00 -  -0.07
+    food101    resnet50 rotate     5 reference nearest  -0.03 =  +1.18 -  +1.22;  bilinear  +0.27 =  -0.04 -  -0.31;  bicubic  +0.25 =  -1.00 -  -1.24
+    food101    resnet50 rotate    15 nearest   nearest  +8.11 =  +7.58 -  -0.53;  bilinear  +0.20 =  +0.10 -  -0.10;  bicubic  +0.17 =  -0.93 -  -1.10
+    food101    resnet50 rotate    15 bilinear  nearest  -0.65 =  +7.58 -  +8.23;  bilinear  +0.05 =  +0.10 -  +0.05;  bicubic  -0.86 =  -0.93 -  -0.07
+    food101    resnet50 rotate    15 reference nearest  -0.47 =  +7.58 -  +8.04;  bilinear  +0.55 =  +0.10 -  -0.44;  bicubic  +0.32 =  -0.93 -  -1.25
+    food101    resnet50 rotate    30 nearest   nearest  +3.55 =  +2.90 -  -0.65;  bilinear  -0.00 =  -0.01 -  -0.01;  bicubic  -0.09 =  -1.09 -  -1.00
+    food101    resnet50 rotate    30 bilinear  nearest  -0.44 =  +2.90 -  +3.35;  bilinear  -0.11 =  -0.01 -  +0.10;  bicubic  -0.99 =  -1.09 -  -0.10
+    food101    resnet50 rotate    30 reference nearest  +0.05 =  +2.90 -  +2.85;  bilinear  +0.46 =  -0.01 -  -0.46;  bicubic  +0.33 =  -1.09 -  -1.42
+    food101    resnet50 lowres   0.5 nearest   nearest  -0.63 =  -1.24 -  -0.61;  bilinear  +0.50 =  +1.01 -  +0.51;  antialias  +3.32 =  +5.96 -  +2.64;  bicubic_noaa  -0.91 =  -1.53 -  -0.62
+    food101    resnet50 lowres   0.5 bilinear  nearest  -1.02 =  -1.24 -  -0.22;  bilinear  +0.73 =  +1.01 -  +0.28;  antialias  +4.25 =  +5.96 -  +1.72;  bicubic_noaa  -1.17 =  -1.53 -  -0.36
+    food101    resnet50 lowres   0.5 reference nearest  -0.94 =  -1.24 -  -0.30;  bilinear  +0.90 =  +1.01 -  +0.11;  antialias  +4.81 =  +5.96 -  +1.16;  bicubic_noaa  -1.07 =  -1.53 -  -0.46
+    food101    resnet50 lowres 0.375 nearest   nearest  +1.11 =  -0.09 -  -1.20;  bilinear  -0.27 =  -1.13 -  -0.86;  antialias  +2.91 =  +6.28 -  +3.37;  bicubic_noaa  -0.49 =  -1.81 -  -1.31
+    food101    resnet50 lowres 0.375 bilinear  nearest  +0.00 =  -0.09 -  -0.09;  bilinear  -0.70 =  -1.13 -  -0.43;  antialias  +3.58 =  +6.28 -  +2.70;  bicubic_noaa  -1.22 =  -1.81 -  -0.59
+    food101    resnet50 lowres 0.375 reference nearest  -1.42 =  -0.09 -  +1.33;  bilinear  -1.05 =  -1.13 -  -0.08;  antialias  +5.06 =  +6.28 -  +1.22;  bicubic_noaa  -1.97 =  -1.81 -  +0.17
+    food101    resnet50 lowres  0.25 nearest   nearest  +1.70 =  -2.13 -  -3.83;  bilinear  +1.08 =  -2.50 -  -3.58;  antialias  +0.04 =  +6.98 -  +6.94;  bicubic_noaa  +1.91 =  -2.13 -  -4.04
+    food101    resnet50 lowres  0.25 bilinear  nearest  -0.04 =  -2.13 -  -2.09;  bilinear  +0.12 =  -2.50 -  -2.62;  antialias  +0.74 =  +6.98 -  +6.24;  bicubic_noaa  +0.27 =  -2.13 -  -2.40
+    food101    resnet50 lowres  0.25 reference nearest  -4.96 =  -2.13 -  +2.83;  bilinear  -3.33 =  -2.50 -  +0.83;  antialias  +3.81 =  +6.98 -  +3.17;  bicubic_noaa  -4.80 =  -2.13 -  +2.67
+    food101    dinov2   rotate     5 nearest   nearest  +1.26 =  +1.50 -  +0.24;  bilinear  +0.13 =  +0.29 -  +0.17;  bicubic  +0.10 =  +0.07 -  -0.03
+    food101    dinov2   rotate     5 bilinear  nearest  -0.04 =  +1.50 -  +1.54;  bilinear  +0.16 =  +0.29 -  +0.14;  bicubic  -0.02 =  +0.07 -  +0.10
+    food101    dinov2   rotate     5 reference nearest  +0.09 =  +1.50 -  +1.41;  bilinear  +0.20 =  +0.29 -  +0.09;  bicubic  +0.25 =  +0.07 -  -0.17
+    food101    dinov2   rotate    15 nearest   nearest  +5.88 =  +6.51 -  +0.63;  bilinear  +0.07 =  +0.28 -  +0.21;  bicubic  +0.14 =  +0.11 -  -0.03
+    food101    dinov2   rotate    15 bilinear  nearest  +0.56 =  +6.51 -  +5.95;  bilinear  +0.12 =  +0.28 -  +0.16;  bicubic  -0.09 =  +0.11 -  +0.20
+    food101    dinov2   rotate    15 reference nearest  +0.11 =  +6.51 -  +6.40;  bilinear  +0.20 =  +0.28 -  +0.08;  bicubic  +0.11 =  +0.11 -  -0.00
+    food101    dinov2   rotate    30 nearest   nearest  +2.25 =  +3.34 -  +1.09;  bilinear  -0.02 =  +0.33 -  +0.35;  bicubic  -0.01 =  +0.00 -  +0.01
+    food101    dinov2   rotate    30 bilinear  nearest  +0.45 =  +3.34 -  +2.88;  bilinear  +0.19 =  +0.33 -  +0.14;  bicubic  -0.14 =  +0.00 -  +0.14
+    food101    dinov2   rotate    30 reference nearest  +0.09 =  +3.34 -  +3.24;  bilinear  +0.17 =  +0.33 -  +0.16;  bicubic  +0.12 =  +0.00 -  -0.12
+    food101    dinov2   lowres   0.5 nearest   nearest  -0.36 =  -0.51 -  -0.15;  bilinear  -0.03 =  +0.29 -  +0.31;  antialias  +0.67 =  +2.03 -  +1.36;  bicubic_noaa  -0.44 =  -0.62 -  -0.18
+    food101    dinov2   lowres   0.5 bilinear  nearest  -0.45 =  -0.51 -  -0.06;  bilinear  +0.21 =  +0.29 -  +0.07;  antialias  +1.34 =  +2.03 -  +0.69;  bicubic_noaa  -0.51 =  -0.62 -  -0.11
+    food101    dinov2   lowres   0.5 reference nearest  -0.60 =  -0.51 -  +0.09;  bilinear  +0.23 =  +0.29 -  +0.05;  antialias  +1.47 =  +2.03 -  +0.56;  bicubic_noaa  -0.55 =  -0.62 -  -0.07
+    food101    dinov2   lowres 0.375 nearest   nearest  +0.30 =  +0.19 -  -0.12;  bilinear  -0.14 =  -0.68 -  -0.55;  antialias  +0.51 =  +2.63 -  +2.12;  bicubic_noaa  -0.41 =  -0.97 -  -0.56
+    food101    dinov2   lowres 0.375 bilinear  nearest  -0.15 =  +0.19 -  +0.34;  bilinear  -0.47 =  -0.68 -  -0.22;  antialias  +1.08 =  +2.63 -  +1.56;  bicubic_noaa  -0.82 =  -0.97 -  -0.16
+    food101    dinov2   lowres 0.375 reference nearest  -0.95 =  +0.19 -  +1.14;  bilinear  -0.86 =  -0.68 -  +0.18;  antialias  +1.95 =  +2.63 -  +0.69;  bicubic_noaa  -1.50 =  -0.97 -  +0.53
+    food101    dinov2   lowres  0.25 nearest   nearest  +2.07 =  +0.06 -  -2.01;  bilinear  +1.18 =  -0.90 -  -2.07;  antialias  -0.26 =  +4.58 -  +4.84;  bicubic_noaa  +1.83 =  -0.31 -  -2.14
+    food101    dinov2   lowres  0.25 bilinear  nearest  +1.19 =  +0.06 -  -1.13;  bilinear  +0.59 =  -0.90 -  -1.49;  antialias  +0.15 =  +4.58 -  +4.43;  bicubic_noaa  +0.93 =  -0.31 -  -1.24
+    food101    dinov2   lowres  0.25 reference nearest  -2.18 =  +0.06 -  +2.24;  bilinear  -1.77 =  -0.90 -  +0.87;  antialias  +2.71 =  +4.58 -  +1.88;  bicubic_noaa  -2.28 =  -0.31 -  +1.97
+    dtd        resnet50 rotate     5 nearest   nearest  +0.49 =  +0.65 -  +0.16;  bilinear  -0.69 =  -0.56 -  +0.13;  bicubic  -0.66 =  -1.27 -  -0.61
+    dtd        resnet50 rotate     5 bilinear  nearest  -0.03 =  +0.65 -  +0.68;  bilinear  +0.16 =  -0.56 -  -0.72;  bicubic  -0.53 =  -1.27 -  -0.74
+    dtd        resnet50 rotate     5 reference nearest  +0.41 =  +0.65 -  +0.24;  bilinear  +0.49 =  -0.56 -  -1.05;  bicubic  +0.35 =  -1.27 -  -1.62
+    dtd        resnet50 rotate    15 nearest   nearest  +2.53 =  +2.79 -  +0.26;  bilinear  -0.89 =  -0.46 -  +0.44;  bicubic  -0.62 =  -1.21 -  -0.59
+    dtd        resnet50 rotate    15 bilinear  nearest  +0.21 =  +2.79 -  +2.58;  bilinear  +0.65 =  -0.46 -  -1.11;  bicubic  +0.05 =  -1.21 -  -1.26
+    dtd        resnet50 rotate    15 reference nearest  +0.35 =  +2.79 -  +2.44;  bilinear  +0.74 =  -0.46 -  -1.20;  bicubic  +0.47 =  -1.21 -  -1.68
+    dtd        resnet50 rotate    30 nearest   nearest  +1.40 =  +1.78 -  +0.37;  bilinear  -0.99 =  -0.24 -  +0.75;  bicubic  -0.68 =  -1.07 -  -0.40
+    dtd        resnet50 rotate    30 bilinear  nearest  +0.15 =  +1.78 -  +1.62;  bilinear  +0.45 =  -0.24 -  -0.69;  bicubic  -0.21 =  -1.07 -  -0.86
+    dtd        resnet50 rotate    30 reference nearest  -0.16 =  +1.78 -  +1.94;  bilinear  +0.59 =  -0.24 -  -0.82;  bicubic  +0.51 =  -1.07 -  -1.58
+    dtd        resnet50 lowres   0.5 nearest   nearest  -1.02 =  -1.20 -  -0.18;  bilinear  +0.05 =  +1.10 -  +1.04;  antialias  +2.70 =  +6.01 -  +3.31;  bicubic_noaa  -1.00 =  -1.35 -  -0.35
+    dtd        resnet50 lowres   0.5 bilinear  nearest  -1.11 =  -1.20 -  -0.10;  bilinear  +0.50 =  +1.10 -  +0.60;  antialias  +3.66 =  +6.01 -  +2.35;  bicubic_noaa  -0.83 =  -1.35 -  -0.52
+    dtd        resnet50 lowres   0.5 reference nearest  -1.35 =  -1.20 -  +0.15;  bilinear  +0.79 =  +1.10 -  +0.31;  antialias  +4.48 =  +6.01 -  +1.53;  bicubic_noaa  -1.09 =  -1.35 -  -0.27
+    dtd        resnet50 lowres 0.375 nearest   nearest  +1.35 =  +0.67 -  -0.68;  bilinear  +0.06 =  -0.76 -  -0.82;  antialias  +1.34 =  +5.39 -  +4.05;  bicubic_noaa  -0.05 =  -1.22 -  -1.17
+    dtd        resnet50 lowres 0.375 bilinear  nearest  +0.05 =  +0.67 -  +0.62;  bilinear  -0.46 =  -0.76 -  -0.30;  antialias  +2.06 =  +5.39 -  +3.33;  bicubic_noaa  -1.15 =  -1.22 -  -0.07
+    dtd        resnet50 lowres 0.375 reference nearest  -1.37 =  +0.67 -  +2.04;  bilinear  -1.10 =  -0.76 -  +0.34;  antialias  +3.64 =  +5.39 -  +1.76;  bicubic_noaa  -2.11 =  -1.22 -  +0.88
+    dtd        resnet50 lowres  0.25 nearest   nearest  +3.31 =  +0.56 -  -2.74;  bilinear  +2.74 =  -0.68 -  -3.43;  antialias  -1.80 =  +4.98 -  +6.78;  bicubic_noaa  +3.21 =  +0.05 -  -3.16
+    dtd        resnet50 lowres  0.25 bilinear  nearest  +0.69 =  +0.56 -  -0.13;  bilinear  +1.10 =  -0.68 -  -1.78;  antialias  -1.07 =  +4.98 -  +6.05;  bicubic_noaa  +0.80 =  +0.05 -  -0.74
+    dtd        resnet50 lowres  0.25 reference nearest  -5.67 =  +0.56 -  +6.23;  bilinear  -2.72 =  -0.68 -  +2.04;  antialias  +1.81 =  +4.98 -  +3.17;  bicubic_noaa  -4.66 =  +0.05 -  +4.71
+    dtd        dinov2   rotate     5 nearest   nearest  +0.92 =  +0.93 -  +0.01;  bilinear  +0.26 =  +0.15 -  -0.10;  bicubic  +0.55 =  -0.07 -  -0.62
+    dtd        dinov2   rotate     5 bilinear  nearest  +0.45 =  +0.93 -  +0.48;  bilinear  +0.52 =  +0.15 -  -0.37;  bicubic  +0.27 =  -0.07 -  -0.34
+    dtd        dinov2   rotate     5 reference nearest  +0.41 =  +0.93 -  +0.52;  bilinear  +0.24 =  +0.15 -  -0.09;  bicubic  +0.26 =  -0.07 -  -0.32
+    dtd        dinov2   rotate    15 nearest   nearest  +2.67 =  +2.98 -  +0.31;  bilinear  +0.47 =  +0.32 -  -0.15;  bicubic  +0.35 =  -0.19 -  -0.54
+    dtd        dinov2   rotate    15 bilinear  nearest  +0.43 =  +2.98 -  +2.55;  bilinear  +0.59 =  +0.32 -  -0.27;  bicubic  +0.23 =  -0.19 -  -0.43
+    dtd        dinov2   rotate    15 reference nearest  +0.27 =  +2.98 -  +2.71;  bilinear  +0.25 =  +0.32 -  +0.07;  bicubic  +0.24 =  -0.19 -  -0.44
+    dtd        dinov2   rotate    30 nearest   nearest  +2.66 =  +3.18 -  +0.52;  bilinear  +0.30 =  +0.48 -  +0.18;  bicubic  +0.20 =  -0.15 -  -0.35
+    dtd        dinov2   rotate    30 bilinear  nearest  +0.41 =  +3.18 -  +2.77;  bilinear  +0.67 =  +0.48 -  -0.19;  bicubic  +0.11 =  -0.15 -  -0.26
+    dtd        dinov2   rotate    30 reference nearest  +0.11 =  +3.18 -  +3.06;  bilinear  +0.20 =  +0.48 -  +0.28;  bicubic  +0.02 =  -0.15 -  -0.17
+    dtd        dinov2   lowres   0.5 nearest   nearest  -0.49 =  -0.65 -  -0.16;  bilinear  -0.01 =  +0.45 -  +0.46;  antialias  +0.70 =  +3.22 -  +2.52;  bicubic_noaa  -0.76 =  -1.07 -  -0.32
+    dtd        dinov2   lowres   0.5 bilinear  nearest  -0.84 =  -0.65 -  +0.19;  bilinear  +0.32 =  +0.45 -  +0.13;  antialias  +1.62 =  +3.22 -  +1.61;  bicubic_noaa  -0.99 =  -1.07 -  -0.09
+    dtd        dinov2   lowres   0.5 reference nearest  -0.96 =  -0.65 -  +0.31;  bilinear  +0.16 =  +0.45 -  +0.29;  antialias  +2.13 =  +3.22 -  +1.10;  bicubic_noaa  -0.85 =  -1.07 -  -0.22
+    dtd        dinov2   lowres 0.375 nearest   nearest  +0.35 =  +0.23 -  -0.12;  bilinear  -0.31 =  -0.80 -  -0.49;  antialias  +0.38 =  +4.04 -  +3.66;  bicubic_noaa  -0.87 =  -1.36 -  -0.49
+    dtd        dinov2   lowres 0.375 bilinear  nearest  -0.28 =  +0.23 -  +0.51;  bilinear  -0.48 =  -0.80 -  -0.32;  antialias  +1.20 =  +4.04 -  +2.84;  bicubic_noaa  -1.00 =  -1.36 -  -0.36
+    dtd        dinov2   lowres 0.375 reference nearest  -1.68 =  +0.23 -  +1.91;  bilinear  -1.14 =  -0.80 -  +0.34;  antialias  +2.64 =  +4.04 -  +1.40;  bicubic_noaa  -2.12 =  -1.36 -  +0.76
+    dtd        dinov2   lowres  0.25 nearest   nearest  +3.99 =  +2.33 -  -1.66;  bilinear  +1.83 =  -0.13 -  -1.96;  antialias  -1.10 =  +4.53 -  +5.63;  bicubic_noaa  +2.50 =  +1.10 -  -1.40
+    dtd        dinov2   lowres  0.25 bilinear  nearest  +2.14 =  +2.33 -  +0.19;  bilinear  +1.02 =  -0.13 -  -1.15;  antialias  -0.44 =  +4.53 -  +4.97;  bicubic_noaa  +1.29 =  +1.10 -  -0.19
+    dtd        dinov2   lowres  0.25 reference nearest  -2.35 =  +2.33 -  +4.68;  bilinear  -1.54 =  -0.13 -  +1.41;  antialias  +2.13 =  +4.53 -  +2.40;  bicubic_noaa  -3.02 =  +1.10 -  +4.12
+    caltech256 resnet50 rotate     5 nearest   nearest  +1.13 =  +1.13 -  -0.00;  bilinear  -1.02 =  -0.95 -  +0.07;  bicubic  -0.82 =  -1.44 -  -0.62
+    caltech256 resnet50 rotate     5 bilinear  nearest  -0.37 =  +1.13 -  +1.50;  bilinear  +0.45 =  -0.95 -  -1.40;  bicubic  +0.21 =  -1.44 -  -1.66
+    caltech256 resnet50 rotate     5 reference nearest  +0.02 =  +1.13 -  +1.11;  bilinear  +0.36 =  -0.95 -  -1.32;  bicubic  +0.44 =  -1.44 -  -1.88
+    caltech256 resnet50 rotate    15 nearest   nearest  +4.72 =  +4.35 -  -0.37;  bilinear  -0.82 =  -0.66 -  +0.16;  bicubic  -0.72 =  -1.19 -  -0.47
+    caltech256 resnet50 rotate    15 bilinear  nearest  +0.33 =  +4.35 -  +4.01;  bilinear  +0.97 =  -0.66 -  -1.63;  bicubic  +0.73 =  -1.19 -  -1.91
+    caltech256 resnet50 rotate    15 reference nearest  +0.88 =  +4.35 -  +3.47;  bilinear  +0.84 =  -0.66 -  -1.50;  bicubic  +0.84 =  -1.19 -  -2.03
+    caltech256 resnet50 rotate    30 nearest   nearest  +2.12 =  +1.81 -  -0.30;  bilinear  -1.66 =  -0.43 -  +1.23;  bicubic  -1.79 =  -1.50 -  +0.29
+    caltech256 resnet50 rotate    30 bilinear  nearest  +1.68 =  +1.81 -  +0.13;  bilinear  +2.29 =  -0.43 -  -2.71;  bicubic  +1.46 =  -1.50 -  -2.96
+    caltech256 resnet50 rotate    30 reference nearest  +0.84 =  +1.81 -  +0.97;  bilinear  +1.76 =  -0.43 -  -2.19;  bicubic  +1.42 =  -1.50 -  -2.92
+    caltech256 resnet50 lowres   0.5 nearest   nearest  -0.36 =  -0.53 -  -0.16;  bilinear  +0.06 =  +0.54 -  +0.48;  antialias  +1.48 =  +3.55 -  +2.06;  bicubic_noaa  -0.46 =  -0.77 -  -0.31
+    caltech256 resnet50 lowres   0.5 bilinear  nearest  -0.18 =  -0.53 -  -0.34;  bilinear  +0.47 =  +0.54 -  +0.07;  antialias  +2.27 =  +3.55 -  +1.28;  bicubic_noaa  -0.36 =  -0.77 -  -0.41
+    caltech256 resnet50 lowres   0.5 reference nearest  -0.24 =  -0.53 -  -0.28;  bilinear  +0.57 =  +0.54 -  -0.03;  antialias  +2.65 =  +3.55 -  +0.89;  bicubic_noaa  -0.34 =  -0.77 -  -0.43
+    caltech256 resnet50 lowres 0.375 nearest   nearest  +0.49 =  +0.55 -  +0.07;  bilinear  -0.16 =  -0.42 -  -0.26;  antialias  +1.29 =  +3.97 -  +2.68;  bicubic_noaa  -0.29 =  -0.69 -  -0.40
+    caltech256 resnet50 lowres 0.375 bilinear  nearest  +0.00 =  +0.55 -  +0.55;  bilinear  -0.31 =  -0.42 -  -0.11;  antialias  +2.08 =  +3.97 -  +1.89;  bicubic_noaa  -0.58 =  -0.69 -  -0.11
+    caltech256 resnet50 lowres 0.375 reference nearest  -1.06 =  +0.55 -  +1.61;  bilinear  -0.58 =  -0.42 -  +0.16;  antialias  +2.89 =  +3.97 -  +1.08;  bicubic_noaa  -1.29 =  -0.69 -  +0.60
+    caltech256 resnet50 lowres  0.25 nearest   nearest  +1.77 =  +0.58 -  -1.19;  bilinear  +0.46 =  -1.13 -  -1.59;  antialias  +1.60 =  +7.03 -  +5.43;  bicubic_noaa  +1.35 =  -0.07 -  -1.43
+    caltech256 resnet50 lowres  0.25 bilinear  nearest  +0.14 =  +0.58 -  +0.44;  bilinear  -0.54 =  -1.13 -  -0.59;  antialias  +2.49 =  +7.03 -  +4.55;  bicubic_noaa  -0.21 =  -0.07 -  +0.14
+    caltech256 resnet50 lowres  0.25 reference nearest  -4.17 =  +0.58 -  +4.74;  bilinear  -3.21 =  -1.13 -  +2.09;  antialias  +5.13 =  +7.03 -  +1.91;  bicubic_noaa  -4.41 =  -0.07 -  +4.34
+    caltech256 dinov2   rotate     5 nearest   nearest  +0.54 =  +0.76 -  +0.21;  bilinear  -0.16 =  -0.10 -  +0.06;  bicubic  -0.15 =  -0.21 -  -0.05
+    caltech256 dinov2   rotate     5 bilinear  nearest  +0.19 =  +0.76 -  +0.56;  bilinear  +0.22 =  -0.10 -  -0.32;  bicubic  +0.15 =  -0.21 -  -0.36
+    caltech256 dinov2   rotate     5 reference nearest  +0.08 =  +0.76 -  +0.67;  bilinear  +0.04 =  -0.10 -  -0.14;  bicubic  +0.05 =  -0.21 -  -0.26
+    caltech256 dinov2   rotate    15 nearest   nearest  +2.90 =  +3.14 -  +0.23;  bilinear  -0.04 =  +0.01 -  +0.05;  bicubic  -0.03 =  -0.11 -  -0.07
+    caltech256 dinov2   rotate    15 bilinear  nearest  +1.36 =  +3.14 -  +1.77;  bilinear  +0.43 =  +0.01 -  -0.42;  bicubic  +0.35 =  -0.11 -  -0.46
+    caltech256 dinov2   rotate    15 reference nearest  +1.11 =  +3.14 -  +2.03;  bilinear  +0.17 =  +0.01 -  -0.16;  bicubic  +0.10 =  -0.11 -  -0.21
+    caltech256 dinov2   rotate    30 nearest   nearest  +2.37 =  +2.20 -  -0.17;  bilinear  -0.31 =  -0.28 -  +0.03;  bicubic  -0.09 =  -0.23 -  -0.14
+    caltech256 dinov2   rotate    30 bilinear  nearest  +1.70 =  +2.20 -  +0.50;  bilinear  +0.91 =  -0.28 -  -1.19;  bicubic  +0.85 =  -0.23 -  -1.08
+    caltech256 dinov2   rotate    30 reference nearest  +1.08 =  +2.20 -  +1.12;  bilinear  +0.52 =  -0.28 -  -0.79;  bicubic  +0.63 =  -0.23 -  -0.86
+    caltech256 dinov2   lowres   0.5 nearest   nearest  -0.15 =  -0.23 -  -0.08;  bilinear  +0.02 =  +0.09 -  +0.07;  antialias  +0.41 =  +1.11 -  +0.70;  bicubic_noaa  -0.15 =  -0.32 -  -0.17
+    caltech256 dinov2   lowres   0.5 bilinear  nearest  -0.29 =  -0.23 -  +0.06;  bilinear  +0.01 =  +0.09 -  +0.08;  antialias  +0.62 =  +1.11 -  +0.50;  bicubic_noaa  -0.23 =  -0.32 -  -0.09
+    caltech256 dinov2   lowres   0.5 reference nearest  -0.22 =  -0.23 -  -0.01;  bilinear  +0.18 =  +0.09 -  -0.09;  antialias  +0.91 =  +1.11 -  +0.20;  bicubic_noaa  -0.17 =  -0.32 -  -0.15
+    caltech256 dinov2   lowres 0.375 nearest   nearest  +0.30 =  +0.59 -  +0.29;  bilinear  -0.05 =  -0.15 -  -0.10;  antialias  +0.74 =  +1.69 -  +0.95;  bicubic_noaa  -0.02 =  -0.10 -  -0.08
+    caltech256 dinov2   lowres 0.375 bilinear  nearest  +0.13 =  +0.59 -  +0.46;  bilinear  -0.04 =  -0.15 -  -0.12;  antialias  +1.05 =  +1.69 -  +0.64;  bicubic_noaa  -0.14 =  -0.10 -  +0.03
+    caltech256 dinov2   lowres 0.375 reference nearest  -0.27 =  +0.59 -  +0.86;  bilinear  -0.20 =  -0.15 -  +0.05;  antialias  +1.48 =  +1.69 -  +0.21;  bicubic_noaa  -0.40 =  -0.10 -  +0.29
+    caltech256 dinov2   lowres  0.25 nearest   nearest  +1.35 =  +1.62 -  +0.27;  bilinear  +0.63 =  +0.08 -  -0.55;  antialias  +0.51 =  +3.60 -  +3.09;  bicubic_noaa  +1.28 =  +1.16 -  -0.11
+    caltech256 dinov2   lowres  0.25 bilinear  nearest  +0.74 =  +1.62 -  +0.88;  bilinear  +0.11 =  +0.08 -  -0.03;  antialias  +0.86 =  +3.60 -  +2.74;  bicubic_noaa  +0.58 =  +1.16 -  +0.59
+    caltech256 dinov2   lowres  0.25 reference nearest  -1.05 =  +1.62 -  +2.66;  bilinear  -0.95 =  +0.08 -  +1.04;  antialias  +2.80 =  +3.60 -  +0.80;  bicubic_noaa  -1.20 =  +1.16 -  +2.36
+
+BOTH DIRECTIONS: loss nearest->bilinear = G(n,n) - G(n,b); loss bilinear->nearest = G(b,b) - G(b,n)
+  food101    resnet50 rotate     5   +1.83   +0.74  sum  +2.56
+  food101    resnet50 rotate    15   +7.91   +0.70  sum  +8.61
+  food101    resnet50 rotate    30   +3.55   +0.33  sum  +3.88
+  food101    resnet50 lowres   0.5   -1.13   +1.75  sum  +0.61
+  food101    resnet50 lowres 0.375   +1.38   -0.70  sum  +0.68
+  food101    resnet50 lowres  0.25   +0.62   +0.16  sum  +0.78
+  food101    dinov2   rotate     5   +1.13   +0.19  sum  +1.33
+  food101    dinov2   rotate    15   +5.81   -0.44  sum  +5.37
+  food101    dinov2   rotate    30   +2.26   -0.27  sum  +2.00
+  food101    dinov2   lowres   0.5   -0.33   +0.66  sum  +0.33
+  food101    dinov2   lowres 0.375   +0.44   -0.31  sum  +0.13
+  food101    dinov2   lowres  0.25   +0.89   -0.60  sum  +0.30
+  dtd        resnet50 rotate     5   +1.18   +0.19  sum  +1.37
+  dtd        resnet50 rotate    15   +3.43   +0.44  sum  +3.87
+  dtd        resnet50 rotate    30   +2.39   +0.30  sum  +2.69
+  dtd        resnet50 lowres   0.5   -1.07   +1.61  sum  +0.53
+  dtd        resnet50 lowres 0.375   +1.29   -0.51  sum  +0.78
+  dtd        resnet50 lowres  0.25   +0.56   +0.40  sum  +0.97
+  dtd        dinov2   rotate     5   +0.66   +0.07  sum  +0.73
+  dtd        dinov2   rotate    15   +2.20   +0.16  sum  +2.36
+  dtd        dinov2   rotate    30   +2.36   +0.26  sum  +2.62
+  dtd        dinov2   lowres   0.5   -0.48   +1.16  sum  +0.68
+  dtd        dinov2   lowres 0.375   +0.66   -0.20  sum  +0.46
+  dtd        dinov2   lowres  0.25   +2.16   -1.12  sum  +1.04
+  caltech256 resnet50 rotate     5   +2.15   +0.81  sum  +2.97
+  caltech256 resnet50 rotate    15   +5.54   +0.64  sum  +6.18
+  caltech256 resnet50 rotate    30   +3.77   +0.60  sum  +4.38
+  caltech256 resnet50 lowres   0.5   -0.42   +0.65  sum  +0.23
+  caltech256 resnet50 lowres 0.375   +0.64   -0.31  sum  +0.33
+  caltech256 resnet50 lowres  0.25   +1.31   -0.68  sum  +0.63
+  caltech256 dinov2   rotate     5   +0.70   +0.03  sum  +0.73
+  caltech256 dinov2   rotate    15   +2.94   -0.93  sum  +2.01
+  caltech256 dinov2   rotate    30   +2.67   -0.78  sum  +1.89
+  caltech256 dinov2   lowres   0.5   -0.17   +0.30  sum  +0.13
+  caltech256 dinov2   lowres 0.375   +0.35   -0.17  sum  +0.18
+  caltech256 dinov2   lowres  0.25   +0.72   -0.63  sum  +0.09
+
+ALWAYS BILINEAR: truth accuracy of the held-out pick minus the bilinear pick (no direction predicted)
+  truth reference  +1.18  joint, picks redone [+0.81, +1.62], picks fixed [+0.95, +1.41]   (first version: images [+1.00, +1.35], seeds [+1.11, +1.24])
+  truth orig_box   +0.43  joint, picks redone [+0.19, +0.98], picks fixed [+0.17, +0.69]   (first version: images [+0.25, +0.61], seeds [+0.27, +0.58])
+
+NOT ANTIALIASED HELD-OUT (lower resolution, 6 cells): antialias's pick minus bicubic_noaa's pick
+  truth reference  +3.54  joint, picks redone [+2.34, +3.79], picks fixed [+3.06, +4.02]   (first version: images [+3.17, +3.91], seeds [+3.38, +3.69])  picks: ['nearest', 'nearest', 'nearest', 'nearest', 'nearest', 'nearest']
+  truth orig_box   +2.21  joint, picks redone [+1.01, +2.53], picks fixed [+1.67, +2.74]   (first version: images [+1.83, +2.57], seeds [+1.76, +2.65])  picks: ['nearest', 'nearest', 'nearest', 'nearest', 'nearest', 'nearest']
+
+DIFFICULTY-MATCHED PAIRS, listed in stage 2 before testing (none's damage within 1 point on cal,
+ResNet-50 seed 0; the same list for both networks). Interaction on the test images, and none's damage
+(clean minus changed) under each implementation of the pair on the test images.
+  food101    resnet50 lowres   0.5 nearest/reference: interaction  +0.58   none's damage 7.18 / 8.85 (difference -1.67)
+  food101    dinov2   lowres   0.5 nearest/reference: interaction  +0.53   none's damage 3.29 / 3.78 (difference -0.48)
+  food101    resnet50 lowres   0.5 bilinear/reference: interaction  -0.03   none's damage 9.43 / 8.85 (difference +0.58)
+  food101    dinov2   lowres   0.5 bilinear/reference: interaction  +0.09   none's damage 4.09 / 3.78 (difference +0.31)
+  food101    resnet50 lowres 0.375 nearest/reference: interaction  +3.07   none's damage 14.14 / 15.00 (difference -0.86)
+  food101    dinov2   lowres 0.375 nearest/reference: interaction  +1.67   none's damage 7.58 / 7.51 (difference +0.08)
+  food101    resnet50 lowres  0.25 nearest/bilinear: interaction  +0.78   none's damage 28.23 / 27.87 (difference +0.37)
+  food101    dinov2   lowres  0.25 nearest/bilinear: interaction  +0.30   none's damage 17.02 / 16.07 (difference +0.96)
+  dtd        resnet50 rotate     5 bilinear/reference: interaction  +0.41   none's damage 1.05 / 0.30 (difference +0.74)
+  dtd        dinov2   rotate     5 bilinear/reference: interaction  +0.39   none's damage 0.67 / 0.36 (difference +0.31)
+  dtd        resnet50 lowres   0.5 bilinear/reference: interaction  +0.02   none's damage 9.38 / 8.71 (difference +0.67)
+  dtd        dinov2   lowres   0.5 bilinear/reference: interaction  +0.27   none's damage 6.13 / 5.57 (difference +0.55)
+  dtd        resnet50 lowres 0.375 nearest/bilinear: interaction  +0.78   none's damage 15.73 / 14.31 (difference +1.43)
+  dtd        dinov2   lowres 0.375 nearest/bilinear: interaction  +0.46   none's damage 11.02 / 9.99 (difference +1.03)
+  dtd        resnet50 lowres  0.25 nearest/reference: interaction +10.19   none's damage 29.27 / 29.73 (difference -0.47)
+  dtd        dinov2   lowres  0.25 nearest/reference: interaction  +8.29   none's damage 24.54 / 22.43 (difference +2.12)
+  caltech256 resnet50 rotate     5 bilinear/reference: interaction  +0.28   none's damage 1.06 / 0.38 (difference +0.68)
+  caltech256 dinov2   rotate     5 bilinear/reference: interaction  +0.11   none's damage 0.67 / 0.41 (difference +0.25)
+  caltech256 resnet50 rotate    30 bilinear/reference: interaction  +0.48   none's damage 17.93 / 16.72 (difference +1.20)
+  caltech256 dinov2   rotate    30 bilinear/reference: interaction  +0.19   none's damage 8.81 / 8.79 (difference +0.02)
+  caltech256 resnet50 lowres   0.5 nearest/bilinear: interaction  +0.23   none's damage 3.96 / 5.02 (difference -1.06)
+  caltech256 dinov2   lowres   0.5 nearest/bilinear: interaction  +0.13   none's damage 1.83 / 2.15 (difference -0.32)
+  caltech256 resnet50 lowres   0.5 nearest/reference: interaction  +0.30   none's damage 3.96 / 4.66 (difference -0.70)
+  caltech256 dinov2   lowres   0.5 nearest/reference: interaction  +0.19   none's damage 1.83 / 2.02 (difference -0.19)
+  caltech256 resnet50 lowres   0.5 bilinear/reference: interaction  +0.10   none's damage 5.02 / 4.66 (difference +0.36)
+  caltech256 dinov2   lowres   0.5 bilinear/reference: interaction  -0.04   none's damage 2.15 / 2.02 (difference +0.13)
+  caltech256 resnet50 lowres 0.375 bilinear/reference: interaction  +0.73   none's damage 8.03 / 8.82 (difference -0.79)
+  caltech256 dinov2   lowres 0.375 bilinear/reference: interaction  +0.33   none's damage 3.76 / 4.13 (difference -0.37)
+  caltech256 resnet50 lowres  0.25 nearest/reference: interaction  +7.41   none's damage 21.15 / 21.40 (difference -0.25)
+  caltech256 dinov2   lowres  0.25 nearest/reference: interaction  +3.36   none's damage 11.56 / 10.64 (difference +0.93)
+  caltech256 resnet50 lowres  0.25 bilinear/reference: interaction  +4.00   none's damage 19.45 / 21.40 (difference -1.95)
+  caltech256 dinov2   lowres  0.25 bilinear/reference: interaction  +1.84   none's damage 10.03 / 10.64 (difference -0.61)
+  none's damage still within 1 point on the test images: 25 of 32
+  Not estimable (no matched pair at that change and strength):
+    food101 rotate 5
+    food101 rotate 15
+    food101 rotate 30
+    dtd rotate 15
+    dtd rotate 30
+    caltech256 rotate 15
+
+CLEAN ACCURACY per arm (mean of seeds)
+  food101    resnet50 rotate none 74.07  nearest 74.02  bilinear 74.52  reference 74.86
+  food101    resnet50 lowres none 74.07  nearest 73.14  bilinear 73.40  reference 73.52
+  food101    dinov2   rotate none 86.74  nearest 86.66  bilinear 87.03  reference 86.98
+  food101    dinov2   lowres none 86.74  nearest 86.40  bilinear 86.36  reference 86.54
+  dtd        resnet50 rotate none 68.45  nearest 68.44  bilinear 68.17  reference 68.47
+  dtd        resnet50 lowres none 68.45  nearest 67.76  bilinear 67.68  reference 67.98
+  dtd        dinov2   rotate none 79.61  nearest 79.79  bilinear 79.62  reference 80.09
+  dtd        dinov2   lowres none 79.61  nearest 79.82  bilinear 79.66  reference 79.80
+  caltech256 resnet50 rotate none 79.09  nearest 78.39  bilinear 78.88  reference 78.60
+  caltech256 resnet50 lowres none 79.09  nearest 78.41  bilinear 78.32  reference 78.43
+  caltech256 dinov2   rotate none 91.01  nearest 91.04  bilinear 91.23  reference 91.25
+  caltech256 dinov2   lowres none 91.01  nearest 91.04  bilinear 90.93  reference 90.96

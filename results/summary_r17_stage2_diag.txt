@@ -1,0 +1,38 @@
+{
+ "nondet": {
+  "attention uses scaled_dot_product_attention": true,
+  "pos-embedding interpolation": [
+   "bicubic"
+  ],
+  "resnet50: ops without a deterministic implementation": [
+   "Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation"
+  ],
+  "dinov2: ops without a deterministic implementation": [
+   "Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation",
+   "Flash Attention defaults to a non-deterministic algorithm",
+   "upsample_bicubic2d_backward_out_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'"
+  ]
+ },
+ "repeat": {
+  "n_cal": 752,
+  "clean accuracy": {
+   "exp31": 78.324,
+   "stage2_replay": 78.723,
+   "new_a": 77.394,
+   "new_b": 78.856,
+   "old_c": 78.324
+  },
+  "images with different correctness": {
+   "exp31 vs stage2_replay": 23,
+   "exp31 vs new_a": 31,
+   "exp31 vs new_b": 28,
+   "exp31 vs old_c": 26,
+   "stage2_replay vs new_a": 36,
+   "stage2_replay vs new_b": 33,
+   "stage2_replay vs old_c": 33,
+   "new_a vs new_b": 39,
+   "new_a vs old_c": 33,
+   "new_b vs old_c": 30
+  }
+ }
+}

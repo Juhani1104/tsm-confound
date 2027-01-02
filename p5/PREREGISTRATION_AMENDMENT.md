@@ -18,10 +18,7 @@ Only after merge, retrieve the exact numbered response at `https://api.drand.sh/
 
 ```python
 R = int(drand_response["randomness"], 16)
-seed = np.random.SeedSequence(
-    [master_seed, R],
-    spawn_key=(stage, group, year)
-)
+seed = np.random.SeedSequence([master_seed, R], spawn_key=(stage, group, year))
 rng = np.random.Generator(np.random.PCG64(seed))
 ```
 

@@ -4,8 +4,11 @@ usage: python -I src/r17_guardtest.py
 
 The GPU parts (h.load, h.predict, h.fit, CUDA tensors) are replaced by fakes; everything else is
 the code that runs on Modal. Each test prints PASS or raises. Checks:
-  1. stage 2 fails, and saves its diagnostics and a failed record, when the replay disagrees on
-     one image; training then refuses to start;
+  1. stage 2 fails, and saves its diagnostics and a failed record, when ResNet-50's replay
+     disagrees on one image; training then refuses to start. DINOv2's replay differing on three
+     images is reported in each direction and does not stop it (amendment 1). A scoring path
+     that differs from a direct prediction on one (seed, image) stops it. Every run keeps its
+     own timestamped record;
   2. a failed gate makes the job fail; test scoring refuses while any of the 30 gates is missing;
   3. a rerun does not retrain a saved network, does not reset its saved counts, and the replay
      uses a new folder each time;
@@ -106,11 +109,51 @@ def test_stage2_and_training(tmp):
     Z.train = real_train
     rec = json.loads((Z.CKPT / "stage2" / "dtd.json").read_text())
     assert rec["pass"] is False and rec["replay_disagreements"] == {"resnet50": 1, "dinov2": 0}, rec  # fmt: skip
+    assert rec["clean_path_mismatch"] == {"resnet50": 0, "dinov2": 0}, rec
     assert (Z.RESULTS / "summary_r17_stage2_dtd.txt").exists()
     # training refuses to start: stage 2 has not passed
     expect_exit(Z.fit_seed, "food101", "resnet50", 100, needle="train refused")
     WRONG.clear()
-    print(f"PASS stage 2: a replay differing on one image stops it ({msg[:60]}...), its record says failed, and training refuses to start")  # fmt: skip
+    print(f"PASS stage 2: ResNet-50's replay differing on one image stops it ({msg[:60]}...), its record says failed, and training refuses to start")  # fmt: skip
+
+    # DINOv2's replay wrong on 3 images that experiment 31's network gets right: reported only
+    time.sleep(1.1)
+
+    def replay_train_dino(x, y, net, seeds=Z.SEEDS, arms=Z.NEW, ckpt=Z.CKPT):
+        real_train(x, y, net, seeds, arms, ckpt)
+        WRONG[str(ckpt / f"{net}_none_s100.pt")] = 3 if net == "dinov2" else 0
+
+    Z.train = replay_train_dino
+    out = Z.stage2("dtd")
+    Z.train = real_train
+    sp = out["replay_split"]["dinov2"]
+    assert out["pass"] and out["replay_disagreements"] == {
+        "resnet50": 0,
+        "dinov2": 3,
+    }, out
+    assert sp["right only for experiment 31's network"] == 3 and sp["right only for the replay"] == 0, sp  # fmt: skip
+    assert sp["accuracy, replay minus experiment 31 (points)"] == -7.5 and sp["gated"] is False, sp  # fmt: skip
+    WRONG.clear()
+    print("PASS stage 2: DINOv2's replay differing on 3 images is reported (3 and 0 by direction, -7.5 points) and does not stop it")  # fmt: skip
+
+    # the scoring path differs from a direct prediction on one (seed, image): stops
+    time.sleep(1.1)
+    real_score = Z.score
+
+    def bad_score(*a, **k):
+        r = real_score(*a, **k)
+        key = A.key("dtd", "dinov2", 1, "clean")
+        if key in r:
+            r[key] = r[key].copy()
+            r[key][2, 0, 5] = ~r[key][2, 0, 5]
+        return r
+
+    Z.score = bad_score
+    expect_exit(Z.stage2, "dtd", needle="dinov2: the scoring path differs from a direct prediction on 1")  # fmt: skip
+    Z.score = real_score
+    runs = list((Z.CKPT / "stage2" / "runs").glob("dtd_*.json"))
+    assert len(runs) == 3, runs
+    print("PASS stage 2: a scoring path differing from a direct prediction on one (seed, image) stops it; each of the 3 runs kept its own record")  # fmt: skip
 
 
 def test_gates_and_testing(tmp):
@@ -166,7 +209,8 @@ def test_reruns(tmp):
     time.sleep(1.1)
     Z.stage2("dtd")
     runs = sorted(p.name for p in (Z.CKPT / "replay" / "dtd").iterdir())
-    assert len(runs) >= 3, runs  # the failed run of test 1 and these two
+    assert len(runs) >= 5, runs  # the three runs of test 1 and these two
+    assert len(list((Z.CKPT / "stage2" / "runs").glob("dtd_*.json"))) == 5
     print(f"PASS reruns: no saved network is retrained, its counts survive the rerun, and each stage 2 replay trains in a new folder ({len(runs)} folders)")  # fmt: skip
 
 

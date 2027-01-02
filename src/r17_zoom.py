@@ -532,6 +532,9 @@ def bench(net, steps):
 # stage 2: checkpoints, reuse, damage table and images, on calibration only
 
 
+EXACT_REPLAY = ("resnet50",)  # amendment 1: DINOv2's GPU training is not reproducible
+
+
 def stage2(name):
     """On one dataset's calibration split. No test image is opened; the test list is read as
     names only, for its SHA-256. Checks:
@@ -541,10 +544,18 @@ def stage2(name):
     - the strata of k;
     - for DTD, the replay: `none` retrained under this code (seed 100, both networks) in a new
       folder, whose correctness must equal the reused network's on every calibration image.
+    Amendment 1 (2027-01-02): DINOv2's training on the GPU is not reproducible (the backward
+    passes of Flash Attention and of the bicubic position-embedding interpolation have no
+    deterministic implementation), so its replay is reported, not gated: images that differ in
+    each direction and the accuracy difference. ResNet-50's replay keeps the gate. New gate: the
+    scoring path's clean correctness equals a direct prediction (experiment 31's clean scoring
+    call) of the same reused weights on every seed and image. The data files' SHA-256 is
+    recorded, and every run also writes a timestamped record, so no run is overwritten.
     Diagnostics are saved first, with a pass record on the volume; then any failure stops."""
     import hashlib
     import pickle
 
+    stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
     root = G.setup(name)
     c = np.load(root / "stage2" / "cal.npz")
     big, yc = c["x"], c["y"]
@@ -556,6 +567,7 @@ def stage2(name):
         names = [n for n, _ in json.loads((root / "lists.json").read_text())["test"]]
         out["test_sha256"], out["n_test"] = A.test_sha(names), len(names)
     out["hash"] = {f"{net}_none_s{sd}": hashlib.sha256((CKPT31 / name / f"{net}_none_s{sd}.pt").read_bytes()).hexdigest() for net in G.NETS for sd in SEEDS}  # fmt: skip
+    out["data_sha256"] = {p: hashlib.sha256((root / "stage2" / p).read_bytes()).hexdigest() for p in ("cal.npz", "cal_orig.pkl", "fit.npz")}  # fmt: skip
     deg = {}
     with Pool(8) as pool:
         for s, path in image_sets()[1:]:
@@ -585,26 +597,37 @@ def stage2(name):
             out["none_clean_by_seed"][f"{net} {sd}"] = [round(got, 3), rec]
             if not SMOKE and abs(got - rec) > 100 / len(yc) + 0.005:
                 fail.append(f"{net} seed {sd}: none's clean accuracy {got:.3f} differs from experiment 31's record {rec}")  # fmt: skip
+    out["clean_path_mismatch"] = {}
+    for net in G.NETS:
+        G.use(net)
+        direct = h.predict(h.load([CKPT31 / name / f"{net}_none_s{sd}.pt" for sd in SEEDS]), small, yc)[0]  # fmt: skip
+        k = int(
+            (np.asarray(direct, bool) != sc[A.key(name, net, 1, "clean")][:, 0]).sum()
+        )
+        out["clean_path_mismatch"][net] = k
+        if k:
+            fail.append(f"{net}: the scoring path differs from a direct prediction on {k} (seed, image) pairs")  # fmt: skip
     if name == "dtd":
-        run = CKPT / "replay" / name / time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        run = CKPT / "replay" / name / stamp
         f = np.load(root / "stage2" / "fit.npz")
-        agree = {}
+        agree, split = {}, {}
         for net in G.NETS:
             train(f["x"], f["y"], net, seeds=(100,), arms=("none",), ckpt=run)
-            a = h.predict(h.load([CKPT31 / name / f"{net}_none_s100.pt", run / f"{net}_none_s100.pt"]), small, yc)[0]  # fmt: skip
-            agree[net] = int((a[0] != a[1]).sum())
-            if agree[net]:
+            a = np.asarray(h.predict(h.load([CKPT31 / name / f"{net}_none_s100.pt", run / f"{net}_none_s100.pt"]), small, yc)[0], bool)  # fmt: skip
+            old_only, new_only = int((a[0] & ~a[1]).sum()), int((~a[0] & a[1]).sum())
+            agree[net] = old_only + new_only
+            split[net] = {"right only for experiment 31's network": old_only, "right only for the replay": new_only, "accuracy, replay minus experiment 31 (points)": round(100 * (new_only - old_only) / len(yc), 3), "gated": net in EXACT_REPLAY}  # fmt: skip
+            if agree[net] and net in EXACT_REPLAY:
                 fail.append(f"replay {net}: {agree[net]} calibration images differ")
-        out["replay_folder"], out["replay_disagreements"] = (
-            str(run),
-            agree,
-        )
-    out["fail"], out["pass"] = fail, not fail
+        out["replay_folder"], out["replay_disagreements"], out["replay_split"] = str(run), agree, split  # fmt: skip
+    out["fail"], out["pass"], out["run"] = fail, not fail, stamp
     text = json.dumps(out, indent=1)
     (RESULTS / f"summary_r17_stage2_{name}.txt").write_text(text + "\n")
     np.savez_compressed(RESULTS / f"r17_stage2_{name}.npz", **sc)
     (CKPT / "stage2").mkdir(parents=True, exist_ok=True)
     (CKPT / "stage2" / f"{name}.json").write_text(text)
+    (CKPT / "stage2" / "runs").mkdir(exist_ok=True)
+    (CKPT / "stage2" / "runs" / f"{name}_{stamp}.json").write_text(text)
     print(text, flush=True)
     if fail:
         raise SystemExit(f"stage 2 failed for {name}: {fail}")

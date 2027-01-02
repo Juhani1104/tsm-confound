@@ -1,0 +1,191 @@
+{
+ "name": "dtd",
+ "n_cal": 752,
+ "short_side": [
+  310.0,
+  426.0,
+  578.9
+ ],
+ "test_sha256": "5636071ef44276b2ddc6feb04338e9429199cda56cf12ea9f208b29a326d20cc",
+ "n_test": 1880,
+ "hash": {
+  "resnet50_none_s100": "115fb0439812949c2479c5e3b0835857fd802891fbb3ca7a75ef1ea78b46c1dc",
+  "resnet50_none_s101": "42c85a7a80ec3d4c709b97069a092eb7a864280b9b4f146e240cffc1ff722fad",
+  "resnet50_none_s102": "e20157f20f5b2e3f0cf9507f48391818c317642846859ff948f80a2cdc1412b5",
+  "resnet50_none_s103": "9bbbd61f7e638c793f567b6a08cb4c524489c9f81145279a646ebeb768f7497c",
+  "resnet50_none_s104": "04453810120257ae63f18d4f5a74b5ed63f8cdaf352310bb35d26611d1d8a77f",
+  "dinov2_none_s100": "fb4bb00b0adb95713ebe0b1c2723a28d887ee4592bdde43c5cb0af7058b39199",
+  "dinov2_none_s101": "42ca6617ff2fefdec1967156347e5993346584d9b88aa4f310951d4a17ee3817",
+  "dinov2_none_s102": "1cda30eb74509c87ef65ab8529055e0c52961b115b229496f1300f57a472ad72",
+  "dinov2_none_s103": "b2dd61234293360f7c437fef4614ad608b489ffca69a4d480ee27f7b60747b15",
+  "dinov2_none_s104": "fbf20a7a1374e027aba0d1a89e4ec84c67b618e705b92905c196e7b0d2cdcb66"
+ },
+ "variance_ratio": {
+  "1 orig_box": 1.063,
+  "0.5 nearest": 1.0,
+  "0.5 lowpass": 0.887,
+  "0.5 bilinear": 0.943,
+  "0.5 antialias": 0.885,
+  "0.5 resize_noaa": 0.943,
+  "0.5 reference": 0.91,
+  "0.5 orig_box": 0.969,
+  "0.375 nearest": 0.999,
+  "0.375 lowpass": 0.835,
+  "0.375 bilinear": 0.959,
+  "0.375 antialias": 0.851,
+  "0.375 resize_noaa": 0.959,
+  "0.375 reference": 0.864,
+  "0.375 orig_box": 0.923,
+  "0.25 nearest": 1.002,
+  "0.25 lowpass": 0.758,
+  "0.25 bilinear": 0.943,
+  "0.25 antialias": 0.781,
+  "0.25 resize_noaa": 0.943,
+  "0.25 reference": 0.789,
+  "0.25 orig_box": 0.853,
+  "1.25 nearest": 0.97,
+  "1.25 bilinear": 0.929,
+  "1.25 bicubic": 0.972,
+  "1.25 reference": 1.002,
+  "1.25 orig_box": 1.063,
+  "1.5 nearest": 0.955,
+  "1.5 bilinear": 0.913,
+  "1.5 bicubic": 0.957,
+  "1.5 reference": 1.006,
+  "1.5 orig_box": 1.064,
+  "2 nearest": 0.938,
+  "2 bilinear": 0.892,
+  "2 bicubic": 0.94,
+  "2 reference": 1.051,
+  "2 orig_box": 1.059
+ },
+ "none_cal": {
+  "dtd|resnet50|zoom|1|clean": 66.782,
+  "dtd|resnet50|zoom|1|orig_box": 65.372,
+  "dtd|resnet50|zoom|0.5|nearest": 37.686,
+  "dtd|resnet50|zoom|0.5|lowpass": 38.644,
+  "dtd|resnet50|zoom|0.5|bilinear": 39.681,
+  "dtd|resnet50|zoom|0.5|antialias": 38.564,
+  "dtd|resnet50|zoom|0.5|resize_noaa": 39.761,
+  "dtd|resnet50|zoom|0.5|reference": 39.734,
+  "dtd|resnet50|zoom|0.5|orig_box": 39.096,
+  "dtd|resnet50|zoom|0.375|nearest": 16.516,
+  "dtd|resnet50|zoom|0.375|lowpass": 17.473,
+  "dtd|resnet50|zoom|0.375|bilinear": 17.66,
+  "dtd|resnet50|zoom|0.375|antialias": 18.245,
+  "dtd|resnet50|zoom|0.375|resize_noaa": 17.66,
+  "dtd|resnet50|zoom|0.375|reference": 18.484,
+  "dtd|resnet50|zoom|0.375|orig_box": 18.404,
+  "dtd|resnet50|zoom|0.25|nearest": 5.426,
+  "dtd|resnet50|zoom|0.25|lowpass": 5.319,
+  "dtd|resnet50|zoom|0.25|bilinear": 5.665,
+  "dtd|resnet50|zoom|0.25|antialias": 5.372,
+  "dtd|resnet50|zoom|0.25|resize_noaa": 5.691,
+  "dtd|resnet50|zoom|0.25|reference": 5.372,
+  "dtd|resnet50|zoom|0.25|orig_box": 5.851,
+  "dtd|resnet50|zoom|1.25|nearest": 65.399,
+  "dtd|resnet50|zoom|1.25|bilinear": 64.229,
+  "dtd|resnet50|zoom|1.25|bicubic": 65.851,
+  "dtd|resnet50|zoom|1.25|reference": 67.314,
+  "dtd|resnet50|zoom|1.25|orig_box": 65.0,
+  "dtd|resnet50|zoom|1.5|nearest": 61.782,
+  "dtd|resnet50|zoom|1.5|bilinear": 60.505,
+  "dtd|resnet50|zoom|1.5|bicubic": 63.324,
+  "dtd|resnet50|zoom|1.5|reference": 65.798,
+  "dtd|resnet50|zoom|1.5|orig_box": 64.441,
+  "dtd|resnet50|zoom|2|nearest": 52.713,
+  "dtd|resnet50|zoom|2|bilinear": 52.101,
+  "dtd|resnet50|zoom|2|bicubic": 55.638,
+  "dtd|resnet50|zoom|2|reference": 60.426,
+  "dtd|resnet50|zoom|2|orig_box": 60.027,
+  "dtd|dinov2|zoom|1|clean": 78.059,
+  "dtd|dinov2|zoom|1|orig_box": 77.633,
+  "dtd|dinov2|zoom|0.5|nearest": 67.58,
+  "dtd|dinov2|zoom|0.5|lowpass": 69.309,
+  "dtd|dinov2|zoom|0.5|bilinear": 69.176,
+  "dtd|dinov2|zoom|0.5|antialias": 69.548,
+  "dtd|dinov2|zoom|0.5|resize_noaa": 69.202,
+  "dtd|dinov2|zoom|0.5|reference": 69.814,
+  "dtd|dinov2|zoom|0.5|orig_box": 69.202,
+  "dtd|dinov2|zoom|0.375|nearest": 57.686,
+  "dtd|dinov2|zoom|0.375|lowpass": 61.383,
+  "dtd|dinov2|zoom|0.375|bilinear": 60.319,
+  "dtd|dinov2|zoom|0.375|antialias": 62.606,
+  "dtd|dinov2|zoom|0.375|resize_noaa": 60.293,
+  "dtd|dinov2|zoom|0.375|reference": 62.606,
+  "dtd|dinov2|zoom|0.375|orig_box": 61.835,
+  "dtd|dinov2|zoom|0.25|nearest": 37.048,
+  "dtd|dinov2|zoom|0.25|lowpass": 41.702,
+  "dtd|dinov2|zoom|0.25|bilinear": 40.346,
+  "dtd|dinov2|zoom|0.25|antialias": 43.005,
+  "dtd|dinov2|zoom|0.25|resize_noaa": 40.266,
+  "dtd|dinov2|zoom|0.25|reference": 43.298,
+  "dtd|dinov2|zoom|0.25|orig_box": 43.404,
+  "dtd|dinov2|zoom|1.25|nearest": 75.133,
+  "dtd|dinov2|zoom|1.25|bilinear": 77.234,
+  "dtd|dinov2|zoom|1.25|bicubic": 77.872,
+  "dtd|dinov2|zoom|1.25|reference": 78.883,
+  "dtd|dinov2|zoom|1.25|orig_box": 77.686,
+  "dtd|dinov2|zoom|1.5|nearest": 72.926,
+  "dtd|dinov2|zoom|1.5|bilinear": 75.186,
+  "dtd|dinov2|zoom|1.5|bicubic": 76.303,
+  "dtd|dinov2|zoom|1.5|reference": 77.766,
+  "dtd|dinov2|zoom|1.5|orig_box": 76.915,
+  "dtd|dinov2|zoom|2|nearest": 63.165,
+  "dtd|dinov2|zoom|2|bilinear": 68.564,
+  "dtd|dinov2|zoom|2|bicubic": 70.372,
+  "dtd|dinov2|zoom|2|reference": 72.979,
+  "dtd|dinov2|zoom|2|orig_box": 73.138
+ },
+ "none_clean_by_seed": {
+  "resnet50 100": [
+   65.691,
+   65.69
+  ],
+  "resnet50 101": [
+   66.622,
+   66.62
+  ],
+  "resnet50 102": [
+   66.223,
+   66.22
+  ],
+  "resnet50 103": [
+   67.287,
+   67.29
+  ],
+  "resnet50 104": [
+   68.085,
+   68.09
+  ],
+  "dinov2 100": [
+   78.324,
+   78.32
+  ],
+  "dinov2 101": [
+   77.66,
+   77.66
+  ],
+  "dinov2 102": [
+   78.059,
+   78.06
+  ],
+  "dinov2 103": [
+   78.191,
+   78.19
+  ],
+  "dinov2 104": [
+   78.059,
+   78.06
+  ]
+ },
+ "replay_folder": "/root/ckpt/r17/replay/dtd/20270102T144158Z",
+ "replay_disagreements": {
+  "resnet50": 0,
+  "dinov2": 23
+ },
+ "fail": [
+  "replay dinov2: 23 calibration images differ"
+ ],
+ "pass": false
+}
